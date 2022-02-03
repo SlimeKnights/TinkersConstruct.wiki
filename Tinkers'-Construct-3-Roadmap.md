@@ -65,16 +65,15 @@
 * Data loaders now have timers so we know if any are taking excessive amounts of time
 * Modifier recipes now support stacks of modifiable items. Not used internally, but an addon requested it
 
-## Before beta
+## Before release
 
-This section contains features that we want done before the final 1.16 update, and before the mod is marked as beta. It will ensure the mod is mostly stable moving on. After the first beta release, the API should remain stable, so making addons will be a lot easier.
+This section contains features that we want done before marking the mod as release. It will ensure the mod has most of the content Tinkers' Construct is known for and few unfinished features.
 
 ### Documentation
 
 **Datapacks**
 
 * Document material creation
-* Verify which recipe formats are documented so far
 
 ### Resources
 
@@ -89,7 +88,17 @@ This section contains features that we want done before the final 1.16 update, a
 
 Tools that I would like to include, but may not make it before the first beta
 
-* Bows/crossbows
+### Crafting
+
+* Modifier workstation
+    * Allows modifying modifiers on a tool, such as changing key modifiers or changing visual order
+
+### Tools
+
+**Tool types**
+
+* Bows
+* Crossbows
 * Shield
 * Battle Sign
 
@@ -97,6 +106,7 @@ Tools that I would like to include, but may not make it before the first beta
 
 * Tier 1: Chorus (partially implemented as slimeshells use it to repair)
 * Tier 2: End Stone
+* Tier 4: Bauxite
 
 **Modifiers**
 
@@ -107,6 +117,10 @@ Tools that I would like to include, but may not make it before the first beta
 * Blocking
     * Battle sign ability as a modifier
     * If used on a battle sign, upgrades to full blocking like shields
+
+### Ore
+
+* Add bauxite ore to the end
 
 ### Smeltery
 
@@ -120,7 +134,7 @@ Tools that I would like to include, but may not make it before the first beta
 
 ## Long term content
 
-This section just describes some content that will be in the mod eventually, but is further off being done. Most of this content will not be included until 1.17+.
+This section just describes some content that will be in the mod eventually, but is after the mod is officially marked as release. Most of this content will not be included until 1.17+.
 
 ### Smeltery
 
@@ -129,9 +143,7 @@ This section just describes some content that will be in the mod eventually, but
     * Comparator signal for tank level
     * On pulse, switches fluid order (bottom to top? Top to bottom?)
 
-
 ### Crafting
-**Multiblock**
 
 * Soul Forge
     * Include new book or add to nether book
@@ -142,8 +154,6 @@ This section just describes some content that will be in the mod eventually, but
 
 **Tool types**
 
-* Bows
-* Crossbows
 * Boomerang
 * Spear
 * Fishing Rod
@@ -169,4 +179,5 @@ This section just describes some content that will be in the mod eventually, but
 
 **Worldgen**
 
-* Ichor slimes and slime islands
+* Ichor slimes
+* Ichor slime islands?
