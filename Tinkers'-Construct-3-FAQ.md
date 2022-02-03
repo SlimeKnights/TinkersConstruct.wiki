@@ -71,7 +71,7 @@ First, refer back to [How do I craft X?](#how-do-i-craft-x) and actually use JEI
 
 ## How do I make a tool unbreakable?
 
-Unlike in 1.12 where reinforced V would make a tool unbreakable, in 1.16 unbreakable is a modifier that requires netherite, reinforced V, and an ability slot to apply. Check JEI for the recipe, and for other recipes that increase upgrade slots so you can reach the 7 upgrade slots needed for reinforced V and netherite.
+Unlike in 1.12 where reinforced V would make a tool unbreakable, in 1.16+ unbreakable is a modifier that requires netherite, reinforced V, and an ability slot to apply. Check JEI for the recipe, and for other recipes that increase upgrade slots so you can reach the 7 upgrade slots needed for reinforced V and netherite.
 
 ## How do I craft large tools like the hammer? Where is the tool forge?
 
@@ -121,13 +121,13 @@ Also, because people keep assuming things we never said, the foundry does not ha
 
 ## Why won't my tools level up? Can I play tool leveling for Tinkers' Construct 3?
 
-Tool leveling was added by an addon, it was never part of the base mod. The mod is not updated to 1.16, as its main developer is no longer active. The current Tinkers' Construct team has no plans to update the mod, but we expect another author will update it in the near future. If you are interested in the idea, a couple of our developers have ideas for tool leveling we are willing to discuss [on our Discord](https://discord.gg/njGrvuh)
+Tool leveling was added by an addon, it was never part of the base mod. The mod is not updated to 1.16+, as its main developer is no longer active. The current Tinkers' Construct team has no plans to update the mod, but we expect another author will update it in the near future. If you are interested in the idea, a couple of our developers have ideas for tool leveling we are willing to discuss [on our Discord](https://discord.gg/njGrvuh)
 
 ## Where did the Tinkers armor go?
 
 Constructs Armory is another addon, this one made by TheIllusiveC4. He has no current timeline, but has discussed some plans for the mod's future on [his discord](https://discord.gg/JWgrdwt).
 
-Note that Tinkers' Construct also plans to add a form of armor in 1.16, though it will be more mechanically similar to the 1.7.10 Traveler's Gear than to Construct's Armory.
+Note that Tinkers' Construct also adds armor in 1.16, but its not the same as Constructs Armory. Instead of having one set with many materials, the base mod adds multiple sets with one material balanced around different amounts of protection, durability, modifier slots, and starting traits.
 
 ## What mods are compatible with Tinkers?
 
