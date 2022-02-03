@@ -4,9 +4,9 @@ This FAQ is for general questions related to SlimeKnight's mods. For questions a
   <thead><th>Table of Contents</th></thead>
   <tbody><td>
 
-- [Can you backport Tinkers' Construct to X?](#can-you-backport-tinkers-construct-to-x)
 - [What versions of Minecraft do you support?](#what-versions-of-minecraft-do-you-support)
-- [What are your plans for 1.17/1.18?](#what-are-your-plans-for-117-118)
+- [Can you backport Tinkers' Construct to X?](#can-you-backport-tinkers-construct-to-x)
+- [## Where are the builds? I cannot find them on CurseForge!](#where-are-the-builds-i-cannot-find-them-on-curseforge)
 - [Do you plan to port the mod to Fabric, Bedrock, or any other platform besides Forge?](#do-you-plan-to-port-the-mod-to-fabric-bedrock-or-any-other-platform-besides-forge)
 - [I found a bug, what do I do?](#i-found-a-bug--what-do-i-do)
 - [I have a suggestion, can I share it?](#i-have-a-suggestion-can-i-share-it)
@@ -18,25 +18,21 @@ This FAQ is for general questions related to SlimeKnight's mods. For questions a
 </td>
 </table>
 
+## What versions of Minecraft do you support?
+
+We currently support primarily 1.18, both for new features and for bug fixes. Any mods that are still in active development and not yet on 1.18 will likely be ported in the future. We no longer officially support any versions before 1.16 (notably 1.12 or 1.7), you are unlikely to get support for that. 1.16 is currently nearing the end of new feature support. After that it will switch to bug fix only support.
+
+If you want help with gameplay, you are free to ask on [our discord](https://discord.gg/njGrvuh), though note we may be limited help with 1.7.10 or 1.12 due to how old those versions are. Additionally, anything older than 1.7.10 and any version between 1.8 and 1.11 are entirely unsupported. Make sure to mention what version you are talking about if asking about any version other than 1.18, as otherwise we will answer for 1.18.
+
 ## Can you backport Tinkers' Construct to X?
 
 If Tinkers' Construct skipped a Minecraft version, we have no plans to backport to it, so don't ask. We additionally have no plans to backport features from newer versions of Tinkers' Construct to older versions.
 
-Note for 1.16.4 specifically, we require features from some of the latest Forge builds, which are only on 1.16.5. There is no reason you should still be on 1.16.4 as nearly every mod that works on 1.16.4 also works on 1.16.5.
+Note for 1.16.4 specifically, we require features from some of the latest Forge builds, which are only on 1.16.5. There is no reason you should still be on 1.16.4 as nearly every mod that works on 1.16.4 also works on 1.16.5. For 1.17, we opted to skip to 1.18 as we would rather not port the mod to 1.17 then immediately abandon it leaving users with potential bugs, we do not have time to maintain the mod for 3 versions (even 2 is a lot).
 
-## What versions of Minecraft do you support?
+## Where are the builds? I cannot find them on CurseForge!
 
-We currently support just 1.16, both for new features and for bug fixes. We no longer officially support 1.7.10, you are unlikely to get support for that. 1.12 is nearing end of life, so we are unlikely to do another release except perhaps a single additional bugfix release.
-
-If you want help with gameplay, you are free to ask on [our discord](https://discord.gg/njGrvuh), though note we may be limited help with 1.7.10 or 1.12 due to how old those versions are. Additionally, anything older than 1.7.10 and any version between 1.8 and 1.11 are entirely unsupported. Make sure to mention what version you are talking about if asking about any version other than 1.16, as otherwise we will answer for 1.16.
-
-## What are your plans for 1.17/1.18?
-
-Since 1.18 is released, we will most likely skip 1.17, as there is little sense porting to a version then dropping support shortly after.
-
-As a result, we will target 1.18 directly for the next port. Currently we are waiting on a bit more stability in Forge, along with a few more features to finish in the 1.16.5 versions.
-
-And because it has to be said for some reason even though it should be obvious, yes, any of our mods that add copper will switch to the vanilla ore.
+CurseForge is not great about displaying alpha builds on CurseForge. To ensure you don't miss the file, instead of looking at the sidebar, click "Files" then "View all". There is also a dropdown on the "View all" page to filter by version.
 
 ## Do you plan to port the mod to Fabric, Bedrock, or any other platform besides Forge?
 
