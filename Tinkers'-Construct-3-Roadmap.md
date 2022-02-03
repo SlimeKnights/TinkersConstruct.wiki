@@ -1,3 +1,70 @@
+## Final 1.16 build
+
+1.16 is currently planned to receive 1 more build with a few features and bug fixes. The following are possible 1.18 features to get backported into the final build.
+
+### General
+
+* Add gold, iron, copper, and cobalt platforms, a new decorative block with unique connection behavior
+* Add gold bars
+* Fix bone models having the wrong display properties
+
+### Smeltery
+
+* Deprecate blank gold casts. Recipe usages move to either gold ingots or any cast variant now
+* Marked seared blocks as "fire" to mob pathing when the smeltery is active, should prevent pathfinding from accidently killing pets
+* Added geore support for smeltery melting
+
+#### Ores
+
+* Foundry byproduct amount config option
+
+#### Automation
+
+* Scorched basin and table now require a cast to perform recipes, making it better for composite automation
+* Gold platforms and gold bars can be used as a "blank cast" in scorched basins and tables
+* Casting tables now swap the input and output when applied a redstone pulse. Helps with automating cast creation or swapping casts
+* Casting tables have better comparator behavior
+    * Signal strength of 0 means empty
+    * Signal strength of 1 means it has a cast
+    * Signal strength of 2-10 means a recipe is in progress with between 0% and 99% fluid required
+    * Signal strength of 11-14 mean the recipe is cooling, from 0% to 99% cool
+    * Signal strength of 15 means the recipe is done cooling an has an output
+
+### Tools
+
+* Adjust slimeskull durabilities so repair makes more sense
+* Move keybinds to their own control category
+* Fix random material deserializer in tool loot condition
+
+### Modifiers
+
+* Added protection as a new ability modifier. Grants 6% general protection at level 1 on each piece, and 4% at level 2 or more.
+* Consider splitting haste into mining and attack speed, using another item as a temporary recipe
+* Diamonds now only give +250 durability on armor, as vanilla armor seems balanced at lower durability
+* Improve performance of modifier hooks a bit
+* Autosmelt is not crafted using blazing bone
+* Fix some modifiers causing you to have 3 hands when holding a map
+
+### World
+
+* Allow configuration over both spacing and separation of slime islands, should reduce chance of many islands in a small area
+* Fix some trapdoor variants not orienting properly
+* Fix skyslime grass on enderslime dirt having the wrong model
+
+### Textures
+
+* Recolored old copper textures and used for hepatizon, as that one never got proper textures
+* Nahuatl now uses wood as a base, and several repair kit only materials use rock or wood
+
+### Book
+
+* Correct header for weapon abilities in mighty smelting
+
+### API
+
+* Data loaders now have timers so we know if any are taking excessive amounts of time
+* Modifier recipes now support stacks of modifiable items. Not used internally, but an addon requested it
+
 ## Before beta
 
 This section contains features that we want done before the final 1.16 update, and before the mod is marked as beta. It will ensure the mod is mostly stable moving on. After the first beta release, the API should remain stable, so making addons will be a lot easier.
