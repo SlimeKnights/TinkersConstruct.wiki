@@ -1,6 +1,6 @@
-This page is a summary of all the changes in Tinkers' Construct 3 for 1.16, compared to Tinkers' Construct 2 for 1.12. 1.16 is still an ongoing process, so this page will be updated periodically.
+This page is a summary of all the changes in Tinkers' Construct 3 for 1.16 & 1.18, compared to Tinkers' Construct 2 for 1.12. 1.16+ is still an ongoing process, so this page will be updated periodically.
 
-Note that not everything on this page is fully implemented. For information about implemented features, see [the roadmap](https://github.com/SlimeKnights/TinkersConstruct/wiki/Tinkers%27-Construct-3-Roadmap).
+Note that not everything on this page is fully implemented. Unimplemented features will be marked as planned. For information about implemented features, see [the roadmap](https://github.com/SlimeKnights/TinkersConstruct/wiki/Tinkers%27-Construct-3-Roadmap).
 
 <table>
   <thead><th>Table of Contents</th></thead>
@@ -9,6 +9,7 @@ Note that not everything on this page is fully implemented. For information abou
 **[World](#world)**
 * [Ore Gen](#ore-gen)
 * [Slime Islands](#slime-islands)
+* [Geodes](#geodes)
 
 **[Tools](#tools)**
 * [Tool Tables](#tool-tables)
@@ -41,11 +42,14 @@ This section discusses changes to the world module
 
 ## Ore Gen
 
-* Tinkers once again provides copper ore
+* Tinkers once again provides copper ore (1.16)
+    * 1.18 uses vanilla copper ore instead
     * Copper is the only overworld ore we add
 * Cobalt ore returns
     * Instead of just alloying into manyullyn, cobalt has a few more alloys now
     * Cobalt is also used in crafting some special smeltery components
+* Bismuth ore (planned)
+    * New end ore found in the outer islands
 * Ardite ore has been removed
     * Potentially moved to Natura, but not used in Tinkers in either case
     * Manyullyn specifically is now alloyed from cobalt and molten debris (ancient debris)
@@ -72,9 +76,6 @@ This section discusses changes to the world module
     * "Trees" are called bloodshrooms, a huge fungus variant obtained from red slimy nylium
     * Bloodshrooms grow ichor instead of shroomlights
     * Remain a good source of magma cubes, now including a lake of liquid magma cream
-* New ichor slime islands
-    * Planned to appear as part of the nether ceiling, not yet implemented
-    * Ichor slimes will live in reverse gravity with their upside down trees and stuff
 * Purple slimes islands got tired of the dumb blue slimes, so they migrated to the end to start their own society
     * They actually prefer the name enderslime now
     * Enderslime mobs can be found now, who teleport for attacking and defense
@@ -87,6 +88,23 @@ This section discusses changes to the world module
 * Clay Islands
     * Slime island variant spawning with normal grass
     * Lake filled with clay and sand
+
+## Geodes
+
+Geodes only exist in 1.18.
+
+* Earthslime Geode
+    * Spawns at low elevation underground in the overworld
+    * Contains earthslime crystals which can be melted into liquid earthslime and smelted into slimeballs
+* Skyslime Geode
+    * Spawns at high elevation underground in the overworld
+    * Contains skyslime crystals which can be melted into liquid skyslime and smelted into skyslime balls
+* Ichor Geode
+    * Spawns at high elevations in the nether
+    * Contains ichor crystals which can be smelted into ichor balls
+* Enderslime Geode
+    * Spawns at island height in the outer end islands
+    * Contains enderslime crystals which can be melted into liquid enderslime and enderslime balls
 
 
 # Tools
@@ -111,7 +129,14 @@ This page describes some of the new content related to tools mechanics, includin
     * Simply sounds cooler
     * Contains 5 slots, like the 1.12 UI
     * Recipe requires 3 metal alloy blocks and 4 seared bricks
-* Renaming tools moved to the vanilla anvil. We are considering a different block that works with tool visuals later
+* Renaming tools (planned)
+    * Only will be able to rename a tool when first crafted
+    * After the initial craft, an anvil will be required to rename tools
+
+**Modifier Worktable** (planned)
+
+* New table to allow modifying modifiers on a tool
+* Example usage include reordering modifiers, changing keybindings, and removing modifiers
 
 **Improved Crafting Station**
 
@@ -218,25 +243,34 @@ For a full list of modifiers and traits, see [this spreadsheet](https://docs.goo
 These tools are available from tier 1 and onwards.
 
 * *Pickaxe*:
-    * Adding expanders now increases the tool's area to 1x1x3, then to 1x3x3
+    * Adding expanders now increases the tool's depth to 1x1x3, then to 1x3x3
     * Starts with Piercing I, in exchange for a lower damage stat
+* *Pickadze*: (1.18)
+    * New tool that is a cross between a pickaxe and a shovel, mining both dirts and stones
+    * Cannot break blocks above a gold harvest level
+    * Adding expanders now increases the tool's height to 3 and then to 5
+    * Starts with Bane of Sssss I
 * *Mattock*:
-    * Makes paths instead of hoeing, effective on all blocks the shovel could break
-    * Replaces the shovel
+    * Replaces the shovel, effective on dirts and logs
+        * 1.16: Effective on woods, but all woods are mined at a 65% rate
+        * 1.18: Fully effective on logs and other plant like blocks. Mines other woods at a flat 200% hand speed
     * Adding expanders grants the tool vein mining, first at a range of 1 then a range of 2
     * Does bonus knockback
+    * 1.16 only: Makes paths instead of hoeing, effective on all blocks the shovel could break
 * *Hand Axe*:
     * Rebalanced to be closer to the vanilla axe, making it a strong weapon
     * Adding expanders first increases it to a cross shape, then a 3x3 rectangle
 * *Kama*:
-    * Gained the ability to hoe blocks, making it a fully effective farming tool
     * Adding expanders first increases it to a half sphere cross shape, then a 3x3x2 half sphere
     * Faster than a sword, but lower attack damage
+    * 1.16 only: Gained the ability to hoe blocks, making it a fully effective farming tool
+    * 1.18 only: Has a smaller version of the scythe AOE attack
 * *Sword*
     * Renamed from broadsword since its the only remaining sword
     * Best damage per second of all weapons, due to average attack speed and damage
 * *Dagger*:
     * Fast weapon with low damage, but can attack on right click for use in the offhand.
+    * Effective on hoe blocks such as leaves and nether wart.
     * Replaces the rapier
 * *Flint and Bronze*:
     * Tinkers' Construct version of flint and steel
@@ -265,22 +299,21 @@ These tools require the Tinker's Anvil to craft, a tier 3 component. Tool parts 
     * High damage, but really slow
 * *Cleaver*:
     * Now has sweep attack
-    * If forge ever fixes their attribute, will grant bonus attack reach
+    * Will possibly allow blocking in the future
 * *Scythe*:
     * Retains area attack
     * Can now hoe the ground
 
 ### Armor
 
-Armor has some different rules for how modifiers apply. With the exception of the battle sign, all armor is a crafting station recipe with only one "part".
+Armor has some different rules for how modifiers apply. All armor is crafted in the crafting station with one recipe per variant instead of being multipart.
 
-* *Battle Sign*: Getting some reworking to be less effective to allow for proper shields
-* *Shield*: Added as a single type modifiable item, similar to armor.
-* *Armor*: Available in three sets: travelers, plate, and slime suit. One recipe instead of variable materials, to allow more focus on modifiers.
+* *Armor*: Available in three sets: travelers gear, plate armor, and slimesuit.
+* *Shield*: Planned in three variants: travelers shield, plate shield, and slimeshield.
 
 ### Ranged
 
-These weapons make use of drawspeed and projectile behavior
+These weapons make use of drawspeed and projectile behavior. All ranged weapons are not yet implemented, so designs are subject to change.
 
 * *Crossbow*:
     * Launches vanilla mod added arrows, along with fireworks (possibly requiring a modifier to do so)
@@ -309,7 +342,14 @@ The following tools will be included as treasure tools. These instead of having 
 
 * *Battle Sign*:
     * Cross between a shield and a melee weapon
-    * Lots of overlap with cleaves if they get blocking
+    * Found in piglin territories as a weapon of the strongest piglin brutes, along with rarely a zombie piglin
+* *War Pick*:
+    * Cross between a pickaxe and a melee weapon
+    * Found in strongholds along with rarely as the weapon of a husk
+* *Trident*:
+    * Cross between a throwing weapon and a melee weapon
+    * Found in ocean monuments and rarely as the weapon of a drowned
+    * May or may not replace the speak
 
 ### Removed Tools
 
@@ -318,14 +358,15 @@ These tools are not returning in Tinkers Construct 3.
 * *Arrows*:
     * We cannot get the design for Tinkers arrows to work, and vanilla arrows are a lot more interesting now.
     * The way modifiers function (large material costs) conflicts with the idea of disposable ammo
-    * What you may see is the ability to craft custom arrows in the Tinker Station, otherwise some of the old trait effects will return as crafting table recipes
+    * some of the old traits may return as custom arrow types
+    * The crafting station will be given the ability to "modify" arrows, such as turning arrows into tipped arrows
 * *Bolts*:
     * Bolt crafting sucked, both in explaining to people and the mess of edge cases it caused in code
     * We don't see much need to keep separate ammo types when vanilla has arrows for both
     * Expect to be able to use fireworks on Tinkers' Construct crossbows as well.
 * *Shurikens*
     * Shurikens had the same ammo problems as arrows and bolts
-    * Being replaced with boomerangs (for a full Tinkers tool) or the new shuriken gadget (see the misc page)
+    * Being replaced with boomerangs (for a full Tinkers tool) or the new shuriken gadget (see the [Additions](#additions) section)
 * *Longswords*
     * Were basically a reskin of the sword with minor stat changes that most people just used for the leap ability
     * Leap returned as a slime sling variant
@@ -334,7 +375,7 @@ These tools are not returning in Tinkers Construct 3.
     * Crossbow fits well as a small bow variant, and longbow as a broad variant, so shortbows felt like the least interesting bow variant
 * *Rapiers*
     * Ended up being too similar to the dagger
-    * The armor pierce ability was too weak against monsters, and too strong against players, the piercing modifier should be a good compromise
+    * The armor pierce ability was too weak against monsters, and too strong against players. The piercing modifier should be a good compromise, or the vein hammer for maximum piercing
 
 # Multiblocks
 
@@ -395,6 +436,24 @@ This section is about new features related to the smeltery or smeltery mechanics
 * Seared stone can no longer be obtained by melting down cobblestone
 * Instead, seared stone can be casted from pouring molten clay on stone
 * While this change does make giant smelteries more expensive, the foundry should be cheaper to produce (basalt and magma cream)
+
+**Fluid values** (1.18)
+
+Many fluid values were changed to enforce an integer ratio between units of items and a bucket.
+
+* Metals are now 90mb per ingot instead of 144mb, making 810mb a block and 100 nuggets a bucket
+* Gems are now 100mb, as that makes 900mb a block and 10 gems a bucket
+* Bricks are now 250mb, making 4 bricks a bucket
+* Glass panes are now 250mb, making 4 glass panes a block or bucket
+
+**Ore Multiplication** (1.18)
+
+1.18 changed how ores drop, so the rate of ore multiplication changed.
+
+* Melter and smeltery give 33% extra for metals, meaning 3 nuggets per raw ore
+* Full ore blocks melted in the smeltery yield 200% that of raw ores
+* For gems, melter and smeltery give 100% extra, meaning 2 gems per ore
+* Foundry gives 3 nuggets of byproduct instead of bonus ore, or 1 gem of byproduct for gems
 
 ## Mechanics
 
