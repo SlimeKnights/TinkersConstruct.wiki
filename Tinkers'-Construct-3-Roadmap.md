@@ -65,6 +65,24 @@
 * Data loaders now have timers so we know if any are taking excessive amounts of time
 * Modifier recipes now support stacks of modifiable items. Not used internally, but an addon requested it
 
+## Near future breaking changes
+
+This section notes some upcoming changes to 1.18 that may break addons. Ideally most of them will be done before the next alpha.
+
+### Tooltip colors
+
+Modifier and harvest level tooltip colors are extracted, changing a lot of the modifier constructors. Change is relatively straightforward, but was not practical to do without a breaking change.
+
+### Material variants
+
+Allows materials to be specified as `<modId>:<name>#<variant>` (or `<modId>:<name>` for the default variant) to give a material with one set of stats and traits multiple texture and name variants. A prime example of this is rock, which has stone, granite, andesite, diorite, etc. as variants.
+
+Variants can also have different recipe usage, such as melting bronze tool parts into either tinkers or tin bronze.
+
+### Dynamic modifiers
+
+Allows modifiers to be registered using JSON. Will change how a lot of current modifiers are structured, and will mean any code doing modifier ID lookups or syncing modifier lists over the network will need to change.
+
 ## Before release
 
 This section contains features that we want done before marking the mod as release. It will ensure the mod has most of the content Tinkers' Construct is known for and few unfinished features.
