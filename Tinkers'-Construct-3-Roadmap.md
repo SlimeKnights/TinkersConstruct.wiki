@@ -1,11 +1,9 @@
 ## Final 1.16 build
 
-1.16 is currently planned to receive 1 more build with a few features and bug fixes. The following are possible 1.18 features to get backported into the final build.
+1.16 is currently planned to receive at least 1 more build with a few features and bug fixes. The following are possible 1.18 features to get backported into the final build.
 
 ### General
 
-* Add gold, iron, copper, and cobalt platforms, a new decorative block with unique connection behavior
-* Add gold bars
 * Fix bone models having the wrong display properties
 
 ### Smeltery
@@ -14,15 +12,8 @@
 * Marked seared blocks as "fire" to mob pathing when the smeltery is active, should prevent pathfinding from accidently killing pets
 * Added geore support for smeltery melting
 
-#### Ores
-
-* Foundry byproduct amount config option
-
 #### Automation
 
-* Scorched basin and table now require a cast to perform recipes, making it better for composite automation
-* Gold platforms and gold bars can be used as a "blank cast" in scorched basins and tables
-* Casting tables now swap the input and output when applied a redstone pulse. Helps with automating cast creation or swapping casts
 * Casting tables have better comparator behavior
     * Signal strength of 0 means empty
     * Signal strength of 1 means it has a cast
@@ -32,8 +23,9 @@
 
 ### Tools
 
-* Adjust slimeskull durabilities so repair makes more sense
+* Adjust slimeskull durability so repair makes more sense
 * Move keybinds to their own control category
+* Looting on chestplates is now an upgrade instead of an ability, and requires unarmed
 * Fix random material deserializer in tool loot condition
 
 ### Modifiers
@@ -42,11 +34,12 @@
 * Consider splitting haste into mining and attack speed, using another item as a temporary recipe
 * Diamonds now only give +250 durability on armor, as vanilla armor seems balanced at lower durability
 * Improve performance of modifier hooks a bit
-* Autosmelt is not crafted using blazing bone
+* Autosmelt is now crafted using blazing bone
 * Fix some modifiers causing you to have 3 hands when holding a map
 
 ### World
 
+* Add config option for dragon scale drop
 * Allow configuration over both spacing and separation of slime islands, should reduce chance of many islands in a small area
 * Fix some trapdoor variants not orienting properly
 * Fix skyslime grass on enderslime dirt having the wrong model
@@ -54,7 +47,7 @@
 ### Textures
 
 * Recolored old copper textures and used for hepatizon, as that one never got proper textures
-* Nahuatl now uses wood as a base, and several repair kit only materials use rock or wood
+* Nahuatl now uses wood textures as a base, and several repair kit only materials use rock or wood
 
 ### Book
 
@@ -68,16 +61,6 @@
 ## Near future breaking changes
 
 This section notes some upcoming changes to 1.18 that may break addons. Ideally most of them will be done before the next alpha.
-
-### Tooltip colors
-
-Modifier and harvest level tooltip colors are extracted, changing a lot of the modifier constructors. Change is relatively straightforward, but was not practical to do without a breaking change.
-
-### Material variants
-
-Allows materials to be specified as `<modId>:<name>#<variant>` (or `<modId>:<name>` for the default variant) to give a material with one set of stats and traits multiple texture and name variants. A prime example of this is rock, which has stone, granite, andesite, diorite, etc. as variants.
-
-Variants can also have different recipe usage, such as melting bronze tool parts into either tinkers or tin bronze.
 
 ### Dynamic modifiers
 
@@ -98,7 +81,7 @@ This section contains features that we want done before marking the mod as relea
 **Worldgen**
 
 * Update ender slime island foliage to a chorus like plant
-* Added purple end slimewood variant. No logs, just planks will be available
+* Add purple end slimewood variant. No logs, just planks will be available
 
 ### Tools
 
@@ -123,6 +106,7 @@ Tools that I would like to include, but may not make it before the first beta
 **Materials**
 
 * Tier 1: Chorus (partially implemented as slimeshells use it to repair)
+* Tier 1: Split flint into variants, notably basalt but possibly a couple more. Needs a name for the base material
 * Tier 2: End Stone
 * Tier 4: Bauxite
 
