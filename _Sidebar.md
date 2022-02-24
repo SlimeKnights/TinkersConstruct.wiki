@@ -13,11 +13,12 @@
 
 ### 1.16 (TiC 3)
 #### Players
+* [[FAQ|Tinkers' Construct 3 FAQ]]
 * [[What's New?|New-in-Tinkers'-Construct-3]]
 * [[Roadmap|Tinkers' Construct 3 Roadmap]]
-* [[FAQ|Tinkers' Construct 3 FAQ]]
-* [[Modifiers vs. Enchantments]]
 * [[Commands]]
+* [[Design Documents|Tinkers' Construct 3 Design Documents]]
+
 #### Datapacks
 * [[Datapack Modifiers]]
 * [[Modifier Slot Types]]
