@@ -10,8 +10,6 @@
 
 * Deprecate blank gold casts. Recipe usages move to either gold ingots or any cast variant now
 * Marked seared blocks as "fire" to mob pathing when the smeltery is active, should prevent pathfinding from accidently killing pets
-* Added geore support for smeltery melting
-
 #### Automation
 
 * Casting tables have better comparator behavior
