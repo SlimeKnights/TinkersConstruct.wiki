@@ -117,6 +117,7 @@ Tools that I would like to include, but may not make it before the first beta
 * Blocking
     * Battle sign ability as a modifier
     * If used on a battle sign, upgrades to full blocking like shields
+* Bow modifiers
 
 ### Ore
 
@@ -160,7 +161,6 @@ This section just describes some content that will be in the mod eventually, but
 
 **Modifiers**
 
-* Bow modifiers
 * Throwing
 * Charge attack modifier
 
