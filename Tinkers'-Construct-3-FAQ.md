@@ -1,5 +1,7 @@
 This FAQ is for questions related to Tinkers' Construct 3 gameplay. For questions related to Tinkers' Construct 2, see [[Tinkers' Construct 2 FAQ]]. For questions not related to gameplay, see [[General FAQ]]
 
+If you were told to read this page to see if your answer is questioned, at minimum please read the question titles to check if any are your problem, if so click the link and read the answer.
+
 <table>
   <thead><th>Table of Contents</th></thead>
   <tbody><td>
