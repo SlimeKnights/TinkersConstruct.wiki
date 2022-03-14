@@ -12,8 +12,8 @@ In general, design docs are updated to the latest 1.18 build with the addition o
 
 * [Tools](https://docs.google.com/spreadsheets/d/1SLqUg2Rg3HxTaJD97gXw3fipkz-jTY78k8JrunJhFic/edit#gid=0): Contains information on tools, tool parts, armor, and projectile added by the mod.
 * [Tool upgrades](https://docs.google.com/drawings/d/1OjAT9ySZ3pXVbgXZY5RpfNkpVWJ5ectsqEbYELlU7OQ/edit): Visual chart connecting related tools and their upgrades.
-* [Modifiers and traits](https://docs.google.com/spreadsheets/d/17qwV8UOR0DBsUqbxyernG4e4LtjAZ55DMAqnJWc2kLw/edit#gid=713076058): Detailed trait descriptions for each material, along with detailed modifier descriptions.
-* [Material tiers](https://docs.google.com/spreadsheets/d/10nTUAQ5iPhzyf8BTlX9Wy9spJLbYrziYeCwZWcD5xJ0/edit#gid=0): Classification of materials into tiers and stat types, along with a listing of tool stats. Contains some unfinished material information on bows.
+* [Modifiers and traits](https://docs.google.com/spreadsheets/d/17qwV8UOR0DBsUqbxyernG4e4LtjAZ55DMAqnJWc2kLw/edit) ([1.16](https://docs.google.com/spreadsheets/d/18duuzGfy3-AF9zUTsl_wg-osdjykvkZzpJT2EiR5UuM/edit)): Detailed trait descriptions for each material, along with detailed modifier descriptions.
+* [Material tiers](https://docs.google.com/spreadsheets/d/10nTUAQ5iPhzyf8BTlX9Wy9spJLbYrziYeCwZWcD5xJ0/edit) ([1.16](https://docs.google.com/spreadsheets/d/1fx9SF4K_6Eg9LBCuaV43bdyuh5KgNZsAIY6fkYAFbYQ/edit)): Classification of materials into tiers and stat types, along with a listing of tool stats. Contains some unfinished material information on bows.
 * [[Modifiers vs. Enchantments]]: Discussion on what makes modifiers different from enchantments, and how they are balanced. Useful for considering how to adapt an enchantment into a modifier or vice versa.
 
 ## Smeltery
