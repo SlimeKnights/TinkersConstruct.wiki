@@ -4,36 +4,35 @@
 
 ### General
 
+* Consider smooth basalt blast furnace recipe
 * Fix bone models having the wrong display properties
 
 ### Smeltery
 
+* Casting recipe for magma from blazing blood
+* Craft seared reinforcement using scorched stone as well
 * Deprecate blank gold casts. Recipe usages move to either gold ingots or any cast variant now
 * Marked seared blocks as "fire" to mob pathing when the smeltery is active, should prevent pathfinding from accidently killing pets
-#### Automation
-
-* Casting tables have better comparator behavior
-    * Signal strength of 0 means empty
-    * Signal strength of 1 means it has a cast
-    * Signal strength of 2-10 means a recipe is in progress with between 0% and 99% fluid required
-    * Signal strength of 11-14 mean the recipe is cooling, from 0% to 99% cool
-    * Signal strength of 15 means the recipe is done cooling an has an output
 
 ### Tools
 
-* Adjust slimeskull durability so repair makes more sense
-* Move keybinds to their own control category
-* Looting on chestplates is now an upgrade instead of an ability, and requires unarmed
-* Fix random material deserializer in tool loot condition
+* Adjust slimeskull durability so repair makes more sense (committed)
+* Move keybinds to their own control category (committed)
+* Looting on chestplates is now an upgrade instead of an ability, and properly requires unarmed
+* Added two new binding only materials: ancient hide and darkthread
+* Allow wood tool parts to be crafted using bamboo
+* Fix armor enchantment glints
+* Fix random material deserializer in tool loot condition (committed)
 
 ### Modifiers
 
 * Added protection as a new ability modifier. Grants 6% general protection at level 1 on each piece, and 4% at level 2 or more.
-* Consider splitting haste into mining and attack speed, using another item as a temporary recipe
 * Diamonds now only give +250 durability on armor, as vanilla armor seems balanced at lower durability
-* Improve performance of modifier hooks a bit
-* Autosmelt is now crafted using blazing bone
-* Fix some modifiers causing you to have 3 hands when holding a map
+* Autosmelt has a new recipe using coal and a blast furnace
+* Add four new embellishment types: debris & obsidian for plate, and clay & honey for slimesuit
+* Consider backporting Killager and emerald tweaks
+* Update interaction modifier recipes to use cobalt
+* Fix some modifiers causing you to have 3 hands when holding a map (committed)
 
 ### World
 
@@ -45,7 +44,7 @@
 ### Textures
 
 * Recolored old copper textures and used for hepatizon, as that one never got proper textures
-* Nahuatl now uses wood textures as a base, and several repair kit only materials use rock or wood
+* Nahuatl now uses wood textures as a base, and several repair kit only materials use rock or wood (committed)
 
 ### Book
 
