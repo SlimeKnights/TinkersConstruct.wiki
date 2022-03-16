@@ -2,58 +2,68 @@
 
 1.16 is currently planned to receive at least 1 more build with a few features and bug fixes. The following are possible 1.18 features to get backported into the final build.
 
-### General
-
-* Consider smooth basalt blast furnace recipe
-* Fix bone models having the wrong display properties
-
-### Smeltery
-
-* Casting recipe for magma from blazing blood
-* Craft seared reinforcement using scorched stone as well
-* Deprecate blank gold casts. Recipe usages move to either gold ingots or any cast variant now
-* Marked seared blocks as "fire" to mob pathing when the smeltery is active, should prevent pathfinding from accidently killing pets
-
 ### Tools
 
-* Adjust slimeskull durability so repair makes more sense (committed)
-* Move keybinds to their own control category (committed)
-* Looting on chestplates is now an upgrade instead of an ability, and properly requires unarmed
-* Added two new binding only materials: ancient hide and darkthread
-* Allow wood tool parts to be crafted using bamboo
-* Fix armor enchantment glints
-* Fix random material deserializer in tool loot condition (committed)
+* Update slimeskull durability to make repairing less expensive
+* Fix custom armor not always showing the enchantment glint
+* Fix plate armor being repaired with manyullyn instead of cobalt
+
+### Materials
+
+* Added config to disable dragon scale drops
+* Added darkthread, a binding only composite of obsidian and string that grants a tool looting
+* Added ancient hide, a binding only composite of ancient debris and leather that grant a tool fortune
+* Tweak textures of nahuatl by using wood as a base
+* Tweak textures of several materials that only exist as repair kits
+* Fix invariant being backwards
+* Fix random material deserializer crashing (used for tools in loot tables)
+* Fix bone items having wrong orientation in hand
+* Fix some compat material recipes not disabling properly when the material is not present
 
 ### Modifiers
 
-* Added protection as a new ability modifier. Grants 6% general protection at level 1 on each piece, and 4% at level 2 or more.
-* Diamonds now only give +250 durability on armor, as vanilla armor seems balanced at lower durability
-* Autosmelt has a new recipe using coal and a blast furnace
-* Add four new embellishment types: debris & obsidian for plate, and clay & honey for slimesuit
-* Consider backporting Killager and emerald tweaks
-* Update interaction modifier recipes to use cobalt
-* Fix some modifiers causing you to have 3 hands when holding a map (committed)
+* Added protection modifier, a new ability providing general protection. Together with the defense slot modifiers, armor can now reach levels of protection comparable to netherite armor
+* Added clay and honey as embellishments for slimesuit
+* Added obsidian and debris as embellishments for plate armor
+* Move tinkers keybindings to their own category
+* Diamond now only boosts armor durability by 250 instead of 500 to be more inline with vanilla diamond armor
+* Improve tooltips on several modifiers, notably adding a tooltip to temperate
+* Fix extra hand when holding map with some armor modifiers
+
+### Modifier recipes
+
+* Netherite embellishment now costs nuggets instead of ingots
+* Exchanging and autosmelt can now be added to all harvest tools instead of just "primary" harvest tools
+* Players now have a higher drop rate of heads from severing, making it possible to get 100% drop rate with the right modifiers
+* Interaction modifiers such as tilling and pathing now use cobalt instead of netherite scrap in the recipe
+* Allow creating seared reinforcement using scorched stone, for nether runs
+* Looting on chestplates is now an upgrade, and now properly requires unarmed to make it more clear it only affects unarmed attacks
+* Make autosmelt recipe a bit cheaper, making it possible with overworld resources
+* Fix toolbelt having a max of level 1
+
+### Smeltery
+
+* Discourage mobs from pathfinding into an active smeltery or foundry
+* Cast chest can now be crafted using any cast type. This is more consistent with the recipe in 1.18, where blank casts no longer exist
+* Add recipes for casting magma using blazing blood and slime
 
 ### World
 
-* Add config option for dragon scale drop
-* Allow configuration over both spacing and separation of slime islands, should reduce chance of many islands in a small area
-* Fix some trapdoor variants not orienting properly
-* Fix skyslime grass on enderslime dirt having the wrong model
+* Fix skyslime grass on ender dirt having the wrong texture
+* Fix trapdoor textures orienting wrongly when opened
 
-### Textures
+### Books
 
-* Recolored old copper textures and used for hepatizon, as that one never got proper textures
-* Nahuatl now uses wood textures as a base, and several repair kit only materials use rock or wood (committed)
+* Improve page for repair kits
+* Fix some typos in books
 
-### Book
+### Data
 
-* Correct header for weapon abilities in mighty smelting
-
-### API
-
-* Data loaders now have timers so we know if any are taking excessive amounts of time
-* Modifier recipes now support stacks of modifiable items. Not used internally, but an addon requested it
+* Added timers to data loaders to keep track of how fast they load
+* Make model caches concurrent, I am told some performance mod causes a crash if they are not concurrent, and its a trivial fix
+* Make modifier recipes support stackable tinker tools. We don't use this feature internally, but an addon requested it
+* Tool stat JSON have better merging logic across multiple datapacks. Now instead of needing to provide all stats, you only need to provide the ones you change. For example, you can change the harvest level of a material without being forced to override its durability, attack damage, and mining speed
+* Make texture scanners less likely to fail if the order of resource loading changes
 
 ## Near future breaking changes
 
