@@ -18,7 +18,7 @@ In general, design docs are updated to the latest 1.18 build with the addition o
 
 ## Smeltery
 
-* [Alloy Chart](https://docs.google.com/drawings/d/1TQHHbeXNRGBd-vwkw5OaY9N3-tvIQuG6cUaiOXJho54/edit): Visual diagram of composite and alloy components and how they relate. Helpful for designing new alloys to prevent overusing or underusing certain components.
+* [Alloy Chart](https://docs.google.com/drawings/d/1TQHHbeXNRGBd-vwkw5OaY9N3-tvIQuG6cUaiOXJho54/edit) ([1.16](https://docs.google.com/drawings/d/1hg0j298beD-zXRuwCl4zq7YVZ_p0xi_JgK7hRNPa2vA/edit)): Visual diagram of composite and alloy components and how they relate. Helpful for designing new alloys to prevent overusing or underusing certain components.
 
 ## Technical
 
