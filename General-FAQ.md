@@ -20,11 +20,11 @@ This FAQ is for general questions related to SlimeKnight's mods. For questions a
 
 ## What versions of Minecraft do you support?
 
-We currently support primarily 1.18.1, both for new features and for bug fixes. Any mods that are still in active development and not yet on 1.18 will likely be ported in the future. We no longer officially support any versions before 1.16 (notably 1.12 or 1.7), you are unlikely to get support for that. 1.16 is at an end of new feature support, getting just bug fix support.
+We currently support primarily 1.18.1, with 1.18.2 coming soon. If you want to know why 1.18.2 is taking so long, its because I have a life outside making you mods, so I suggest paying attention to the old proverb "good things come to those who wait".
 
-We will update to 1.18.2 when we have time. There are also a few bugs in forge we are waiting on fixes for, notably a replacement for the [tag empty recipe condition](https://github.com/MinecraftForge/MinecraftForge/issues/8509).
+Any mods that are still in active development and not yet on 1.18 will likely be ported in the future. We no longer officially support any versions before 1.16 (notably 1.12 or 1.7), you are unlikely to get support for that. 1.16 is at an end of new feature support, getting just bug fix support for mods that made it to 1.18.2.
 
-If you want help with gameplay, you are free to ask on [our discord](https://discord.gg/njGrvuh), though note we may be limited help with 1.7.10 or 1.12 due to how old those versions are. Additionally, anything older than 1.7.10 and any version between 1.8 and 1.11 are entirely unsupported. Make sure to mention what version you are talking about if asking about any version other than 1.18, as otherwise we will answer for 1.18.
+If you want help with gameplay, you are free to ask on [our discord](https://discord.gg/njGrvuh), though note we may be limited help with 1.7.10 or 1.12 due to how old those versions are (its been years, so we may have forgotten details). Additionally, anything older than 1.7.10 and any version between 1.8 and 1.11 are entirely unsupported. Make sure to mention what version you are talking about if asking about any version other than 1.18, as otherwise we will answer for 1.18.
 
 ## Can you backport Tinkers' Construct to X?
 
