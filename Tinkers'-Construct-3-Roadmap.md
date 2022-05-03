@@ -13,6 +13,7 @@ This section notes some upcoming changes to 1.18 that may break addons. These wi
 
 **Modifiers**
 
+* Added Wetting, leggings ability like spilling, except the fluid applies to yourself on damage
 * Necrotic now heals a constant percentage on crit instead of healing a random amount every hit
 * Enderporting now triggers when harvesting crops
 * Exchanging no longer requires the tool to be effective to trigger
@@ -61,6 +62,7 @@ This section notes some upcoming changes to 1.18 that may break addons. These wi
 
 ### API
 
+* Added unarmed tag, preferred to use over chestplates for melee modifiers
 * `SingleUseModifier` is now `NoLevelsModifier`, as the earlier name was confusing
 * Tool stats now can specify a filter tag, items not in that tag will not support the stat
 
