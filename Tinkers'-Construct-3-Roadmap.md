@@ -1,10 +1,86 @@
-## Near future breaking changes
+## 1.18.2 changes
 
 This section notes some upcoming changes to 1.18 that may break addons. These will be done as part of 1.18.2
 
-### Dynamic modifiers
+### Tools
 
-Allows modifiers to be registered using JSON. Will change how a lot of current modifiers are structured, and will mean any code doing modifier ID lookups or syncing modifier lists over the network will need to change.
+* Fix tools in bonus chests not having any modifier slots
+
+**Travelers Gear**
+
+* Travelers gear now protects against freezing
+* Travelers boots now allow walking on powdered snow
+
+**Modifiers**
+
+* Necrotic now heals a constant percentage on crit instead of healing a random amount every hit
+* Enderporting now triggers when harvesting crops
+* Exchanging no longer requires the tool to be effective to trigger
+* Split haste into armor haste and melee/harvest haste. If you migrate a world from 1.18.1 or before, you may need to use a wet sponge to remove then reapply haste to your chestplate.
+* Overslime now applies a debuff to armor. Overforced now counts as a slime friend to prevent the debuff
+* Zoom now requires spy glasses to apply
+
+**Materials**
+
+* Fix tinkers bronze redirecting to a material that does not always exist
+
+### Tables
+
+* Fix part builder slider being invisible
+* Fix a dupe with specifically sized part builder recipes
+
+### Smeltery
+
+* Fix alloyer closing its UI on block update
+* Removed removing of cut copper from copper (implemented in forge)
+
+**Foods**
+
+* Added soup and honey as fluids
+* New fluids can be used in slurping/spilling to restore hunger
+* Bees now melt into honey
+* Honey is now used in pig iron instead of clay
+
+### Books
+
+**Encyclopedia**
+
+* Now crafted by pouring molten gold on a book
+* Every time you craft one of the other guidebooks, more sections will appear in the encyclopedia
+* Means you can use the encyclopedia even before you have nether access
+* Fix pocket chain being marked as slotless
+* Fix many tools having outdated stats
+
+### Gadgets
+
+**Punji sticks**
+* Returned from 1.12
+* Deal a bit less damage, but no longer conflict with potions
+* Nicer hitbox
+* Crafted using bamboo
+
+### API
+
+* `SingleUseModifier` is now `NoLevelsModifier`, as the earlier name was confusing
+* Tool stats now can specify a filter tag, items not in that tag will not support the stat
+
+**Container Transfer**
+
+* New JSON allowing fluid to be extracted from items that are not forge fluid containers
+* Triggers in game when right clicking any of our tanks
+
+**Dynamic Modifiers**
+
+* Modifiers can be registered with JSON.
+* Addons can register new JSON serializers, and are encouraged to do so over static
+* Currently the base mod registers 6 different serializers, though more will be added later
+* Likely in the future most modifiers will be moved to dynamic modifiers to allow datapacks to rebalance modifiers
+* Documentation for theses is planned but not finished. If you want to help out the mod this is a great place to contribute
+
+**Removed Modifier Item Salvage**
+
+* Removing modifiers now only restores modifier slots, no more item salvage
+* Was causing problems in design with some future feature ideas
 
 ## Before release
 
