@@ -4,6 +4,7 @@ This section notes some upcoming changes to 1.18 that may break addons. These wi
 
 ### Tools
 
+* Experimental: broad tools are no longer two handed. Want to see if this plans better before fully removing the feature, so feedback is welcome
 * Fix tools in bonus chests not having any modifier slots
 
 **Travelers Gear**
@@ -14,6 +15,7 @@ This section notes some upcoming changes to 1.18 that may break addons. These wi
 **Modifiers**
 
 * Added Wetting, leggings ability like spilling, except the fluid applies to yourself on damage
+* Added Step Up, a leggings modifier that increases the step height of a player
 * Necrotic now heals a constant percentage on crit instead of healing a random amount every hit
 * Enderporting now triggers when harvesting crops
 * Exchanging no longer requires the tool to be effective to trigger
@@ -23,6 +25,7 @@ This section notes some upcoming changes to 1.18 that may break addons. These wi
 
 **Materials**
 
+* Dwarven was rebalanced. Now gives a percentage debuff at high elevations, and bases the buffs and debuffs off the world max height and 0 instead of sea level
 * Fix tinkers bronze redirecting to a material that does not always exist
 
 ### Tables
@@ -32,8 +35,10 @@ This section notes some upcoming changes to 1.18 that may break addons. These wi
 
 ### Smeltery
 
-* Fix alloyer closing its UI on block update
+* Smeltery controller is now crafted using seared bricks block instead of a heater, to encourage keeping your melter functional
 * Removed removing of cut copper from copper (implemented in forge)
+* Fix alloyer closing its UI on block update
+* Fix foundry byproducts adjusting the rate twice on a client connected to a server
 
 **Foods**
 
@@ -52,7 +57,9 @@ This section notes some upcoming changes to 1.18 that may break addons. These wi
 * Fix pocket chain being marked as slotless
 * Fix many tools having outdated stats
 
-### Gadgets
+### Gadgets & World
+
+* Fixed slimy trees not growing above y=256
 
 **Punji sticks**
 * Returned from 1.12
@@ -78,6 +85,12 @@ This section notes some upcoming changes to 1.18 that may break addons. These wi
 * Currently the base mod registers 6 different serializers, though more will be added later
 * Likely in the future most modifiers will be moved to dynamic modifiers to allow datapacks to rebalance modifiers
 * Documentation for theses is planned but not finished. If you want to help out the mod this is a great place to contribute
+
+**Moved spilling**
+
+* Spilling recipe JSON are now defined in their own folder instead of being in recipes
+* As a result of this change, spilling recipes no longer synchronize spilling effects with the client, making a ne spilling effect only require serverside changes (and reducing network traffic)
+* For addons that add spilling effects to new fluids, there is a data provider in `tconstruct.library.data.tinkering` to use
 
 **Removed Modifier Item Salvage**
 
