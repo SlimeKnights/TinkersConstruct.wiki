@@ -11,7 +11,7 @@
 * [[Overwriting Harvest Levels]]
 * [[World Generators for SimpleRetrogen]]
 
-### 1.16 (TiC 3)
+### 1.16+ (TiC 3)
 #### Players
 * [[FAQ|Tinkers' Construct 3 FAQ]]
 * [[What's New?|New-in-Tinkers'-Construct-3]]
