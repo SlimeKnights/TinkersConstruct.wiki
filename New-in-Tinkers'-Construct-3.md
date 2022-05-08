@@ -212,9 +212,9 @@ For a full list of modifiers and traits, see [this spreadsheet](https://docs.goo
 * Modifiers are now divided into 5 categories:
     * *Upgrades*: Classic modifiers common to TiC 1 and TiC 2. Requires upgrade slots
     * *Abilities*: Stronger and more unique modifiers, such as silk touch or luck. Requires ability slots
-    * *Armor*: Special modifier type available on armor or shields
-    * *Free*: Modifiers that can be applied without any slot restriction
-    * *Traits*: Additional modifiers applied based on the materials
+    * *Defense*: Special modifier type available on armor or shields
+    * *Slotless*: Modifiers that can be applied without any slot restriction
+    * *Traits*: Additional modifiers applied based on the construction of the tool, typically material or tool traits
 
 **Trait rebalancing**
 
@@ -228,7 +228,7 @@ For a full list of modifiers and traits, see [this spreadsheet](https://docs.goo
 * Reinforced V no longer grants unbreakable
     * Bonus is now based on the vanilla formula, which makes the first levels stronger
     * Unbreakable has been moved to an ability, with Reinforced V as a prerequisite
-* Emerald now grants bonus damage to illagers
+* Emerald now grants bonuses to conditional modifiers
 * Haste is a bit stronger to be more in line with the efficiency enchantment
 * Autosmelt and luck currently do not have special interactions
     * Likely we will leave out the interactions, as the main use (multiplying ingots) is coming to vanilla in 1.17
