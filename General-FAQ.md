@@ -20,9 +20,7 @@ This FAQ is for general questions related to SlimeKnight's mods. For questions a
 
 ## What versions of Minecraft do you support?
 
-We currently support primarily 1.18.1, with 1.18.2 coming soon. If you want to know why 1.18.2 is taking so long, its because I have a life outside making you mods, so I suggest paying attention to the old proverb "good things come to those who wait".
-
-Any mods that are still in active development and not yet on 1.18 will likely be ported in the future. We no longer officially support any versions before 1.16 (notably 1.12 or 1.7), you are unlikely to get support for that. 1.16 is at an end of new feature support, getting just bug fix support for mods that made it to 1.18.2.
+We currently support primarily 1.18.2. Any mods that are still in active development and not yet on 1.18 will likely be ported directly to 1.18.2 in the future. We no longer officially support any versions before 1.16 (notably 1.12 or 1.7), you are unlikely to get support for that. 1.16 is at an end of new feature support, getting just bug fix support for mods that made it to 1.18.2.
 
 If you want help with gameplay, you are free to ask on [our discord](https://discord.gg/njGrvuh), though note we may be limited help with 1.7.10 or 1.12 due to how old those versions are (its been years, so we may have forgotten details). Additionally, anything older than 1.7.10 and any version between 1.8 and 1.11 are entirely unsupported. Make sure to mention what version you are talking about if asking about any version other than 1.18, as otherwise we will answer for 1.18.
 
@@ -30,7 +28,7 @@ If you want help with gameplay, you are free to ask on [our discord](https://dis
 
 If Tinkers' Construct skipped a Minecraft version, we have no plans to backport to it, so don't ask. We additionally have no plans to backport features from newer versions of Tinkers' Construct to older versions.
 
-Note for 1.16.4 specifically, we require features from some of the latest Forge builds, which are only on 1.16.5. There is no reason you should still be on 1.16.4 as nearly every mod that works on 1.16.4 also works on 1.16.5. For 1.17, we opted to skip to 1.18 as we would rather not port the mod to 1.17 then immediately abandon it leaving users with potential bugs, we do not have time to maintain the mod for 3 versions (even 2 is a lot).
+Note for 1.16.4 and 1.18.1 specifically, we require features from some of the latest Forge builds, which are only on newer minor versions. There is no reason you should still be on the earlier version as most mods have ported by this time. If you wish to still use 1.18.1 specifically, we have builds there, just accept that there are bugs. For 1.17, we opted to skip to 1.18 as we would rather not port the mod to 1.17 then immediately abandon it leaving users with potential bugs, we do not have time to maintain the mod for 3 versions (even 2 is a lot).
 
 ## Where are the builds? I cannot find them on CurseForge!
 
