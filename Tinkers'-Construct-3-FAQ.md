@@ -81,7 +81,7 @@ The tool forge was replaced with the Tinker's Anvil. Combine any 3 metal alloy b
 
 ## How do I craft a smeltery controller?
 
-First, create a seared melter and place it above either a seared heater or a seared tank filled with lava. Next, use it to melt 4 ingots worth of molten copper, and pour those on a seared heater in a casting basin. Note after melting the copper, you can immediately reuse the heater you used to melt the copper. 
+First, create a seared melter and place it above either a seared heater or a seared tank filled with lava. Next, use it to melt 4 ingots worth of molten copper, and pour those on seared bricks (or seared heater in 1.18.1 and earlier) in a casting basin. Note after melting the copper, you can immediately reuse the heater you used to melt the copper. 
 
 ## How do I get cobalt ore?
 
