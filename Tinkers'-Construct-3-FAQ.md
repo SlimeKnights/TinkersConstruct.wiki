@@ -24,6 +24,8 @@ If you were told to read this page to see if your answer is questioned, at minim
 - [What is the foundry? How do I build the foundry?](#what-is-the-foundry-how-do-i-build-the-foundry)
 - [Why won't my tools level up? Can I play tool leveling for Tinkers' Construct 3?](#why-wont-my-tools-level-up-can-i-play-tool-leveling-for-tinkers-construct-3)
 - [Where did the Tinkers armor go?](#where-did-the-tinkers-armor-go)
+- [Where did shovels go?](#where-did-shovels-go)
+- [Why did you ruin slime boots?](#why-did-you-ruin-slime-boots)
 - [What mods are compatible with Tinkers?](#what-mods-are-compatible-with-tinkers)
 </td>
 </table>
@@ -130,6 +132,17 @@ Tool leveling was added by an addon, it was never part of the base mod. The mod 
 Constructs Armory is another addon, this one made by TheIllusiveC4. He has no current timeline, but has discussed some plans for the mod's future on [his discord](https://discord.gg/JWgrdwt).
 
 Note that Tinkers' Construct also adds armor in 1.16, but its not the same as Constructs Armory. Instead of having one set with many materials, the base mod adds multiple sets with one material balanced around different amounts of protection, durability, modifier slots, and starting traits.
+
+
+## Where did shovels go?
+
+Shovels were replaced by the pickadze and the mattock, both of which can break dirt blocks but have an extra feature on top. Since the mattock was in the mod as effectively a stronger shovel, the shovel felt out of place. Rather than making up some arbitrary ability to justify shovels, we opted to remove the shovel in favor of shovel alternatives. If you really want a tool that looks like a big spoon, consider the excavator.
+
+No, we do not need to have shovels just because vanilla does, we can make our own design choices. And no, this is not up for debate. Dislike that there are no shovels? Write an addon that adds shovels.
+
+## Why did you ruin slime boots?
+
+Slime boots are not ruined. Firstly, while at first glance it may appear they are gated behind the end, you can get the bouncy modifier for your plate or travelers boots as early as the nether. Secondly, while the boot physics are a bit different than before, the primary reason for the change was to prevent bugs with infinite momentum that existed both on 1.12 and with new 1.16 features such as dolphins grace.
 
 ## What mods are compatible with Tinkers?
 
