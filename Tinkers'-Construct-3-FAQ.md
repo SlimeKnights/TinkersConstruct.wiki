@@ -131,9 +131,9 @@ Tool leveling was added by an addon, it was never part of the base mod. The mod 
 ## Where did the Tinkers armor go?
 > Discord command `!armor`
 
-Tinkers' Construct adds armor that is quite similar to the armor from Tinkers' Construct 1 for 1.7.10 and below. Its not the same as Constructs Armory; instead of having one set with many materials, the base mod adds multiple sets with one material balanced around different amounts of protection, durability, modifier slots, and starting traits. We have no plans to add armor with arbitrary material variants; however if you just want the textures to look like other metals see the embellishment modifier.
-
 The armor with multiple material variants was from an addon called Constructs' Armory, which is made by TheIllusiveC4. It was never part of the base mod. C4 has no current timeline, but has discussed some plans for the mod's future on [his discord](https://discord.gg/JWgrdwt).
+
+Tinkers' Construct adds armor that is quite similar to the armor from Tinkers' Construct 1 for 1.7.10 and below. Its not the same as Constructs Armory: instead of having one set with many materials, there are three sets made of a single material balanced around different amounts of protection, durability, modifier slots, and starting traits. We have no plans to add armor with arbitrary material variants; however if you just want the textures to look like other metals see the embellishment modifier.
 
 ## Where did shovels go?
 
