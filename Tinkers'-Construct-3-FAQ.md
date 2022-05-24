@@ -129,11 +129,11 @@ Also, because people keep assuming things we never said, the foundry does not ha
 Tool leveling was added by an addon, it was never part of the base mod. The mod is not updated to 1.16+, as its main developer is no longer active. The current Tinkers' Construct team has no plans to update the mod, but we expect another author will update it in the near future. If you are interested in the idea, a couple of our developers have ideas for tool leveling we are willing to discuss [on our Discord](https://discord.gg/njGrvuh)
 
 ## Where did the Tinkers armor go?
+> Discord command `!armor`
 
-Constructs Armory is another addon, this one made by TheIllusiveC4. He has no current timeline, but has discussed some plans for the mod's future on [his discord](https://discord.gg/JWgrdwt).
+Tinkers' Construct adds armor that is quite similar to the armor from Tinkers' Construct 1 for 1.7.10 and below. Its not the same as Constructs Armory; instead of having one set with many materials, the base mod adds multiple sets with one material balanced around different amounts of protection, durability, modifier slots, and starting traits. We have no plans to add armor with arbitrary material variants; however if you just want the textures to look like other metals see the embellishment modifier.
 
-Note that Tinkers' Construct also adds armor in 1.16, but its not the same as Constructs Armory. Instead of having one set with many materials, the base mod adds multiple sets with one material balanced around different amounts of protection, durability, modifier slots, and starting traits.
-
+The armor with multiple material variants was from an addon called Constructs' Armory, which is made by TheIllusiveC4. It was never part of the base mod. C4 has no current timeline, but has discussed some plans for the mod's future on [his discord](https://discord.gg/JWgrdwt).
 
 ## Where did shovels go?
 
