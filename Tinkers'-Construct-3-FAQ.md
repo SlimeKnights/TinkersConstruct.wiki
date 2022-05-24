@@ -26,6 +26,7 @@ If you were told to read this page to see if your answer is questioned, at minim
 - [Where did the Tinkers armor go?](#where-did-the-tinkers-armor-go)
 - [Where did shovels go?](#where-did-shovels-go)
 - [Why did you ruin slime boots?](#why-did-you-ruin-slime-boots)
+- [How do I configure slime islands?](#how-do-i-configure-slime-islands)
 - [What mods are compatible with Tinkers?](#what-mods-are-compatible-with-tinkers)
 </td>
 </table>
@@ -143,6 +144,10 @@ No, we do not need to have shovels just because vanilla does, we can make our ow
 ## Why did you ruin slime boots?
 
 Slime boots are not ruined. Firstly, while at first glance it may appear they are gated behind the end, you can get the bouncy modifier for your plate or travelers boots as early as the nether. Secondly, while the boot physics are a bit different than before, the primary reason for the change was to prevent bugs with infinite momentum that existed both on 1.12 and with new 1.16 features such as dolphins grace.
+
+## How do I configure slime islands?
+
+As of 1.18.2, datapacks have a lot more control over structures. You can find our placement settings for islands in the mod JAR, and copy them into a datapack to replace our settings. To disable, make the structures array empty. See [The Minecraft Wiki](https://minecraft.fandom.com/wiki/Custom_world_generation#Structure_sets) for more info.
 
 ## What mods are compatible with Tinkers?
 
