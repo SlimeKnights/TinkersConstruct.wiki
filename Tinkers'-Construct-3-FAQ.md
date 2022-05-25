@@ -148,7 +148,9 @@ Slime boots are not ruined. Firstly, while at first glance it may appear they ar
 ## How do I configure slime islands?
 > Discord command <code>!islands
 
-As of 1.18.2, datapacks have a lot more control over structures. You can find our placement settings for islands in the mod JAR, and copy them into a datapack to replace our settings. To disable, make the structures array empty. See [The Minecraft Wiki](https://minecraft.fandom.com/wiki/Custom_world_generation#Structure_sets) for more info.
+As of 1.18.2, datapacks have a lot more control over structures. You can find our placement settings for islands in the mod JAR, and copy them into a datapack to replace our settings. __To disable, make the structures array empty__. See [The Minecraft Wiki](https://minecraft.fandom.com/wiki/Custom_world_generation#Structure_sets) for more info, such as how to make them more or less common.
+
+Yes, we know there are still config options for geodes, that is because geodes are features while islands are structures. Its incredibly difficult to add config for a structure outside of datapacks, and its impossible to add config for a feature through datapacks and remain compatible with other mods. 
 
 ## What mods are compatible with Tinkers?
 
