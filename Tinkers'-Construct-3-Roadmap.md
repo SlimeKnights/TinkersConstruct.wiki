@@ -40,7 +40,7 @@ Tools that I would like to include, but may not make it before the first beta
 * Tier 1: Chorus (partially implemented as slimeshells use it to repair)
 * Tier 1: Split flint into variants, notably basalt but possibly a couple more. Needs a name for the base material
 * Tier 2: End Stone
-* Tier 4: Bauxite
+* Tier 4: Bismuth
 
 **Modifiers**
 
@@ -55,7 +55,7 @@ Tools that I would like to include, but may not make it before the first beta
 
 ### Ore
 
-* Add bauxite ore to the end
+* Add bismuth ore to the end
 
 ### Smeltery
 
