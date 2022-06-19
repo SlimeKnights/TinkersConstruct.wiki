@@ -66,11 +66,13 @@ This section discusses changes to the world module
     * Spawn in the overworld ocean
     * Loaded with earth slimes (vanilla slimes) and the new greenheart slimy trees
     * Spawn in blue or green dirt variants, all types with green foliage
+    * Earth slimes spawn with various types of helmets rarely, including iron, leather, and even turtle shells
 * Sky slime islands
     * Spawn in the sky as before, though probably a bit less commonly
     * Congealed slime trees replaced with new skyroot slimy wood tree
     * Spawn in blue or green dirt variants, all types with blue foliage
     * Sky slimes have overcome their weakness of falling off the island by bouncing
+    * Skyslimes may spawn with plate helmets or travelers goggles
 * Nether slime islands renamed to blood islands
     * Spawn with orange dirt and red foliage
     * "Trees" are called bloodshrooms, a huge fungus variant obtained from red slimy nylium
@@ -79,7 +81,8 @@ This section discusses changes to the world module
 * Purple slimes islands got tired of the dumb blue slimes, so they migrated to the end to start their own society
     * They actually prefer the name enderslime now
     * Enderslime mobs can be found now, who teleport for attacking and defense
-    * Enderslimes are the most advanced of the slimes, some may even wear armor in the future
+    * Enderslimes are the most advanced of the slimes, they may even start building larger structures in the future
+    * Enderslimes may spawn wearing slimeskull disguises
 * Slimy Saplings
     * As mentioned earlier, saplings now have slimy wood instead of congealed slime for the stems
     * Slimy wood has a hard outer bark layer and a squishy inner slimy wood layer, meaning the effective tool changes when stripping
@@ -311,6 +314,8 @@ Armor has some different rules for how modifiers apply. All armor is crafted in 
 * *Armor*: Available in three sets: travelers gear, plate armor, and slimesuit.
 * *Shield*: Planned in three variants: travelers shield, plate shield, and slimeshield.
 
+This feature replaces slime boots, notably using the bouncy modifer.
+
 ### Ranged
 
 These weapons make use of drawspeed and projectile behavior. All ranged weapons are not yet implemented, so designs are subject to change.
@@ -539,6 +544,11 @@ This page discusses some of the new features that do not fit in any other sectio
 
 * I (KnightMiner) does not really like wooden hoppers
 * A lot of wooden hopper mods exist
+
+**Slime boots**
+
+* The original variants of slime boots in each color was replaced by the bouncy modifier on armor
+* Ender slimeboots can still be crafted as part of the slime suit, they have bouncy for free, along with leaping and higher upgrade slots
 
 **Content moved to Natura**
 
