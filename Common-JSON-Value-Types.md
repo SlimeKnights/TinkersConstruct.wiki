@@ -52,7 +52,7 @@ This ingredient serves two purposes: creating an ingredient that matches a mater
 * `type` (string): Always `tconstruct:material`.
 * `item` ([Item](#resourcelocation)): Item matched by this ingredient. Should be a material item.
 * `tag` ([Item Tag](#resourcelocation)): Makes the ingredient match any item in this tag.
-* `tag` ([MaterialId](#resourcelocation)): If set, the ingredient must have this material. If unset any material is valid and the display list will expand to show all material variants.
+* `material` ([MaterialId](#resourcelocation)): If set, the ingredient must have this material. If unset any material is valid and the display list will expand to show all material variants.
 
 ### FluidIngredient
 
