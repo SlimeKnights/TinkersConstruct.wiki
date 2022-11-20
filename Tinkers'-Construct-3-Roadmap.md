@@ -2,6 +2,23 @@
 
 Features in the next build for 1.18.
 
+### Modifier Worktable
+
+New table block for modifying your tool's modifiers.
+
+* Crafted using seared stone and some rocks for the legs. Rocks affect the texture, can be any stone variant supported by tools
+* Can remove modifiers using a wet sponge or liquid venom. This replaces the tinker station recipe
+* Can hide modifiers using a potion of invisibility. Hiding can be reverted using a bucket of milk
+* Can reorder modifiers using a compass
+
+### Bottles
+
+* Bottles can now be filled with more fluids
+* All 5 types of slime (earth, sky, ichor, ender, and blood) can be put into bottles and drunk for special effects
+* Magma cream can also be placed in a bottle
+* Slime bottles and magma bottles can be created using the relevant congealed block in a brewing stand
+* Venom can also be bottled. Drinking grants both strength and poison, or it can be used to remove modifiers
+
 ### Modifiers
 
 * Melting modifier now allows using a smeltery or foundry controller as an alternative to the melter.
@@ -27,6 +44,8 @@ Features in the next build for 1.18.
 ### Misc
 
 * Obsidian can now be alloyed using mushroom stew as an alternative to water. 
+* Added a config option to force enable recipes using slime crystals, by default they are changed to fallbacks if geodes are disabled
+* Enchanted tools no longer have z-fighting when placed on tables
 
 ### Books
 
@@ -48,16 +67,6 @@ These are features that we would like in a release before we work on 1.19, or fe
 * Have a distinct set of materials compared to melee/harvest weapons, including some unique materials.
 * Will include several new modifiers.
 * Arrows will no longer be modifiable, instead many previous arrow modifiers will have an alternative you apply to bows directly (e.g. power on bows replaces sharpness on arrows)
-
-### Modifier Workstation
-
-* New tinker table to modify your modifiers
-* Allows reordering modifiers, altering their key modifiers, removing modifiers, and more.
-* Recipes will function as a weird cross between the tinker station and the part builder:
-    * On the left, will include a tool slot and 2-3 material slots.
-    * After adding the tool and required materials, a list of modifiers that can be modified will appear as buttons.
-    * Selecting a modifier then removing the tool will leave it improved
-* Requires modifier tags and modifier icons (funny how both are in the next build)
 
 ### Shields
 
@@ -122,31 +131,41 @@ This section contains features that we want done before marking the mod as relea
 * Would all be on the ceiling
 * Geodes may partially replace this, not sure
 
-**Bismuth**
+**End Ore**
 
-* Rainbow gem metal of the end
-* Google pictures of it, it looks awesome
-* Might need to tweak its name as some mods add boring overworld bismuth. Suppose I could call it Ender Bismuth
-* Will be used in alloys or as a tool material
+* Names pending
+* Unstable ore of the end
+* Will explode if mined improperly
+* To properly mine the ore, you need to use the melting modifier and obtain it as a liquid
+* If casted into ingots, the ingots will explode after a short time
+* To process the ore:
+    * Place the unstable ingot in the soul forge, and extract the negative soul. This leaves a positive ingot behind
+    * Place the negative soul into a hollow ingot to produce a negative ingot
+* Unstable, negative, and positive are all temporary names
+* At least one of the three will look like bismuth. Google pictures of it, it looks awesome
+* Negative and positive will be tier 4 materials used in alloys. Unstable may be used in other crafting recipes but cannot be used as a material
 
 ### End Materials
 
 * Tier 1: Chorus (partially implemented as slimeshells use it to repair)
 * Tier 2: End Stone
-* Tier 3: Dragonstone
-* Tier 4: Bismuth
+* Tier 4: Unnamed Positive Metal, Unnamed Negative Metal, Dragonstone
 * Tier 5: Alexandrite, Ebonite, and KnightSlime
 
 ### Soul Forge
 
-* Nether tool table, suck the souls out of materials and put into other materials
+* End multiblock, suck the souls out of materials and put into other materials
 * Allow for the creation of hollow, soul steel, and other cool tool materials
 * New way to add modifiers to tools
 
-### Beyond Smelteries
+### Sublimery
 
-* Endery (upside down/gasses)
-* "Smeltery sandwich"
+* Upsidedown smeltery unlocked at the end of the nether
+* Created using slimestone (slime on calcite) and queens slime
+* Allows melting items into gases, processing redstone, ichor, glowstone, experience, lapis, and dragon's breath
+* Can melt entities into experience
+* Cannot hold liquids, only gases
+* Allow redstone, glowstone, and lapis to make chromata, a new tool material
 
 ### Throwing weapons
 
@@ -162,6 +181,7 @@ This section contains features that we want done before marking the mod as relea
 
 * Consumes experience fluid from the tools tank to repair the tool
 * Replaces mending moss
+* May end up being a trait of one of the tier 4 or 5 materials
 
 **Some modifier with a cool name**
 
