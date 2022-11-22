@@ -38,14 +38,23 @@ New table block for modifying your tool's modifiers.
     * Now requires an upgrade slot instead of an ability slot
     * Can now open inventory by sneaking and interacting even without pockets
 * Pocket chain was removed. For shield strap, just add a second level. For tool belt, use the new slotless upgrades
+* Spilling
+    * Most metals now have unique spilling effects, many in loose reference to the Cosmere
 * No refunds are given for ability slots spent on these modifiers before this update, if you wish to reclaim those slots, use a wet sponge before updating.
 * Fix certain modded items being allowed in tool belts that shouldn't, notably custom shulker boxes or Create's tool box. If anything seems to be missed, there is a tag blacklist or a method that mod can override.
+
+### Materials
+
+* Chorus: tier 1 end material with the enderference trait that stops teleportation
+* End Stone: New variant of whitestone, making that material available without zinc or tin (though much later game)
 
 ### Misc
 
 * Obsidian can now be alloyed using mushroom stew as an alternative to water. 
 * Added a config option to force enable recipes using slime crystals, by default they are changed to fallbacks if geodes are disabled
-* Enchanted tools no longer have z-fighting when placed on tables
+* Enchanted tools no longer have z-fighting when placed on tables.
+* All bone materials now can use their respective bone in the part builder. Before bloodbone, necronium, and blazing bone were composite casting exclusive. The bone items of course still require composite casting to create.
+* Improve speed of texture lookups by a bit. Does not appear to be significant in most packs, but there were some reports of long load times so I tried to improve it where I could.
 
 ### Books
 
@@ -100,11 +109,6 @@ These are features that we would like in a release before we work on 1.19, or fe
 
 ### Modifiers
 
-**Overclocked**
-
-* Replacement for blasting from 1.12
-* Speeds up the tool against all blocks at the cost of reducing block drops
-
 **Blocking**
 
 * Not sure you need me to explain what this does
@@ -147,10 +151,15 @@ This section contains features that we want done before marking the mod as relea
 
 ### End Materials
 
-* Tier 1: Chorus (partially implemented as slimeshells use it to repair)
-* Tier 2: End Stone
-* Tier 4: Unnamed Positive Metal, Unnamed Negative Metal, Dragonstone
-* Tier 5: Alexandrite, Ebonite, and KnightSlime
+* Tier 4: Soulsteal, Shaluth, Dragonstone, Hollow
+* Tier 5: Alexandrite, Ebonite,  Matthium, and KnightSlime
+
+
+### Later modifiers
+
+**Gardite**
+
+* The ultimate tier modifier. Boosts the tool based on the number of low tier materials
 
 ### Soul Forge
 
