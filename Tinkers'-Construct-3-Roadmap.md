@@ -55,6 +55,8 @@ New table block for modifying your tool's modifiers.
 * Enchanted tools no longer have z-fighting when placed on tables.
 * All bone materials now can use their respective bone in the part builder. Before bloodbone, necronium, and blazing bone were composite casting exclusive. The bone items of course still require composite casting to create.
 * Improve speed of texture lookups by a bit. Does not appear to be significant in most packs, but there were some reports of long load times so I tried to improve it where I could.
+* Sand casts, gold bars, and platforms can now be placed in cast chests.
+* Fix clear glass not being meltable.
 
 ### Books
 
@@ -76,6 +78,13 @@ These are features that we would like in a release before we work on 1.19, or fe
 * Have a distinct set of materials compared to melee/harvest weapons, including some unique materials.
 * Will include several new modifiers.
 * Arrows will no longer be modifiable, instead many previous arrow modifiers will have an alternative you apply to bows directly (e.g. power on bows replaces sharpness on arrows)
+
+
+### Fluid Cannon
+
+* Uses bow stats to shoot balls of fluid
+* Projectiles are less affected by gravity than bows, but have limited range
+* Effects on hit applied based on fluid type used, same registry as spilling, slurping, and all the others
 
 ### Shields
 
@@ -149,11 +158,10 @@ This section contains features that we want done before marking the mod as relea
 * At least one of the three will look like bismuth. Google pictures of it, it looks awesome
 * Negative and positive will be tier 4 materials used in alloys. Unstable may be used in other crafting recipes but cannot be used as a material
 
-### End Materials
+### More Materials
 
-* Tier 4: Soulsteal, Shaluth, Dragonstone, Hollow
+* Tier 4: Soulsteal, Shaluth, Dragonstone, Hollow, Chromata
 * Tier 5: Alexandrite, Ebonite,  Matthium, and KnightSlime
-
 
 ### Later modifiers
 
@@ -191,6 +199,10 @@ This section contains features that we want done before marking the mod as relea
 * Consumes experience fluid from the tools tank to repair the tool
 * Replaces mending moss
 * May end up being a trait of one of the tier 4 or 5 materials
+
+**Spitting**
+
+* Helmet modifier to spray fluid on your enemies
 
 **Some modifier with a cool name**
 
