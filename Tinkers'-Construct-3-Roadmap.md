@@ -232,6 +232,7 @@ This section contains features that we want done before marking the mod as relea
 ## Weird ideas that need more work
 
 **Smeltery interface**
-    * Allows accessing the UI fluid tank
-    * Comparator signal for tank level
-    * On pulse, switches fluid order (bottom to top? Top to bottom?)
+
+* Allows accessing the UI fluid tank
+* Comparator signal for tank level
+* On pulse, switches fluid order (bottom to top? Top to bottom?)
