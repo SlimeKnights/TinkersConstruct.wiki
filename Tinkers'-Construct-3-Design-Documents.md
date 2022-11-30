@@ -6,6 +6,7 @@ In general, design docs are updated to the latest 1.18 build with the addition o
 
 * [[What's New|New in Tinkers' Construct 3]]: Summary of new features added to or planned for Tinkers' Construct 3.
 * [[Roadmap|Tinkers' Construct 3 Roadmap]]: Contains information on features that are planned for the near future.
+* [Missing Features](https://docs.google.com/spreadsheets/d/1CuGKWMtrX-RM26U2xEdrpt5HCYLywQcr_qWhvzyYOGc/edit?usp=sharing): Features from TiC 1 or TiC 2 that are not currently present in TiC 3. Also lists some addons that were not ported and alternatives to their features.
 * [Unofficial Alternatives](https://docs.google.com/spreadsheets/d/1gOxPm37wu8Y9vVewNYv8JAxfkPQmkUfvnSjsk_sMiBo/edit?usp=sharing): Mods similar to Tinkers' Construct on various Minecraft platforms.
 
 ## Tools
