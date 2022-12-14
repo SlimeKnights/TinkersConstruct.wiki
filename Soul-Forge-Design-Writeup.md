@@ -21,6 +21,9 @@ Hollow comes in several forms:
     * Molten form obtained from extracting souls from molten metals or melting hollow ingots, nuggets, and blocks.
     * Molten hollow can also be created by melting hollow gems, which destabilizes the gem into metal.
     * Used to create hollow tool parts, and in crafting most soul forge components.
+* Hollow rods less used but needed for some recipes.
+    * Obtained from bones or casting molten hollow in a rod cast.
+    * Can be crafted into hollow dust.
 * Hollow dust is the least stable form.
     * It is obtained from extracting souls from any other item or block.
     * Powdered liquid form and gaseous form can be obtained from extracting souls from various liquids.
@@ -72,12 +75,12 @@ The soul merger is fueled by gaseous experience, and will merge souls from the s
 
 The soul forge can be used to create several unique materials:
 
-* Soulsteel (tier 4): Created from the primary soul of soulsteel and placed in a hollow ingot
-* Shaluth (tier 4): Created from the secondary soul of teantium placed in a hollow ingot
-* Alexandrite (tier 5): Merged from souls of diamond, emerald, ender, and shaluth, which is then placed in a hollow gem
-* Ebonite (tier 5): Merged from souls of blazing bone, shulker shell, bloodbone, and soulsteel, which is then placed in a lot of hollow dust
-* KnightSlime (tier 5): liquid alloy alloy from enderslime, dragonstone, shaluth, and cobalt
-* Matthium (tier 5): gaseous alloy from dragons breath, soulsteel, redstone, and experience
+* Soulsteel (tier 4): Created from the primary soul of soulsteel and placed in a hollow ingot.
+* Shaluth (tier 4): Created from the secondary soul of teantium placed in a hollow ingot.
+* Alexandrite (tier 5): Merged from souls of diamond, emerald, ender, and shaluth, which is then placed in a hollow gem.
+* Ebonite (tier 5): Merged from souls of blazing bone, shulker shell, bloodbone, and soulsteel, which is then placed in hollow rods.
+* KnightSlime (tier 5): liquid alloy alloy from enderslime, dragonstone, shaluth, and cobalt.
+* Matthium (tier 5): gaseous alloy from dragons breath, soulsteel, redstone, and experience.
 * Gardite (modifier): created by pouring rainbow slime (alloy of earthslime, skyslime, enderslime, and ichor) on a hollow gem.
 
 In addition to unique materials, the soul forge can be used in alchemy to produce:
