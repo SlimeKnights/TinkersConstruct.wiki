@@ -75,7 +75,7 @@ The soul forge can be used to create several unique materials:
 * Soulsteel (tier 4): Created from the primary soul of soulsteel and placed in a hollow ingot
 * Shaluth (tier 4): Created from the secondary soul of teantium placed in a hollow ingot
 * Alexandrite (tier 5): Merged from souls of diamond, emerald, ender, and shaluth, which is then placed in a hollow gem
-* Ebonite (tier 5): Merged from souls of blazing bone, shulker shell, bloodbone, and soulsteel, which is then placed in a hollow gem
+* Ebonite (tier 5): Merged from souls of blazing bone, shulker shell, bloodbone, and soulsteel, which is then placed in a lot of hollow dust
 * KnightSlime (tier 5): liquid alloy alloy from enderslime, dragonstone, shaluth, and cobalt
 * Matthium (tier 5): gaseous alloy from dragons breath, soulsteel, redstone, and experience
 * Gardite (modifier): created by pouring rainbow slime (alloy of earthslime, skyslime, enderslime, and ichor) on a hollow gem.
