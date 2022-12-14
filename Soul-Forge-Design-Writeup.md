@@ -80,7 +80,12 @@ The soul forge can be used to create several unique materials:
 * Matthium (tier 5): gaseous alloy from dragons breath, soulsteel, redstone, and experience
 * Gardite (modifier): created by pouring rainbow slime (alloy of earthslime, skyslime, enderslime, and ichor) on a hollow gem.
 
-In addition to unique materials, the soul forge can be used in alchemy to produce iron, gold, copper, and cobalt.
+In addition to unique materials, the soul forge can be used in alchemy to produce:
+
+* Iron: Clay + Gunpowder + Skyslime
+* Copper: Sand + Redstone + Earthslime
+* Gold: Gravel + Glowstone + Ichor
+* Cobalt: Soul Sand + Lapis Lazuli + Enderslime
 
 ## Soul Slots
 
