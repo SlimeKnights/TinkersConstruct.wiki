@@ -2,6 +2,87 @@
 
 Features in the next build for 1.18.
 
+### Bows
+
+**Variants**
+
+* Crossbows are the small variant, designed for high speed arrow launching and fireworks
+* Longbows are the large variant, designed for high damage projectiles
+
+**Materials**
+
+* Bow materials are a distinct set of materials from melee/harvest materials. This means while there are many common materials, there are some unique bow materials and some unique melee/harvest materials.
+* Bow limbs affect bow durability, accuracy, drawspeed, and arrow velocity (which in turn affects damage)
+* Bow grips affect bow durability, melee attack damage, and accuracy
+* Bow limbs, grips, and bowstrings all add traits designed with ranged weapons in mind
+
+**Modifiers**
+
+* Support all existing modifiers related to durability
+* Most right click interaction modifiers work on bows, but are activated on left click instead
+* Experienced and looting are both available, affecting monsters killed by arrows fired from this bow
+* Diamond boosts bow projectile damage, longbows can receive power to further boost projectile damage
+* Netherite boosts arrow velocity
+* Emerald boosts bow accuracy. Trueshot and blindshot increase or decrease accuracy further
+* All bows can receive fiery (flame), punch, freezing, piercing (not vanilla), impaling (piercing in vanilla), and necrotic to boost arrows
+* Bows can also receive multishot, crystalshot (infinity), and quivers
+* Crossbows can receive quickcharge to boost drawspeed and receive sinistral to allow better crossbow dual wielding
+* Longbows can receive scope to zoom in on the target
+
+### Modifier changes
+
+* Instead of lustrous (platinum) boosting mining speed of ores (which overlapped a lot with blasting or melting), it now causes ores to drop bonus nuggets
+* Zoom is now an upgrade, and can be applied to any tool that supports right click interaction to make it act like a spyglass
+
+**Unarmed**
+
+* Chestplates can now receive melee modifiers to boost left click attack without needing to apply unarmed. This means it only costs upgrade slots to have good left click damage
+* If you wish to punch with the offhand, you now apply the ambidextrous modifier, any tools that had unarmed applied before this update will automatically receive ambidextrous in its place
+
+### Misc
+
+* Smeltery detection logic has been improved to better work with future multiblocks. This shouldn't cause any broken smelteries, but may change the block marked as "invalid" during building
+* Fix free sponge when removing modifiers using venom
+* Fix occasional loss of sponge when using wet sponge to remove modifiers
+
+### API & Internal
+
+**Rework modifier priority**
+
+* Modifiers with the same priority now fallback to the order they were added.
+* As a result of this change, tools that have internal modifiers like tilling now use the craftable one instead as the new modifier overrides it
+* Many internal modifiers will also show in the tooltip now instead of being hidden
+* You can use the modifier worktable to resort modifiers to choose which modifiers act
+* Some modifier priorities may need to be adjusted as part of this change for those that should have consistent behavior
+
+**Modifier hooks**
+
+* New mergable system for modifier functions
+* Use `registerHooks` to implement the hooks on a modifier
+* In the future, will make it easier to write JSON modifiers as we migrate existing hooks
+* Currently, all hooks using the old system have been migrated, as well as various new methods
+* Pay attention to deprecations on methods to keep track of what has been migrated
+
+**Stat type fallbacks**
+
+* Trait JSON now supports two custom internal types, `tconstruct:melee_harvest` and `tconstruct:ranged` which act as a fallback for any stat types in that group.
+* If a stat is missing a specific trait set, it will try the fallback before the default traits.
+* Addons can register their own fallbacks for custom stat types they add
+
+**Left click modifiers**
+
+* Bows and longbows support running modifiers on left click
+* Any interactions that require holding down right click cannot be used on left click, but most other modifiers can be implemented
+* You likely will want to migrate any existing interaction modifiers to the new hooks to get support
+
+**Tool tags**
+
+* Deprecated one handed and two handed, that system while nice in theory ended up being too cumbersome
+* Added interactable left, interactable right, and interactable armor for the three types of tools that can run interaction hooks. The hooks also now pass a parameter for the type. By default, anything using the deprecated one handed or two handed tags are added to interactable right
+* Added ranged tags for bows, longbows, and crossbows
+
+
+
 ## Before 1.19
 
 These are features that we would like in a release before we work on 1.19, or features we are currently working on. This is not to say after these features are done that 1.19 will be the next goal, simply these are things we do not wish to move on without adding. Depending on Mojang's roadmap for 1.20, some of these features may get delayed, the sort below is mostly a priority sort.
