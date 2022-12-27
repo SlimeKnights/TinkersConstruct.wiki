@@ -44,30 +44,37 @@ Features in the next build for 1.18.
 * Chestplates can now receive melee modifiers to boost left click attack without needing to apply unarmed. This means it only costs upgrade slots to have good left click damage
 * If you wish to punch with the offhand, you now apply the ambidextrous modifier, any tools that had unarmed applied before this update will automatically receive ambidextrous in its place
 
+### Smeltery
+
+* Smeltery detection logic has been improved to better work with future multiblocks. This shouldn't cause any broken smelteries, but may change the block marked as "invalid" during building
+* Pewter now is alloyed from tin +lead if tin is available, for compatibility with Alomancy. If no tin is available, it will continue to use iron + lead.
+* Allow casting potions and tipped arrows.
+* Fix stack size 1 slimy bottles not returning their bottles when drunk.
+
 ### Books & Language
 
 * Guidebooks have all been updated with information on crossbows and longbows
 * Big thanks as usual to Shiny for helping keep the books up to date
 * Fix various typos and inaccuracies from older content
 * Update Japanese Translation (thanks TwelveYO21)
+* Update Chinese Translation (thanks Cactusstudent and ChuijkYahus)
 * Add a new translation key for the format of a tool name, to allow languages to change the separator or switch the order of the words if desired
 
 ### JEI
 
+* Tools in JEI now show variants for binding only materials
 * Fix tools in modifier recipes not showing the focused tool (showing all valid tools instead)
 * Fix usage on a slimeskull not showing valid modifiers
 
 ### Misc
 
-* Smeltery detection logic has been improved to better work with future multiblocks. This shouldn't cause any broken smelteries, but may change the block marked as "invalid" during building
-* Pewter now is alloyed from tin +lead if tin is available, for compataibility with Allomancy. If no tin is available, it will continue to use iron + lead.
 * Slimy ferns and saplings can now be placed in flower pots
 * Fix free sponge when removing modifiers using venom
 * Fix occasional loss of sponge when using wet sponge to remove modifiers
-* Fix stack size 1 slimy bottles not returning their bottles when drunk
 * Fix AOE block breaking not spawning particles for all the blocks
 * Fix item deletion when using a bundle to take items out of the crafting station
 * Fix various crashes and otherwise unwelcome behavior when opening our UIs in spectator mode. Please let us know if any blocks do not work as expected.
+* Fix modifier log missing texture config being ignored.
 
 ### API & Internal
 
@@ -88,6 +95,7 @@ Features in the next build for 1.18.
 * In the future, will make it easier to write JSON modifiers as we migrate existing hooks
 * Currently, all hooks using the old system have been migrated, as well as various new methods
 * Pay attention to deprecations on methods to keep track of what has been migrated
+* Implement hook fired post block transform (thanks Pyre540)
 
 **Stat type fallbacks**
 
