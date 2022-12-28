@@ -48,8 +48,12 @@ This section discusses changes to the world module
 * Cobalt ore returns
     * Instead of just alloying into manyullyn, cobalt has a few more alloys now
     * Cobalt is also used in crafting some special smeltery components
-* Bismuth ore (planned)
+* Teantium ore (planned)
     * New end ore found in the outer islands
+    * Requires netherite harvest tier
+    * If mined with regular tools, explodes
+    * To successfully mine, need to use the melting modifier
+    * Can be processed into soulsteel and shaluth, but cannot be used directly
 * Ardite ore has been removed
     * Potentially moved to Natura, but not used in Tinkers in either case
     * Manyullyn specifically is now alloyed from cobalt and molten debris (ancient debris)
@@ -136,10 +140,11 @@ This page describes some of the new content related to tools mechanics, includin
     * Only will be able to rename a tool when first crafted
     * After the initial craft, an anvil will be required to rename tools
 
-**Modifier Worktable** (planned)
+**Modifier Worktable**
 
 * New table to allow modifying modifiers on a tool
-* Example usage include reordering modifiers, changing keybindings, and removing modifiers
+* Current recipes include reordering modifiers, hiding modifiers, and removing modifiers
+* Future plans include adjusting keybindings and configuring the slimestaff
 
 **Improved Crafting Station**
 
@@ -165,28 +170,28 @@ This page describes some of the new content related to tools mechanics, includin
 * Materials now come in more clearly defined tiers, and all are divided into general, weapon, harvest, or special materials
 * Tier 1:
     * Starting tool tier
-    * Includes wood, stone, flint, and bone
+    * Includes wood, stone, flint, bone, copper, and bamboo
     * In the nether, this tier uses nether woods, basalt, blackstone, and necrotic bones
     * In the end, this tier consists of chorus
 * Tier 2
     * Requires ores or the melter to obtain materials
-    * Includes iron, copper, slimewood, seared stone, and bloodbone
+    * Includes iron, slimewood, seared stone, and bloodbone
     * In the nether, this tier includes scorched stone
-    * In the end, this tier includes end stone
     * The emerald modifier will also upgrade a tool to tier 2
 * Tier 3:
     * Requires alloying to obtain materials
     * Includes nahuatl, slimesteel, tinker's bronze, pig iron, and rose gold
-    * In the nether, this tier includes cobalt and hollow
-    * In the end, this tier includes dragonstone
+    * In the nether, this tier includes cobalt and blazing bone
+    * In the end, this tier includes end stone
     * The diamond modifier will also upgrade a tool to tier 3
 * Tier 4:
     * Requires nether access to obtain materials
-    * Includes manyullyn, hepatizon, queen's slime, soulsteel, and blazing bone
+    * Includes manyullyn, hepatizon, queen's slime, soulsteel, and chromata
+    * In the end, this tier includes hollow, shaluth, soulsteel, re'dur, and bamboom
     * The netherite modifier will also upgrade a tool to tier 4, requires either the diamond or emerald modifier
 * Tier 5:
     * Requires end access to obtain materials
-    * Includes KnightSlime, Ebonite, and Alexandrite
+    * Includes KnightSlime, Ebonite, Alexandrite, and Matthium
     * The Gardite modifier will also upgrade a tool to tier 5, requires either netherite or worldbound
 
 **Stat updates**
@@ -198,6 +203,14 @@ This page describes some of the new content related to tools mechanics, includin
 * Bindings reworked:
     * Bindings no longer have any stats
     * Instead, the purpose of bindings are to let you choose the trait you wish without concern for material tiers
+* Bow Limb reworked:
+    * Now include durability, velocity, drawspeed, and accuracy
+    * Now have useful bow traits
+* Bow Grips:
+    * New part type exclusive to bows
+    * Include melee damage, accuracy, and durability multiplier
+* Bowstrings
+    * Now have traits instead of just being texture variants
 
 **Part Cleanup**
 
