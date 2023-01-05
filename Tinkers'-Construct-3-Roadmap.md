@@ -2,6 +2,58 @@
 
 Features in the next build for 1.18.
 
+### Modifiers
+
+* Added depth strider, works like the vanilla modifier
+* Make soul speed more consistent with vanilla
+* Crystalshots go ding instead of twing
+* Prevent enderporting arrows from teleporting you if the arrow is in another dimension
+* Bows, armor, and flint and brick now get luck instead of looting. Turns out giving them looting led to an accidental exploit with modifier slots
+* Merge tool and armor haste into one modifier
+* Merge tool and armor knockback into one modifier
+* Projectiles now ignite targets for longer at higher levels of fiery
+* Fix insatiable not properly boosting ranged damage
+
+**Modifier crystals**
+
+* New item for applying a modifier without paying its standard item cost
+* Useful for modpack makers if they want to gift modifiers without them having other uses
+* Can be obtained by extracting enchantments from books or enchanted tools in the modifier worktable
+* Can also be obtained by extracting modifiers from a tool, as an end game version of modifier removal
+
+### Tools
+
+* Fix crossbows shooting fireworks too low
+* Fix longbow model holding the longbow at the wrong spot
+
+### World
+
+* Slimy dirt can now be casted using liquid slime on dirt
+* Slimy dirt can now be blasted to produce slime crystals
+
+### Advancements
+
+* Added bamboo to material master
+* Update abilities for ability advancement
+* Fix material master using the wrong variant of bronze
+
+### Language
+
+* Remove square brackets from trick quiver selection notification
+* Rename weapon categories to melee
+* Mention bows in lightweight tooltip
+* Fix grip stat tooltips being wrong
+* Fix impaling having the wrong tooltip
+* Fix wrong quick charge max level
+* Fix shield strap saying its an ability
+
+### API
+
+* Added enchantment to modifier mapping. By default we support vanilla, Cyclic, Ensorcellation, and Wall Jump
+* Added modifier predicates, used in many recipes related to modifiers. Will likely migrate `ModifierMatch` to something similar in the future.
+* Worktable recipes now include additional context in some hooks
+* Fix typo in ID for repulsive
+
 ## Before 1.19
 
 These are features that we would like in a release before we work on 1.19, or features we are currently working on. This is not to say after these features are done that 1.19 will be the next goal, simply these are things we do not wish to move on without adding. Depending on Mojang's roadmap for 1.20, some of these features may get delayed, the sort below is mostly a priority sort.
