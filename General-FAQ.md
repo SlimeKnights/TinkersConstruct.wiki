@@ -20,7 +20,7 @@ This FAQ is for general questions related to SlimeKnight's mods. For questions a
 
 ## What versions of Minecraft do you support?
 
-We currently only support 1.18.2 for most of our mods. 1.19 is too new and unstable to support, and our 1.18.2 mods have major features that have not been finished because we have been too busy porting to new versions. 1.16 is end of life, so new features and changes from 1.18.2 will not be backported, but major bugs may be fixed. Anything before 1.16.5 is no longer supported.
+We currently only support 1.18.2 for most of our mods. We want to spend some time finishing up the content backlog before we move onto 1.19. We plan to skip 1.19.2 entirely, so when we do update it will be to 1.19.3. 1.16 is end of life, so new features and changes from 1.18.2 will not be backported, but major bugs may be fixed. Anything before 1.16.5 is no longer supported.
 
 If you want help with gameplay, you are free to ask on [our discord](https://discord.gg/njGrvuh), though note help with 1.7.10 or 1.12 may be limited due to how old those versions are (its been years, details are forgotten). Additionally, anything older than 1.7.10 and any version between 1.8 and 1.11 are entirely unsupported. Make sure to mention what version you are talking about if asking about any version other than 1.18, as otherwise we will answer for 1.18.
 
