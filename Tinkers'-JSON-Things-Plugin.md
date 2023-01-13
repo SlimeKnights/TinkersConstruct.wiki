@@ -10,7 +10,7 @@ While usage of default keys varies, it is always recommended to set `group` to s
 
 Casts items are not special, so the standard `plain` type will work for creating casts. Casts do not have a special model, but do have a few notable tags and recipes.
 
-The base mod has 3 types of casts: gold casts (reusable), sand casts (single use), and red sand casts (single use, alternate texture). When creating cast items, if you add them to the [appropriate tags](https://github.com/SlimeKnights/TinkersThings/tree/main/src/data/tconstruct/tags/items/casts), they will automatically get applicable recycling recipes.
+The base mod has 3 types of casts: gold casts (reusable), sand casts (single use), and red sand casts (single use, alternate texture). When creating cast items, if you add them to the [appropriate tags](https://github.com/SlimeKnights/TinkersThings/tree/main/src/data/tconstruct/tags/items/casts), they will automatically get applicable recycling recipes, while single use/multi use is defined by the JSON recipes.
 
 Sand casts are typically created [using a molding table recipe](https://github.com/SlimeKnights/TinkersThings/blob/main/src/data/tinkers_things/recipes/large_repair_kit_sand_cast_creation.json), while gold casts are created [with a casting table recipe](https://github.com/SlimeKnights/TinkersThings/blob/main/src/data/tinkers_things/recipes/large_repair_kit_gold_cast_creation.json). Note that there is no difference between recipes for tool parts or non-tool parts for cast creation.
 
