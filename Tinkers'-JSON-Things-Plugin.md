@@ -1,12 +1,12 @@
 Tinkers' Construct adds support for the mod [Json Things](https://www.curseforge.com/minecraft/mc-mods/json-things), enabling you to create new tools and tool parts without writing any code. This page describes all the supported item types. See the [Json Things documentation](https://github.com/gigaherz/JsonThings/blob/1.18/documentation/Introduction.md) for more info on how to add things.
 
-## Items
+# Items
 
 Tinkers' Construct adds in several new item types described in the sections below. Items are placed under `things/<pack id>/items/`, with the `type` key set to the ID described below.
 
 While usage of default keys varies, it is always recommended to set `group` to set item creative tabs.
 
-### Casts
+## Casts
 
 Casts items are not special, so the standard `plain` type will work for creating casts. Casts do not have a special model, but do have a few notable tags and recipes.
 
@@ -14,7 +14,7 @@ The base mod has 3 types of casts: gold casts (reusable), sand casts (single use
 
 Sand casts are typically created [using a molding table recipe](https://github.com/SlimeKnights/TinkersThings/blob/main/src/data/tinkers_things/recipes/large_repair_kit_sand_cast_creation.json), while gold casts are created [with a casting table recipe](https://github.com/SlimeKnights/TinkersThings/blob/main/src/data/tinkers_things/recipes/large_repair_kit_gold_cast_creation.json). Note that there is no difference between recipes for tool parts or non-tool parts for cast creation.
 
-### Material items
+## Material items
 
 Tinkers' Construct has two types of material items, `tconstruct:tool_part`, and `tconstruct:repair_kit`.
 
@@ -28,7 +28,7 @@ And the following assets:
 * [Model](https://github.com/SlimeKnights/TinkersThings/blob/main/src/assets/tinkers_things/models/item/large_repair_kit.json): Using the `tconstruct:material` loader will color the part based on the material
 * [Generator Part Textures](https://github.com/SlimeKnights/TinkersThings/blob/main/src/assets/tinkers_things/tinkering/generator_part_textures.json#L4): Will allow you to generate material textures using the [[command|Texture Generators (Data Packs)]]
 
-#### Tool Parts
+### Tool Parts
 
 Tool parts have the following keys in JSON:
 
@@ -37,7 +37,7 @@ Tool parts have the following keys in JSON:
 
 Tool parts are the only items valid for usage in tool definitions of multipart tools
 
-#### Repair Kits
+### Repair Kits
 > [Example](https://github.com/SlimeKnights/TinkersThings/blob/main/src/things/tinkers_things/item/large_repair_kit.json)
 
 repair kits have the following keys in JSON:
@@ -47,7 +47,7 @@ repair kits have the following keys in JSON:
 
 Once added, a repair kit will automatically be usable for repairing tools.
 
-### Tools
+## Tools
 
 Custom tools is the main feature gained from Json Things. There are three tool types and three armor types included in the mod. Most of the tool's behavior is controlled in the tool definition, hence these JSON files being relatively light.
 
@@ -59,7 +59,7 @@ All tool types support the resource location `stat_provider`, which can be set t
 
 In addition, it is recommended to set `"color_handler": "tconstruct:tool"` on all tools to ensure modifiers are properly colored.
 
-#### Common JSON Files
+### Common JSON Files
 
 Under assets, most tools need:
 * A model using the `tconstruct:tool` loader
@@ -74,7 +74,7 @@ Under `data`, most tools need:
 * a tool building recipe (there is a custom serializer for multipart, while any recipe serializer works for no part tools)
 * if not multipart, tool repair recipes (one for repair kits in the crafting table, one for general repair in the tinker station)
 
-#### Basic Tool
+### Basic Tool
 
 > [Example No Parts](https://github.com/SlimeKnights/TinkersThings/blob/main/src/things/tinkers_things/item/chisel.json)
 > [Example Melee Harvest](https://github.com/SlimeKnights/TinkersThings/blob/main/src/things/tinkers_things/item/halberd.json)
@@ -86,7 +86,7 @@ In addition to `stat_provider` and `color_handler`, there are the following keys
 * `type`: always `tconstruct:tool`
 * `break_blocks_in_creative` (boolean): set to false on melee items to prevent block breaking in creative, typically used on swords
 
-#### Bow
+### Bow
 
 > [Example](https://github.com/SlimeKnights/TinkersThings/blob/main/src/things/tinkers_things/item/shortbow.json)
 
@@ -96,7 +96,7 @@ In addition to `stat_provider` and `color_handler`, there are the following keys
 
 * `type`: always `tconstruct:bow`
 
-#### Crossbow
+### Crossbow
 
 > [Example](https://github.com/SlimeKnights/TinkersThings/blob/main/src/things/tinkers_things/item/blowpipe.json)
 
@@ -107,7 +107,7 @@ In addition to `stat_provider` and `color_handler`, there are the following keys
 * `type`: always `tconstruct:crossbow`
 * `allow_fireworks` (boolean): If true, this crossbow can be loaded with fireworks. If false, only arrows are allowed
 
-#### Armor
+### Armor
 
 There are three different armor item types that can be chosen. In addition to `stat_provider` and `color_handler`, armor types share the following keys:
 
@@ -117,7 +117,7 @@ There are three different armor item types that can be chosen. In addition to `s
 
 For the item form, dyed textures and embellishment textures are added as part of modifier textures. The tool part generator work on the embellishment texture.
 
-#### Basic Armor
+### Basic Armor
 
 Basic armor is for armor with a single texture, or optionally a second to allow dyeable armor. In the base mod, travelers gear uses this type. `tconstruct:basic_armor` supports the following additional keys:
 
@@ -128,7 +128,7 @@ The base layer will be located at `assets/<texture domain>/textures/model/armor/
 
 If dyeable and the armor has been dyed, the overlays will be pulled from `assets/<texture domain>/textures/model/armor/<texture path>_overlay_1` and `assets/<texture domain>/textures/model/armor/<texture path>_overlay_2`, then tinted the appropriate color.
 
-#### Layered Embellished Armor
+### Layered Embellished Armor
 
 Layered embellished armor is for armor with a base texture and an overlay determined by embellishments. In the base mod, plate armor uses this type. `tconstruct:layered_embellished_armor` supports the following additional keys:
 
@@ -136,7 +136,7 @@ Layered embellished armor is for armor with a base texture and an overlay determ
 
 The base layer will be located at `assets/<texture domain>/textures/model/armor/<texture path>_layer_1` and `assets/<texture domain>/textures/model/armor/<texture path>_layer_2` always. The base embellishment texture is located at `assets/<texture domain>/textures/model/armor/<texture path>/layer_1` and `assets/<texture domain>/textures/model/armor/<texture path>/layer_2`, which can be added to [Generator Part Textures](https://github.com/SlimeKnights/TinkersThings/blob/main/src/assets/tinkers_things/tinkering/generator_part_textures.json) to generate additional textures, including golden (see [[command|Texture Generators (Data Packs)]]). Note at this time, it is not possible to create a new embellishment type, so you are limited to `tconstruct:plate` or `tconstruct:slime`
 
-#### Flat Embellished Armor
+### Flat Embellished Armor
 
 > [Example](https://github.com/SlimeKnights/TinkersThings/blob/main/src/things/tinkers_things/item/laminar_helmet.json)
 
