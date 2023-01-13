@@ -59,7 +59,22 @@ All tool types support the resource location `stat_provider`, which can be set t
 
 In addition, it is recommended to set `"color_handler": "tconstruct:tool"` on all tools to ensure modifiers are properly colored.
 
-#### Tool
+#### Common JSON Files
+
+Under assets, most tools need:
+* A model using the `tconstruct:tool` loader
+* Textures under `textures/item`
+* A name in language
+* For multipart tools, a description in lanaguage
+
+Under `data`, most tools need:
+* a tool definition, under `tinkering/tool_definitions`
+* if multipart, tool station layout, under `tinkering/station_layouts`
+* various tags to make modifiers and other functionality work, all relevant tags should be under `data/tconstruct/tags/items/modifiable`
+* a tool building recipe (there is a custom serializer for multipart, while any recipe serializer works for no part tools)
+* if not multipart, tool repair recipes (one for repair kits in the crafting table, one for general repair in the tinker station)
+
+#### Basic Tool
 
 > [Example No Parts](https://github.com/SlimeKnights/TinkersThings/blob/main/src/things/tinkers_things/item/chisel.json)
 > [Example Melee Harvest](https://github.com/SlimeKnights/TinkersThings/blob/main/src/things/tinkers_things/item/halberd.json)
@@ -99,6 +114,8 @@ There are three different armor item types that can be chosen. In addition to `s
 * `texture_name` (resource location): determines the texture chosen from `assets/<pack id>/textures/model/armor/`, referenced as `<texture domain>` and `<texture path>` below
 * `slot` (string): can be `helmet`, `chestplate`, `leggings`, or `boots` to determine where the armor is worn
 * `equip_sound` (resource location): sound to play when putting on the armor
+
+For the item form, dyed textures and embellishment textures are added as part of modifier textures. The tool part generator work on the embellishment texture.
 
 #### Basic Armor
 
