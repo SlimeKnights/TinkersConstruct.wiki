@@ -12,7 +12,9 @@ Features in the next build for 1.18.
 * Merge tool and armor haste into one modifier
 * Merge tool and armor knockback into one modifier
 * Projectiles now ignite targets for longer at higher levels of fiery
+* Speedy now works on held tools, though is not craftable still
 * Fix insatiable not properly boosting ranged damage
+* Fix crash on removing tool belt
 
 **Modifier crystals**
 
@@ -23,6 +25,8 @@ Features in the next build for 1.18.
 
 ### Tools
 
+* Flint and brick now has 1 level of scorching
+* Mattocks now have sticky instead of knockback
 * Fix crossbows shooting fireworks too low
 * Fix longbow model holding the longbow at the wrong spot
 
@@ -47,11 +51,28 @@ Features in the next build for 1.18.
 * Fix wrong quick charge max level
 * Fix shield strap saying its an ability
 
+### Data Packs
+
+* Stat boost modifier can now assign tool actions
+* Added `tconstruct:fast_item_use` volatile flag, will be used later for travelers shields
+* Added mob effect modifier, for a modifier that adds effects on melee, ranged, or armor counter
+* Added tags for making metal or slime based items embellishable more easily, and for dyeable armor
+* Added recipes for cobalt and enderslime embellishments, not any use in the base mod but useful for addons
+* Added config option for repair kit quality
+* Added recipe type for a material to repair tools with a modifier
+
+### JSON Things Compat
+
+* Can add tinkers items using JSON Things
+* Supports adding tool parts, repair kits, tools, bows, crossbows, and armor
+* More information can be found [on our wiki](https://github.com/SlimeKnights/TinkersConstruct/wiki/Tinkers'-JSON-Things-Plugin)
+
 ### API
 
 * Added enchantment to modifier mapping. By default we support vanilla, Cyclic, Ensorcellation, and Wall Jump
 * Added modifier predicates, used in many recipes related to modifiers. Will likely migrate `ModifierMatch` to something similar in the future.
 * Worktable recipes now include additional context in some hooks
+* Add method to register crossbow item predicates
 * Fix typo in ID for repulsive
 
 ## Before 1.19
