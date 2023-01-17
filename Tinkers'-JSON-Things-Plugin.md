@@ -122,9 +122,10 @@ For the item form, dyed textures and embellishment textures are added as part of
 Basic armor is for armor with a single texture, or optionally a second to allow dyeable armor. In the base mod, travelers gear uses this type. `tconstruct:basic_armor` supports the following additional keys:
 
 * `type`: always `tconstruct:basic_armor`
-* `dyeable` (boolean): If true, the armor will be two layer, with a base layer and a dyed overlay. If false, the armor will be one layer
+* `dyeable` (boolean): If true, the armor will be two layer, with a base layer and a dyed overlay. If false (default), the armor will be one layer
+* `has_golden` (boolean): If true (default), the armor will change textures when given the golden modifier. If false, the base texture will always be used.
 
-The base layer will be located at `assets/<texture domain>/textures/model/armor/<texture path>_layer_1` and `assets/<texture domain>/textures/model/armor/<texture path>_layer_2` when not golden. When the golden modifier is applied, the base layer is instead pulled from `assets/<texture domain>/textures/model/armor/<texture path>_golden_1` and `assets/<texture domain>/textures/model/armor/<texture path>_golden_2`.
+The base layer will be located at `assets/<texture domain>/textures/model/armor/<texture path>_layer_1` and `assets/<texture domain>/textures/model/armor/<texture path>_layer_2` when not golden. if `has_golden` and the golden modifier is applied, the base layer is instead pulled from `assets/<texture domain>/textures/model/armor/<texture path>_golden_1` and `assets/<texture domain>/textures/model/armor/<texture path>_golden_2`.
 
 If dyeable and the armor has been dyed, the overlays will be pulled from `assets/<texture domain>/textures/model/armor/<texture path>_overlay_1` and `assets/<texture domain>/textures/model/armor/<texture path>_overlay_2`, then tinted the appropriate color.
 
