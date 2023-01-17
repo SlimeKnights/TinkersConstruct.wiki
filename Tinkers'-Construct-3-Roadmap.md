@@ -30,6 +30,13 @@ Features in the next build for 1.18.
 * Fix crossbows shooting fireworks too low
 * Fix longbow model holding the longbow at the wrong spot
 
+### Smeltery
+
+* Smeltery controllers, seared drains, seared ducts, and seared chutes all support crafting from any seared to get the texture
+* Foundry controllers, scorched drains, scorched ducts, and scorched chutes all support crafting from any scorched block texture
+* All of the above also have a 3D model now (which it turns out made it easier to implement the above feature)
+* There is a new config option if you wish to show just one variant of each in JEI, just like the tables or anvils
+
 ### World
 
 * Slimy dirt can now be casted using liquid slime on dirt
@@ -74,6 +81,7 @@ Features in the next build for 1.18.
 * Worktable recipes now include additional context in some hooks
 * Add method to register crossbow item predicates
 * Fix typo in ID for repulsive
+* Change ID for the Worktable modifier tab to strongly encourage it to show after modifiers
 
 ## Before 1.19
 
