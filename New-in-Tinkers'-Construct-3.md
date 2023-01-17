@@ -261,7 +261,7 @@ These tools are available from tier 1 and onwards.
 * *Pickaxe*:
     * Adding expanders now increases the tool's depth to 1x1x3, then to 1x3x3
     * Starts with Piercing I, in exchange for a lower damage stat
-* *Pickadze*: (1.18)
+* *Pickadze*: (1.18+)
     * New tool that is a cross between a pickaxe and a shovel, mining both dirts and stones
     * Cannot break blocks above a gold harvest level
     * Adding expanders now increases the tool's height to 3 and then to 5
@@ -297,10 +297,10 @@ These tools are available from tier 1 and onwards.
 
 These tools require the Tinker's Anvil to craft, a tier 3 component. Tool parts will possibly use of the Part Forge in the future. All broad tools are two handed, meaning the offhand is unavailable while using unless the offhanded modifier is applied.
 
-* *Sledgehammer*:
+* *Sledge Hammer*:
     * Area starts at 3x3, expanders increase to 3x5 then 5x5
     * Effective against undead, starting with Smite II
-* *Veining Hammer*:
+* *Vein Hammer*:
     * Breaks a vein of ores within 2 blocks, expands up to 4 blocks with expanders
     * One of the fastest broad weapons
     * Effective against armor, starting with Piercing II
@@ -325,7 +325,7 @@ These tools require the Tinker's Anvil to craft, a tier 3 component. Tool parts 
 Armor has some different rules for how modifiers apply. All armor is crafted in the crafting station with one recipe per variant instead of being multipart.
 
 * *Armor*: Available in three sets: travelers gear, plate armor, and slimesuit.
-* *Shield*: Planned in three variants: travelers shield, plate shield, and slimeshield.
+* *Shield*: Planned in three variants: travelers shield, plate shield, and slimestaff.
 
 This feature replaces slime boots, notably using the bouncy modifer.
 
@@ -341,13 +341,12 @@ These weapons make use of drawspeed and projectile behavior. All ranged weapons 
 * *Longbow*:
     * Two handed variant of the crossbow
     * Allows much greater accuracy and more damage at the cost of slower drawspeed
-* *Slingshot*:
-    * Weapon variant of slimeslings
-    * Can fire projectile items such as snowballs, shurikens, fire charges, and splash potions
-* *Boomerang*:
-    * New throwable weapon
-    * Deals damage then returns to hand
-    * Behavior will be similar to a trident with loyalty
+* *Fluid Cannon*:
+    * Ranged weapon that fires molten metal as a weapon
+* *Flail*:
+    * New ranged weapon with a projectile you toss then pull back
+    * Deals damage both when launching and when returning
+    * Behavior will be similar to a fishing rod
 * *Spear*:
     * Cross between a boomerang and a cleaver
     * Works in melee as a high reach weapon
@@ -367,7 +366,7 @@ The following tools will be included as treasure tools. These instead of having 
 * *Trident*:
     * Cross between a throwing weapon and a melee weapon
     * Found in ocean monuments and rarely as the weapon of a drowned
-    * May or may not replace the speak
+    * May or may not replace the spear
 
 ### Removed Tools
 
@@ -394,6 +393,9 @@ These tools are not returning in Tinkers Construct 3.
 * *Rapiers*
     * Ended up being too similar to the dagger
     * The armor pierce ability was too weak against monsters, and too strong against players. The piercing modifier should be a good compromise, or the vein hammer for maximum piercing
+* *Shovels*
+    * Was just weaker than mattocks with no advantage
+    * Pickadzes were added as another alternative
 
 # Multiblocks
 
@@ -464,9 +466,9 @@ Many fluid values were changed to enforce an integer ratio between units of item
 * Bricks are now 250mb, making 4 bricks a bucket
 * Glass panes are now 250mb, making 4 glass panes a block or bucket
 
-**Ore Multiplication** (1.18)
+**Ore Multiplication** (1.18+)
 
-1.18 changed how ores drop, so the rate of ore multiplication changed.
+1.18+ changed how ores drop, so the rate of ore multiplication changed.
 
 * Melter and smeltery give 33% extra for metals, meaning 3 nuggets per raw ore
 * Full ore blocks melted in the smeltery yield 200% that of raw ores
