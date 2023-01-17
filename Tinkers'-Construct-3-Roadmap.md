@@ -130,6 +130,16 @@ These are features that we would like in a release before we work on 1.19, or fe
 * Not sure you need me to explain what this does
 * Will be weaker than a shield, probably comparable to pre-combat update blocking
 
+
+### Sublimery
+
+* Upsidedown smeltery unlocked at the end of the nether
+* Created using slimestone (slime on quartz) and queens slime
+* Allows melting items into gases, processing redstone, ichor, glowstone, experience, lapis, and dragon's breath
+* Can melt entities into experience
+* Cannot hold liquids, only gases
+* Alloy redstone, glowstone, and lapis to make chromata, a new tier 4 tool material
+
 ## Later future content
 
 This section contains more long term features. Many of these features may not make it until 1.19 or later.
@@ -151,24 +161,21 @@ This section contains features that we want done before marking the mod as relea
 * Would all be on the ceiling
 * Geodes may partially replace this, not sure
 
-**End Ore**
+**Teantium Ore**
 
-* Names pending
 * Unstable ore of the end
 * Will explode if mined improperly
 * To properly mine the ore, you need to use the melting modifier and obtain it as a liquid
 * If casted into ingots, the ingots will explode after a short time
 * To process the ore:
-    * Place the unstable ingot in the soul forge, and extract the negative soul. This leaves a positive ingot behind
-    * Place the negative soul into a hollow ingot to produce a negative ingot
-* Unstable, negative, and positive are all temporary names
-* At least one of the three will look like bismuth. Google pictures of it, it looks awesome
-* Negative and positive will be tier 4 materials used in alloys. Unstable may be used in other crafting recipes but cannot be used as a material
+    * Place the teantium ingot in the soul forge, and extract the shaluth and soulsteel souls. This leaves behind hollow
+    * Place the two souls back into separate hollow ingots to use
+* Shaluth and soulsteel will be tier 4 materials used in alloys. Unstable may be used in other crafting recipes but cannot be used as a material
 
 ### More Materials
 
-* Tier 4: Soulsteal, Shaluth, Dragonstone, Hollow, Chromata
-* Tier 5: Alexandrite, Ebonite,  Matthium, and KnightSlime
+* Tier 4: Soulsteal, Shaluth, Dragonstone, Hollow
+* Tier 5: Alexandrite, Ebonite, Matthium, and KnightSlime
 
 ### Later modifiers
 
@@ -181,15 +188,6 @@ This section contains features that we want done before marking the mod as relea
 * End multiblock, suck the souls out of materials and put into other materials
 * Allow for the creation of hollow, soul steel, and other cool tool materials
 * New way to add modifiers to tools
-
-### Sublimery
-
-* Upsidedown smeltery unlocked at the end of the nether
-* Created using slimestone (slime on calcite) and queens slime
-* Allows melting items into gases, processing redstone, ichor, glowstone, experience, lapis, and dragon's breath
-* Can melt entities into experience
-* Cannot hold liquids, only gases
-* Allow redstone, glowstone, and lapis to make chromata, a new tool material
 
 ### Throwing weapons
 
