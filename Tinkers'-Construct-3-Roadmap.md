@@ -70,6 +70,7 @@ Features in the next build for 1.18.
 ### Other tools
 
 * Daggers now stack to 2 when undamaged. While stacked, they cannot be used, but they can be modified; ideal for creating matched pairs of daggers.
+* Disallow luck on chestplates. Too few people understood that it only worked on unarmed, which is a niche enough usecase that scrapping it in favor of clarity is good
 * Fixed some weirdness with using modifier crystals and multi-level recipes such as luck and tool belt
 * Fix modifier crystals potentially breaking JEI on servers
 * Fix firing a bow with too little velocity deleting arrows
@@ -79,6 +80,16 @@ Features in the next build for 1.18.
 
 * All conditional protection modifiers now grant 10% protection per level
 * Protection now grants a flat 5% per level, and is capped at 1 level per piece. This allows me to increase protection amounts without worrying you will go too high once you have draconic.
+
+**Rebalanced Modifier**
+
+* This is not another rebalance, but rather a modifier called rebalanced.
+* Rebalanced grants +1 modifier slot, but you get to choose the type
+* All variants require gilded blackstone, or once you are late game dragon scales work just as well
+* To add +1 upgrade slot, you need to pay skyslime crystals and rose gold
+* To add +1 defense slot, you need to pay earthslime crystals and cobalt. This slot can be placed on most tools, taking advantage of the shield/staff defense slot mechanics
+* To add +1 ability slot, you need to pay ichor and queens slime. This also causes you to lose an upgrade slot.
+* If you try to apply rebalanced a second time, it will replace the original (meaning any original slots are lost)
 
 ### API
 
