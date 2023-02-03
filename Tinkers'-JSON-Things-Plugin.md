@@ -49,7 +49,7 @@ Once added, a repair kit will automatically be usable for repairing tools.
 
 ## Tools
 
-Custom tools is the main feature gained from Json Things. There are three tool types and three armor types included in the mod. Most of the tool's behavior is controlled in the tool definition, hence these JSON files being relatively light.
+Custom tools is the main feature gained from Json Things. There are four tool types and three armor types included in the mod. Most of the tool's behavior is controlled in the tool definition, hence these JSON files being relatively light.
 
 All tool types support the resource location `stat_provider`, which can be set to one of the following default providers (addons can add more):
 
@@ -79,11 +79,11 @@ Under `data`, most tools need:
 > [Example No Parts](https://github.com/SlimeKnights/TinkersThings/blob/main/src/things/tinkers_things/item/chisel.json)
 > [Example Melee Harvest](https://github.com/SlimeKnights/TinkersThings/blob/main/src/things/tinkers_things/item/halberd.json)
 
-`tconstruct:tool` is a basic tool type, used in the base mod for most tool types including pickaxes, shovels, and flint and brick.
+`tconstruct:tool` is a basic tool type, used in the base mod for most tool types including pickaxes, shovels, and flint and brick. `tconstruct:staff` extends tool with the ability to use modifiers on left click (similarly to bows, shields, and slime staffs).
 
 In addition to `stat_provider` and `color_handler`, there are the following keys:
 
-* `type`: always `tconstruct:tool`
+* `type`: either `tconstruct:tool` or `tconstruct:staff`
 * `break_blocks_in_creative` (boolean): set to false on melee items to prevent block breaking in creative, typically used on swords
 
 ### Bow
@@ -94,7 +94,7 @@ In addition to `stat_provider` and `color_handler`, there are the following keys
 
 In addition to `stat_provider` and `color_handler`, there are the following keys:
 
-* `type`: always `tconstruct:bow`
+* `type`: always `tconstructow`
 
 ### Crossbow
 
