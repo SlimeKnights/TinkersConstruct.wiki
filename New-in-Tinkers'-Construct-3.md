@@ -11,11 +11,11 @@ Note that not everything on this page is fully implemented. Unimplemented featur
 * [Slime Islands](#slime-islands)
 * [Geodes](#geodes)
 
-**[Tools](#tools)**
+**[Tool Making](#tool-making)**
 * [Tool Tables](#tool-tables)
 * [Materials](#materials)
 * [Modifiers](#modifiers)
-* [Tools](#tools-1)
+* [Tools](#tools)
   + [Small](#small)
   + [Broad](#broad)
   + [Armor](#armor)
@@ -114,7 +114,7 @@ Geodes only exist in 1.18.
     * Contains enderslime crystals which can be melted into liquid enderslime and enderslime balls
 
 
-# Tools
+# Tool Making
 
 This page describes some of the new content related to tools mechanics, including parts, materials, and modifiers. later in the section it has a full list of tools planned for Tinkers' Construct 3.
 
@@ -131,10 +131,12 @@ This page describes some of the new content related to tools mechanics, includin
 * Tinker Station
     * New name for the tool station
     * Has only 3 slots (no crafting large tools), and a similar UI to the classic 1.7 UI
+    * Can rename tools only on creation
     * Tool station is crafted using 4 planks and 3 patterns
 * Reworked Tool Forge into Tinker's Anvil
     * Simply sounds cooler
     * Contains 5 slots, like the 1.12 UI
+    * Can rename tools during any modification
     * Recipe requires 3 metal alloy blocks and 4 seared bricks
 * Renaming tools (planned)
     * Only will be able to rename a tool when first crafted
@@ -143,8 +145,7 @@ This page describes some of the new content related to tools mechanics, includin
 **Modifier Worktable**
 
 * New table to allow modifying modifiers on a tool
-* Current recipes include reordering modifiers, hiding modifiers, and removing modifiers
-* Future plans include adjusting keybindings and configuring the slimestaff
+* Current recipes include reordering modifiers, hiding modifiers, removing modifiers, configuring the slimestaff, and extracting modifiers onto crystals
 
 **Improved Crafting Station**
 
@@ -186,10 +187,10 @@ This page describes some of the new content related to tools mechanics, includin
     * The diamond modifier will also upgrade a tool to tier 3
 * Tier 4:
     * Requires nether access to obtain materials
-    * Includes manyullyn, hepatizon, queen's slime, soulsteel, and chromata
-    * In the end, this tier includes hollow, shaluth, soulsteel, re'dur, and bamboom
+    * Includes manyullyn, hepatizon, queen's slime, soulsteel, and chromata (upcoming)
+    * In the end (upcoming), this tier includes hollow, shaluth, soulsteel, re'dur, and bamboom
     * The netherite modifier will also upgrade a tool to tier 4, requires either the diamond or emerald modifier
-* Tier 5:
+* Tier 5 (upcoming):
     * Requires end access to obtain materials
     * Includes KnightSlime, Ebonite, Alexandrite, and Matthium
     * The Gardite modifier will also upgrade a tool to tier 5, requires either netherite or worldbound
@@ -234,7 +235,7 @@ For a full list of modifiers and traits, see [this spreadsheet](https://docs.goo
 
 **Trait rebalancing**
 
-* Tool traits are getting rebalanced
+* Tool traits are rebalanced
 * All parts share the same trait, instead of heads often having unique traits
 * Traits on average will be a bit weaker than 1.12 to prevent discouraging use of a material due to trait
 * Some traits from 1.12 got moved to modifiers, and some new traits got added
@@ -271,7 +272,7 @@ These tools are available from tier 1 and onwards.
         * 1.16: Effective on woods, but all woods are mined at a 65% rate
         * 1.18: Fully effective on logs and other plant like blocks. Mines other woods at a flat 200% hand speed
     * Adding expanders grants the tool vein mining, first at a range of 1 then a range of 2
-    * Does bonus knockback
+    * Does bonus knockback (1.16) or causes slowness on enemies (1.18)
     * 1.16 only: Makes paths instead of hoeing, effective on all blocks the shovel could break
 * *Hand Axe*:
     * Rebalanced to be closer to the vanilla axe, making it a strong weapon
@@ -320,14 +321,32 @@ These tools require the Tinker's Anvil to craft, a tier 3 component. Tool parts 
     * Retains area attack
     * Can now hoe the ground
 
+### Slime Staff
+
+Slime staffs are a new type of tool for taking advantage of ability modifiers. Each staff starts with at least 2 ability slots, and can use interaction modifiers on both left and right click. The modifier worktable is used for choosing when the modifiers apply. They also act as handheld armor, allowing some additional modifiers, and some unique modifiers for unique projectile types. Staffs come in 4 variants:
+
+* *Skyslime Staff*:
+    * Crafted from skyroot, skyslime crystals, and rose gold
+    * Has 5 upgrade slots and 2 ability slot
+* *Earthslime Staff*:
+    * Crafted from greenheart, earthslime crystals, and cobalt
+    * Has 2 upgrade slots, 3 defense slots, and 2 ability slots
+* *Ichor Staff*:
+    * Crafted from bloodshroom, ichor crystals, and cobalt
+    * Has 2 upgrade slots and 3 ability slots
+* *Enderslime Staff* (upcoming):
+    * Crafted from soulsteel, earthslime crystals, and hollow
+    * Has 5 soul slots and 2 ability slots
+    * Starts with reach
+
 ### Armor
 
 Armor has some different rules for how modifiers apply. All armor is crafted in the crafting station with one recipe per variant instead of being multipart.
 
 * *Armor*: Available in three sets: travelers gear, plate armor, and slimesuit.
-* *Shield*: Planned in three variants: travelers shield, plate shield, and slimestaff.
+* *Shield*: Available in three variants: travelers shield, plate shield, and slimestaff.
 
-This feature replaces slime boots, notably using the bouncy modifer.
+This feature replaces slime boots, notably using the bouncy modifier.
 
 ### Ranged
 
@@ -343,6 +362,8 @@ These weapons make use of drawspeed and projectile behavior. All ranged weapons 
     * Allows much greater accuracy and more damage at the cost of slower drawspeed
 * *Fluid Cannon*:
     * Ranged weapon that fires molten metal as a weapon
+* *Sling*:
+    * Slimeslings reimagined as a tinker tool. More info to come.
 * *Flail*:
     * New ranged weapon with a projectile you toss then pull back
     * Deals damage both when launching and when returning
@@ -375,8 +396,8 @@ These tools are not returning in Tinkers Construct 3.
 * *Arrows*:
     * We cannot get the design for Tinkers arrows to work, and vanilla arrows are a lot more interesting now.
     * The way modifiers function (large material costs) conflicts with the idea of disposable ammo
-    * some of the old traits may return as custom arrow types
-    * The crafting station will be given the ability to "modify" arrows, such as turning arrows into tipped arrows
+    * Some of the old traits may return as custom arrow types
+    * Vanilla arrows will be made easier to craft, such as creating tipped arrows in the casting table
 * *Bolts*:
     * Bolt crafting sucked, both in explaining to people and the mess of edge cases it caused in code
     * We don't see much need to keep separate ammo types when vanilla has arrows for both
@@ -390,12 +411,14 @@ These tools are not returning in Tinkers Construct 3.
 * *Shortbows*
     * Was just different stats compared to the longbow
     * Crossbow fits well as a small bow variant, and longbow as a broad variant, so shortbows felt like the least interesting bow variant
+    * The Tinkers' Things addon adds in short bows as weaker bows that do not cause slowness while drawing back
 * *Rapiers*
     * Ended up being too similar to the dagger
     * The armor pierce ability was too weak against monsters, and too strong against players. The piercing modifier should be a good compromise, or the vein hammer for maximum piercing
 * *Shovels*
     * Was just weaker than mattocks with no advantage
     * Pickadzes were added as another alternative
+    * The Tinkers' Things addon adds in shovels as a tool with a lot of upgrae slots
 
 # Multiblocks
 
@@ -436,12 +459,9 @@ This section is about new features related to the smeltery or smeltery mechanics
     * Aids in nether survival, crafted from basalt/gravel, magma cream, and soul sand
     * Requires the frame and floor corners to build, but has increased capacity
     * Cannot alloy and lower ore multiplier, but ores give byproducts
-* New end smeltery planned
-    * Built upside down, because why not?
+* Sublimery (upcoming)
+    * Upside down smeltery made from slimestone
     * Only can hold gasses, no liquids
-* "Smeltery Sandwich"
-    * Code name for a new smeltery variant combining the other three variants
-    * Alloys liquids and gasses together
 
 ## Recipe changes
 
