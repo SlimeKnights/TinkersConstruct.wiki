@@ -107,20 +107,18 @@ These are features that we would like in a release before we work on 1.19, or fe
 * Projectiles are less affected by gravity than bows, but have limited range
 * Effects on hit applied based on fluid type used, same registry as spilling, slurping, and all the others
 
-### Shields
-
-* Two variants for the two armor sets
-* Travelers shield: a lightweight shield that requires precise timing to block stronger blows but does not significantly affect travel speed.
-* Plate shield: a heavy shield that can defend against most damage at the cost of movement speed while blocking.
-* Shields will behave similarly to armor, with one variant but many modifier options.
-* Slimesuit instead of a shield will receive slimestaffs.
-
 ### Slimestaffs
 
-* New handheld tool made from slimewood and slime crystals
-* Starts with 2 ability slots, and can be modified with various interaction based abilities, but does not work as a melee weapon.
-* Will be able to use an interaction ability on left click.
-* Currently planned to replace slimeslings, all current slimesling abilities will become new ability modifiers (meaning they will also work on your sword or pickaxe!)
+* One variant is waiting on the soul forge, the Enderslime Staff
+* Crafted from Soulsteel, Hollow, and Enderslime Crystals
+* Starts with 6 soul slots, 2 ability slots, and reach
+
+### Slings
+
+* Replacement for slimeslings
+* Crafted from a bow limb and a bow string
+* When crafted, include a slime crystal to choose sling effect
+* Uses bow stats when launching you, meaning velocity and drawspeed are variable
 
 ### Ancient Tools
 
@@ -133,17 +131,11 @@ These are features that we would like in a release before we work on 1.19, or fe
     * Knight's Shovel: the shovel wielded by one of the greatest warriors of the past, found in dungeons or in the hands of zombies
     * Battle Sign: The Zisteaonian combat shield of legend, found in nether fortresses and pigmen hands
     * Ancient Trident: a throwable high range weapon, found in deep sea chests and wielded by drowned
+    * Boxing Gloves: chestplate ideal for unarmed combat
+    * Metal Wings: does what it says on the tin
     * And more!
 * Expect the tools to be slightly stronger than craftable tools on average, at the cost of having less flexibility of materials.
 * Tools will have some randomized stats balancing them in favor of one of the two functions.
-
-### Modifiers
-
-**Blocking**
-
-* Not sure you need me to explain what this does
-* Will be weaker than a shield, probably comparable to pre-combat update blocking
-
 
 ### Sublimery
 
