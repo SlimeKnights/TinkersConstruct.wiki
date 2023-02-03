@@ -25,6 +25,7 @@
 * [[Recipe JSON List]]
 * [[Tag List]]
 * [[Texture Generators|Texture Generators (Data Packs)]]
+* [[Json Things support|Tinkers'-JSON-Things-Plugin]]
 
 #### Modders
 * [[Block Model Loaders|Tinkers Construct Block Model Loaders]]
