@@ -97,6 +97,24 @@ Features in the next build for 1.18.
 * Added improved API for modifiers that are used by charging the tool
 * Tool Definitions now support custom modules being registered to them, works similarly to modifier hooks
 
+## Remaining Shield Update features
+
+### Modifiers
+
+**Shield**
+
+* Parrying for daggers - alternate take on blocking for use with offhand attacks
+* Reflecting: Bounces projectiles
+* Spilling: shield counterattack
+* Wetting: shield defense
+
+**Staff**
+
+* Fireball
+* Frostbolt
+* Lightning Rod
+* Consider recipe for overgrowth
+
 ## Before 1.19
 
 These are features that we would like in a release before we work on 1.19, or features we are currently working on. This is not to say after these features are done that 1.19 will be the next goal, simply these are things we do not wish to move on without adding. Depending on Mojang's roadmap for 1.20, some of these features may get delayed, the sort below is mostly a priority sort.
