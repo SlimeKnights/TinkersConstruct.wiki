@@ -17,6 +17,8 @@ Features in the next build for 1.18.
 * Shields can receive counterattack modifiers as upgrades. They only apply when blocking, but are twice as effective as on armor
 * Shields can receive interaction modifiers, which apply on left click like bows.
 * Shields can have their wood dyed and their metal embellished, to help them fit your armor set visuals
+* Shields can receive reflecting to deflect projectiles
+* Shields can receive wetting and spilling to apply fluids on hit
 
 **Travelers Shield**
 
@@ -37,6 +39,11 @@ Features in the next build for 1.18.
 * Blocking is a modifier that can be applied to any held tool, enabling it to block like classic swords.
 * Most tools have a block amount off 5 with a block angle of 60 degrees
 
+**Parrying Modifier**
+
+* Allows daggers to briefly block after attacking
+* Daggers block up to 10 damage at an angle of 60 degrees for about 3 seconds
+
 ### Slime Staffs
 
 **Mechanics**
@@ -48,7 +55,7 @@ Features in the next build for 1.18.
 **Modifiers**
 
 * Slime Staffs can receive any existing interaction modifier, such as blocking, bucketing, pathing, or glowing
-* Slime Staffs given spilling use it on interaction, allowing you to apply spilling effects to a target without damaging it
+* Slime Staffs given spilling use it on interaction, allowing you to apply spilling effects to a target without damaging it. When expanded, grants AOE spilling
 * Slime Staffs can also receive slurping, for applying effects to the player directly
 * Slime Staffs are "overslime friends", meaning they can receive overslime without penalty
 
@@ -71,6 +78,11 @@ Features in the next build for 1.18.
 
 * Daggers now stack to 2 when undamaged. While stacked, they cannot be used, but they can be modified; ideal for creating matched pairs of daggers.
 * Disallow luck on chestplates. Too few people understood that it only worked on unarmed, which is a niche enough usecase that scrapping it in favor of clarity is good
+* General tools now support blocking as a modifier
+* Boots now support long fall to fully neutralize fall damage, requires feather falling IV. 
+* Cleanup logic for respiration modifier
+* Wet sponges can now be used in modifier extraction when combined with enderslime crystals
+* Sweeping edge is now cappd
 * Fixed some weirdness with using modifier crystals and multi-level recipes such as luck and tool belt
 * Fix modifier crystals potentially breaking JEI on servers
 * Fix firing a bow with too little velocity deleting arrows
@@ -91,29 +103,30 @@ Features in the next build for 1.18.
 * To add +1 ability slot, you need to pay ichor and queens slime. This also causes you to lose an upgrade slot.
 * If you try to apply rebalanced a second time, it will replace the original (meaning any original slots are lost)
 
+### Misc
+
+* Add config option to suppress the invalid tool stack warning
+* Apply a hacky fix for Carry On wrongly firing a Forge event
+* Fix smeltery components not keeping textures when broken
+
 ### API
 
 * Added new recipe type for a modifier that has different slot requirements each level but the same inputs
 * Added improved API for modifiers that are used by charging the tool
 * Tool Definitions now support custom modules being registered to them, works similarly to modifier hooks
+* Update to latest Json Things, add ability to add staff like tools
+* Add scaled FOV modifier for FOV that scales with the slider
+* Added tool stat for movement penalty when using an item
+* Walking on snow is now controlled by a volatile flag instead of hardcoded into travelers boots
 
 ## Remaining Shield Update features
 
 ### Modifiers
 
-**Shield**
-
-* Parrying for daggers - alternate take on blocking for use with offhand attacks
-* Reflecting: Bounces projectiles
-* Spilling: shield counterattack
-* Wetting: shield defense
-
 **Staff**
 
-* Fireball
-* Frostbolt
-* Lightning Rod
-* Consider recipe for overgrowth
+* Spitting
+* Other fluid modifiers
 
 ## Before 1.19
 
