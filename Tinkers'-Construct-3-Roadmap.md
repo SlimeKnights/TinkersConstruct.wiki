@@ -76,7 +76,6 @@ Features in the next build for 1.18.
 
 ### Other tools
 
-* Daggers now stack to 2 when undamaged. While stacked, they cannot be used, but they can be modified; ideal for creating matched pairs of daggers.
 * Disallow luck on chestplates. Too few people understood that it only worked on unarmed, which is a niche enough usecase that scrapping it in favor of clarity is good
 * General tools now support blocking as a modifier
 * Boots now support long fall to fully neutralize fall damage, requires feather falling IV. 
@@ -87,6 +86,12 @@ Features in the next build for 1.18.
 * Fix modifier crystals potentially breaking JEI on servers
 * Fix firing a bow with too little velocity deleting arrows
 * Fix "fast use item" (used by Tinkers' Things shortbow and the Traveler's Shield) causing super speed in some situations
+
+**Stackable Daggers**
+
+* Daggers now stack to 2 when undamaged.
+* Crafting a dagger now yields 2 instead of 1.
+* While stacked, they cannot be used, but they can be modified; ideal for creating matched pairs of daggers as it provides a modifier discount.
 
 **Protection Rebalance**
 
@@ -118,6 +123,7 @@ Features in the next build for 1.18.
 * Add scaled FOV modifier for FOV that scales with the slider
 * Added tool stat for movement penalty when using an item
 * Walking on snow is now controlled by a volatile flag instead of hardcoded into travelers boots
+* Tool crafting recipe now supports setting the tool output size and adding extra requirements beyond the parts
 
 ## Remaining Shield Update features
 
