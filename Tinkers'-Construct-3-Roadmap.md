@@ -2,6 +2,12 @@
 
 Features in the next build for 1.18. This list was last update after [this commit](https://github.com/SlimeKnights/TinkersConstruct/commit/97d649f51130b442d1ea087519b7e563e3e0876c).
 
+### Features still needed in next build
+
+* Piercing fix (see [#5157](/SlimeKnights/TinkersConstruct/issues/5157))
+* Finalizing stat boost module for composable modifiers (want to support both constant and leveling stat boosts)
+* Fix tanks in modifier recipes acting oddly (see [#5155](/SlimeKnights/TinkersConstruct/issues/5155))
+
 ### Tools
 
 * Renamed "Attack Damage" to "Melee Damage" to make it more clear it does not affect arrows
