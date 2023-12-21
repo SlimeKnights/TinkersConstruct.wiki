@@ -8,7 +8,7 @@ Features in the next build for 1.18. This list was last update after [this commi
 * Renamed "Projectile Damage" to "Projectile Power" as some new modifiers use the stat for non-damage reasons
 * Renamed "Harvest Tier" to "Mining Tier" as all melee stats started with "Melee", so it makes sense mining stats start with "Mining"
 * Excavators now apply the "bonk" particle on attack, from frypans in TiC 2
-* Pickadzes no longer get sticky for free, and mattocks no longer get bane of sssss. This was partly done as sticky is being removed, and partly as both tools do so many harvest things that the melee trait feels kinda tacked on.
+* Pickadzes no longer get bane of sssss for free, and mattocks no longer get sticky. This was partly done as sticky is being removed, and partly as both tools do so many harvest things that the melee trait feels kinda tacked on.
 * Kamas once again start with tilling like they did in 1.16. This means either a mattock or a kama lets you till, giving a bit more flexability in getting that important modifier. If you manually added tilling to your kama, consider salvaging it using the modifier worktable
 * Fix indestructible tools despawning after 10 minutes
 
