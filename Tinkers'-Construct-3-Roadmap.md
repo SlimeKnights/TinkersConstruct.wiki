@@ -1,38 +1,107 @@
 ## Next build
 
-Features in the next build for 1.18.
+Features in the next build for 1.18. This list was last update after [this commit](https://github.com/SlimeKnights/TinkersConstruct/commit/97d649f51130b442d1ea087519b7e563e3e0876c).
 
-## Remaining Shield Update features
+### Tools
+
+* Renamed "Attack Damage" to "Melee Damage" to make it more clear it does not affect arrows
+* Renamed "Projectile Damage" to "Projectile Power" as some new modifiers use the stat for non-damage reasons
+* Renamed "Harvest Tier" to "Mining Tier" as all melee stats started with "Melee", so it makes sense mining stats start with "Mining"
+* Excavators now apply the "bonk" particle on attack, from frypans in TiC 2
+* Pickadzes no longer get sticky for free, and mattocks no longer get bane of sssss. This was partly done as sticky is being removed, and partly as both tools do so many harvest things that the melee trait feels kinda tacked on.
+* Kamas once again start with tilling like they did in 1.16. This means either a mattock or a kama lets you till, giving a bit more flexability in getting that important modifier. If you manually added tilling to your kama, consider salvaging it using the modifier worktable
+* Fix indestructible tools despawning after 10 minutes
 
 ### Modifiers
 
-**Staff**
+* Emerald now grants a 50% repair bonus (sorta like the cultivated modifier)
+* Many ranged modifiers got the applicable tag adjusted to allow new modifiers to use the applicable modifiers. Some got broadened from `BOWS` to `RANGED`, some the opposite, and some special cased to allow staffs specifically.
+* Disallow applying a swappable modifier recipe (e.g. rebalanced) if that variant is already on the tool
+* Scope now works on crossbows and on staffs that are charging up
+* Fix tool belt salvage not having a max level
+* Fix too little fire protection on staffs and shields. The fire tick time reduction from fire protection requires modifying the vanilla enchantment, which is tied behind a config option just in case it breaks something.
+* Fix spilling effects not properly applying partial levels after level 1
 
-* Spitting
-* Other fluid modifiers
+#### Sling Modifiers
+
+* Added flinging, causes you to launch away from the targeted block (like earthslime slings)
+* Added springing, causes you to leap forward in the air (like skyslime sling)
+* Added bonking, causes the targeted mob to fly away (like ichor sling). On melee tools, bonking deals damage when targeting (like frypans in TiC 2)
+* Added warping, causes you to teleport forwards
+* All sling modifiers support using power and velocity to boost the distance, and can reduce draw time with quick draw
+* Flinging, springing, and bonking also are boosted by knockback, for when they are used on melee tools
+* In 1.19, slime slings will be removed in favor of these new modifiers.
+
+#### Counter attack
+
+* Fiery and freezing now both work on armor as new counterattack effects
+* Freezing also works on melee tools now
+* Sticky is no longer craftable, will likely be removed in 1.19 as its just inferior freezing
+
+#### Spitting
+
+* Launches fluid from the tools tank as a projectile that behaves like llama spit
+* Projectile applies an effect to the target
+* Can be applied to any tool that interacts on right click (mostly melee weapons and staffs)
+* Higher levels launch more fluid like multishot
+* Staffs can receive power to boost the amount of fluid in each shot (which makes the effect stronger)
+* Staffs can also receive velocity to boost the speed and range, and drawspeed to fire faster
+* Staffs can receive punch to boost the knockback of the fluid
+
+#### Blocking
+
+* Can now be applied to longbows and crossbows to block while you charge up. Don't ask how you shoot straight from a sideways bow.
+* With tools that have modifiers that charge up (like sling modifiers or spitting), blocking can be applied to block as it charges.
+
+### Smeltery
+
+* Made powdered snow a fluid so you can store it in tanks. May get a use in recipes in the future
+* Added tinted seared glass and tinted scorched glass, can be used to build a smeltery/foundry with windows without letting light through, because that might be useful
+* Added seared soul glass and scorched soul glass, can be used to build a smeltery/foundry but can also be walked though to make easy doors into the structure
+* Fix scorched glass not being registered to its block entity properly. This could possibly cause issues breaking a foundry with a large window after a reload, however the lack of reports suggests that it somehow did not break anything?
+
+### Misc
+
+* Added support for Diet. Tasty now counts as eating Tinkers Construct bacon, while slurping fluids are all mapped to their related food item (with blood mapped to bottle o' blood and molten pig iron mapped to bacon).
+* Fix "large" cobalt ore veins averaging 4 blocks instead of 6 making cobalt *slightly* less common than it should be
+* Fix many typos across the books and language, probably added some new ones
+* Fix fluids tagged as water getting turned into water bottles (as the vanilla tags unfortunately do not represent water with mods)
+* Fix a crash with "School of Magic" which is entirely their fault (returning null from a vanilla nonnull method), but given its a trivial fix and that mod seems to be dead figured I might as well patch it 
+* Fix multiple overlapping sounds when shift clicking in part builders or tinkers stations/anvils
+
+### Technical
+
+* Advanced tooltips now show material and modifier IDs for tools (though modifier IDs is locked behind config since its pretty bulky)
+* Migrated aqua affinity to the vanilla enchantment, the APIs that implemented it before are now deprecated for removal in 1.19
+* Starting modifier slots from the tool are now stored in volatile data instead of persistent data. This means they will automatically update if the datapack changes, and are guaranteed to be added to new tools no matter how they are created
+* To make the above change work without breaking old tools, the item stack NBT `tic_persistent_data` has been renamed to `tic_persistent`. This will automatically be migrated, but the semantics of the two are slightly different so it may be worth updating code that uses the name directly.
+
+#### Composable modifiers
+
+* New modifier serializer intended to replace almost all existing serializers
+* Instead of having a serializer per behavior, the composable serializer handles common properties and has a registry of modules that can be added
+* Modules can do things like add enchantments, add stats, add attributes, add modifier slots, etc.
+
+#### Modifier hooks
+
+* Many methods on `Modifier` have been migrated to the modifier hook API
+* Once everything is migrated, this should make it easier to both combine modifier effects and migrate them to dynamic modifiers for flexibility
+
+#### Modifier traits
+
+* Modifiers can now automatically add another modifier whenever they are applied
+* Main usecase is getting around technical restrictions for hardcoded modifier effects
+* Can also be used for dynamically added modifiers, such as from an Iguana Tinker Tweaks style random modifier kit
 
 ## Before 1.19
 
-These are features that we would like in a release before we work on 1.19, or features we are currently working on. This is not to say after these features are done that 1.19 will be the next goal, simply these are things we do not wish to move on without adding. Depending on Mojang's roadmap for 1.20, some of these features may get delayed, the sort below is mostly a priority sort.
-
-### Fluid Cannon
-
-* Uses bow stats to shoot balls of fluid
-* Projectiles are less affected by gravity than bows, but have limited range
-* Effects on hit applied based on fluid type used, same registry as spilling, slurping, and all the others
+These are features that we would like in a release before we work on 1.19, or features we are currently working on. This is not to say after these features are done that 1.19 will be the next goal, simply these are things we do not wish to move on without adding. Some of these may be delayed based on what I feel like coding.
 
 ### Slimestaffs
 
 * One variant is waiting on the soul forge, the Enderslime Staff
 * Crafted from Soulsteel, Hollow, and Enderslime Crystals
 * Starts with 6 soul slots, 2 ability slots, and reach
-
-### Slings
-
-* Replacement for slimeslings
-* Crafted from a bow limb and a bow string
-* When crafted, include a slime crystal to choose sling effect
-* Uses bow stats when launching you, meaning velocity and drawspeed are variable
 
 ### Ancient Tools
 
@@ -124,10 +193,6 @@ This section contains features that we want done before marking the mod as relea
 * Consumes experience fluid from the tools tank to repair the tool
 * Replaces mending moss
 * May end up being a trait of one of the tier 4 or 5 materials
-
-**Spitting**
-
-* Helmet modifier to spray fluid on your enemies
 
 **Some modifier with a cool name**
 
