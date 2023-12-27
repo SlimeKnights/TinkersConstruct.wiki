@@ -4,8 +4,7 @@ Features in the next build for 1.18. This list was last update after [this commi
 
 ### Features still needed in next build
 
-* Piercing fix (see [#5157](/SlimeKnights/TinkersConstruct/issues/5157))
-* Finalizing stat boost module for composable modifiers (want to support both constant and leveling stat boosts)
+* Cleanup some of the composable modifier modules to ensure its in a good enough state to release without needing to break things later
 * Fix tanks in modifier recipes acting oddly (see [#5155](/SlimeKnights/TinkersConstruct/issues/5155))
 
 ### Tools
@@ -119,11 +118,11 @@ Features in the next build for 1.18. This list was last update after [this commi
 
 These are features that we would like in a release before we work on 1.19, or features we are currently working on. This is not to say after these features are done that 1.19 will be the next goal, simply these are things we do not wish to move on without adding. Some of these may be delayed based on what I feel like coding.
 
-### Slimestaffs
+### Staffs
 
-* One variant is waiting on the soul forge, the Enderslime Staff
-* Crafted from Soulsteel, Hollow, and Enderslime Crystals
-* Starts with 6 soul slots, 2 ability slots, and reach
+* One variant is waiting on the soul forge, the Hollow Staff
+* Crafted from a hollow gem, hollow ingots, and whatever in hollow seems most like wood
+* Starts with 2 upgrade slots, 2 ability slots, and 3 soul slots
 
 ### Ancient Tools
 
