@@ -1,6 +1,6 @@
 ## Next build
 
-Features in the next build for 1.18. This list was last update after [this commit](https://github.com/SlimeKnights/TinkersConstruct/commit/97d649f51130b442d1ea087519b7e563e3e0876c).
+Features in the next build for 1.18. This list was last update after [this commit](https://github.com/SlimeKnights/TinkersConstruct/commit/3adc73c769c8fe4994f6bad2c881fb35ea4b4e0f).
 
 ### Features still needed in next build
 
@@ -18,12 +18,20 @@ Features in the next build for 1.18. This list was last update after [this commi
 * Kamas once again start with tilling like they did in 1.16. This means either a mattock or a kama lets you till, giving a bit more flexability in getting that important modifier. If you manually added tilling to your kama, consider salvaging it using the modifier worktable
 * Fix indestructible tools despawning after 10 minutes
 
+#### Enderslime Staff
+
+* New staff variant made from enderslime crystals, nahuatl, and netherite. Repaired with nahuatl
+* Starts with reach, 3 upgrade slots, 1 defense slot, and 2 ability slots
+* Higher block amount than other staffs save earthslime staffs
+* Recipe may change as future content gets implemented
+
 ### Modifiers
 
 * Emerald now grants a 50% repair bonus (sorta like the cultivated modifier)
 * Many ranged modifiers got the applicable tag adjusted to allow new modifiers to use the applicable modifiers. Some got broadened from `BOWS` to `RANGED`, some the opposite, and some special cased to allow staffs specifically.
 * Disallow applying a swappable modifier recipe (e.g. rebalanced) if that variant is already on the tool
 * Scope now works on crossbows and on staffs that are charging up
+* Bucketing now has the default priority, so you can reorder it more freely
 * Fix tool belt salvage not having a max level
 * Fix too little fire protection on staffs and shields. The fire tick time reduction from fire protection requires modifying the vanilla enchantment, which is tied behind a config option just in case it breaks something.
 * Fix spilling effects not properly applying partial levels after level 1
@@ -58,6 +66,14 @@ Features in the next build for 1.18. This list was last update after [this commi
 
 * Can now be applied to longbows and crossbows to block while you charge up. Don't ask how you shoot straight from a sideways bow.
 * With tools that have modifiers that charge up (like sling modifiers or spitting), blocking can be applied to block as it charges.
+
+#### Piercing rework
+
+* Instead of dealing extra damage that ignores armor, now cancels 1 point of armor per level
+* Grants a flat melee damage boost of 0.5 per level
+* Reduced max level to 3; by combining vein hammers and bone that means a max of 9 levels
+* Renamed to pierce to better disambiguate from the vanilla enchantment.
+* Old behavior still exists under the ID `tconstruct:piercing`, with the new behavior under `tconsturct:pierce`. This also means old tools will still be using the old version of the modifier, you can use the modifier worktable to manually migrate if desired.
 
 ### Smeltery
 
