@@ -1,10 +1,10 @@
 ## Next build
 
-Features in the next build for 1.18. This list was last update after [this commit](https://github.com/SlimeKnights/TinkersConstruct/commit/3adc73c769c8fe4994f6bad2c881fb35ea4b4e0f).
+Features in the next build for 1.18. This list was last update after [this commit](https://github.com/SlimeKnights/TinkersConstruct/commit/d25fce0e21c459111a4a85bbd552ffd373a9d2af).
 
 ### Features still needed in next build
 
-* Cleanup some of the composable modifier modules to ensure its in a good enough state to release without needing to break things later
+* Finish code for conditional modifiers being ported to composable
 * Fix tanks in modifier recipes acting oddly (see [#5155](/SlimeKnights/TinkersConstruct/issues/5155))
 
 ### Tools
@@ -34,6 +34,7 @@ Features in the next build for 1.18. This list was last update after [this commi
 * Fix tool belt salvage not having a max level
 * Fix too little fire protection on staffs and shields. The fire tick time reduction from fire protection requires modifying the vanilla enchantment, which is tied behind a config option just in case it breaks something.
 * Fix spilling effects not properly applying partial levels after level 1
+* Fix vanilla enchantments added via modifiers sometimes receiving arbitrarily inflated values on tools
 
 #### Sling Modifiers
 
@@ -81,6 +82,19 @@ Features in the next build for 1.18. This list was last update after [this commi
 * Added seared soul glass and scorched soul glass, can be used to build a smeltery/foundry but can also be walked though to make easy doors into the structure
 * Fix scorched glass not being registered to its block entity properly. This could possibly cause issues breaking a foundry with a large window after a reload, however the lack of reports suggests that it somehow did not break anything?
 
+### Guide
+
+* Modifier pages no longer show "missing modifier" if the modifiers recipe is removed, should make the book more usable if packs change recipes.
+* Filtered the tool lists on many modifier pages to show only tools relevant to the topic for modifiers that have different effects based on tool type. For instance, fiery works differently on bows vs swords, so now the bow page displays just bows in the tool preview.
+
+#### Advancements
+
+* New Advancement: Netherite Tier - create a tool with the netherite harvest tier
+* New Advancement: Perfect Aim - create a bow with 1.0 accuracy
+* New Advancement: One Shot - create a melee weapon that does 21+ flat damage
+* Goal of these was mostly to test out some new datapack tool predicate features, will be useful in the loot modifier hook rework
+* Updated existing advancements with new materials and modifiers
+
 ### Misc
 
 * Added support for Diet. Tasty now counts as eating Tinkers Construct bacon, while slurping fluids are all mapped to their related food item (with blood mapped to bottle o' blood and molten pig iron mapped to bacon).
@@ -96,6 +110,9 @@ Features in the next build for 1.18. This list was last update after [this commi
 * Migrated aqua affinity to the vanilla enchantment, the APIs that implemented it before are now deprecated for removal in 1.19
 * Starting modifier slots from the tool are now stored in volatile data instead of persistent data. This means they will automatically update if the datapack changes, and are guaranteed to be added to new tools no matter how they are created
 * To make the above change work without breaking old tools, the item stack NBT `tic_persistent_data` has been renamed to `tic_persistent`. This will automatically be migrated, but the semantics of the two are slightly different so it may be worth updating code that uses the name directly.
+* In recipes that support material variant inputs (e.g. composite casting), you can now use `mod:name#default` to match only `mod:name` with no variant (as `mod:name` ignores variants).
+* Diamond, Emerald, and Netherite no longer apply larger effects at higher levels. This was done as it makes the modifiers a bit more efficient and we never used the higher levels in the mod.
+* Skyslimes now use the modifier tag `tconstruct:slime_defense` to select protection modifiers that randomly appear on their helmets at higher difficulties.
 
 #### Composable modifiers
 
