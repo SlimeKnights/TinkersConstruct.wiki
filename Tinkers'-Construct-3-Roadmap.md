@@ -1,10 +1,9 @@
 ## Next build
 
-Features in the next build for 1.18. This list was last update after [this commit](https://github.com/SlimeKnights/TinkersConstruct/commit/d25fce0e21c459111a4a85bbd552ffd373a9d2af).
+Features in the next build for 1.18. This list was last update after [this commit](https://github.com/SlimeKnights/TinkersConstruct/commit/3e04b5d2f563c182e52891812fe294fd96ddd4f5).
 
 ### Features still needed in next build
 
-* Finish code for conditional modifiers being ported to composable
 * Fix tanks in modifier recipes acting oddly (see [#5155](/SlimeKnights/TinkersConstruct/issues/5155))
 
 ### Tools
@@ -119,6 +118,10 @@ Features in the next build for 1.18. This list was last update after [this commi
 * New modifier serializer intended to replace almost all existing serializers
 * Instead of having a serializer per behavior, the composable serializer handles common properties and has a registry of modules that can be added
 * Modules can do things like add enchantments, add stats, add attributes, add modifier slots, etc.
+* Many conditional stat modifiers are migrated to this system by taking advantage of formulas and serve as examples until we get the documentation written. These are expressed in [reverse polish notation](https://en.wikipedia.org/wiki/Reverse_Polish_notation), at this time whether we add a standard infix formula parser is undecided.
+    * Formulas can take advantage of variables to give them more flexability. Loosely speaking, a variable is just an additional property from the world, tool, or other context included in the formula. Variables allows us to load those properties only for modifiers that need them.
+    * We choose reverse polish notation as its much simpler to parse, and internally most infix formula parsers store the formula as reverse polish so we needed that logic anyways.
+    * If you do not understand how to use it, feel free to ask for help on our discord.
 
 #### Modifier hooks
 
@@ -131,23 +134,41 @@ Features in the next build for 1.18. This list was last update after [this commi
 * Main usecase is getting around technical restrictions for hardcoded modifier effects
 * Can also be used for dynamically added modifiers, such as from an Iguana Tinker Tweaks style random modifier kit
 
-## Before 1.19
+### Mantle
 
-These are features that we would like in a release before we work on 1.19, or features we are currently working on. This is not to say after these features are done that 1.19 will be the next goal, simply these are things we do not wish to move on without adding. Some of these may be delayed based on what I feel like coding.
+These changes are part of the next Mantle build, many of which impact Tinkers.
 
-### Staffs
+#### Content
 
-* One variant is waiting on the soul forge, the Hollow Staff
-* Crafted from a hollow gem, hollow ingots, and whatever in hollow seems most like wood
-* Starts with 2 upgrade slots, 2 ability slots, and 3 soul slots
+* Added a command to clear book cache without doing a full resource pack reload, should make writing and translating books more efficient.
+* Fix long words causing issues in generated indexes in books.
+* Fixed issue showing retexturable recipes in JEI caused by JEI changing their API in the middle of a major version.
 
-### Ancient Tools
+#### Datapacks
 
-* Unique tools that appear as loot and cannot be crafted.
-* Tools will have unique combos and each be obtained in a unique way.
+* Added item predicates: work similarly to ingredients but only care about items, not item stacks, for use in modifiers
+* Added damage predicates: match a damage source, used in many modifiers
+* Added several new block and living entity predicate types. Block predicates notably got an any predicate.
+* Added helpers for reading a blockstate from JSON and writing a blockstate to JSON.
+* Changed fluid transfer logic to process JSON overrides before forge fluid API. In nearly every case an item will not be both (most notably we include no JSON matching fluid API using items), but this allows modpacks to override buggy behavior and will run a bit more efficiently.
+* Inverted predicates are now written more compactly in JSON. The old format should continue to work, post a bug report if any JSON stops working after this update.
+
+#### Technical
+
+* Added additional common loaders for generic loader registries, including enum, nested, registry entry, registry set, resource location, and string. Some of these were previously in Tinkers' Construct
+* Fix fluid tooltip cache not clearing on tag reload
+* Fix a crash when dumb mods return null particle textures
+
+
+## Ancient Tools
+
+Ancient tools may possibly come to 1.18, but will more likely be added in a later update.
+
+* Ancient tools are unique tools that appear as loot and cannot be crafted.
+* Each type of tool will have a unique method of obtaining.
 * Each tool features a randomized head material which determines stats and repair material. They can additionally be modified, and may start with some random modifiers.
-* Each tool combines two functions in a way not previously seen in craftable tools
-* New tools include:
+* Each tool combines two functions in a way not previously seen in craftable tools.
+* New tools potentially include:
     * War Pick: a cross between a pickaxe and a bow, can be discovered in illager outposts or raids
     * Knight's Shovel: the shovel wielded by one of the greatest warriors of the past, found in dungeons or in the hands of zombies
     * Battle Sign: The Zisteaonian combat shield of legend, found in nether fortresses and pigmen hands
@@ -155,22 +176,156 @@ These are features that we would like in a release before we work on 1.19, or fe
     * Boxing Gloves: chestplate ideal for unarmed combat
     * Metal Wings: does what it says on the tin
     * And more!
-* Expect the tools to be slightly stronger than craftable tools on average, at the cost of having less flexibility of materials.
+* Expect the tools to be slightly stronger than craftable tools on average but weaker than a well designed crafted tool.
 * Tools will have some randomized stats balancing them in favor of one of the two functions.
 
-### Sublimery
 
-* Upsidedown smeltery unlocked at the end of the nether
-* Created using slimestone (slime on quartz) and queens slime
-* Allows melting items into gases, processing redstone, ichor, glowstone, experience, lapis, and dragon's breath
-* Can melt entities into experience
-* Cannot hold liquids, only gases
-* Alloy redstone, glowstone, and lapis to make chromata, a new tier 4 tool material
+## 1.19 reworks
 
-## Later future content
+This section contains some general changes targeted at the first 1.19 build.
 
-This section contains more long term features. Many of these features may not make it until 1.19 or later.
-This section contains features that we want done before marking the mod as release. It will ensure the mod has most of the content Tinkers' Construct is known for and few unfinished features.
+* Ducts (the filtered drain) will be crafted using gold instead of cobalt. This is to free up cobalt for use in the sublimery (and allow earlier access to filtered drains).
+
+### Blood removal
+
+After thinking it over for awhile, blood does not really have a good place in TiC 3. Originally blood was a slime substitute with a few funny plans, but mostly was a placeholder for future content that never got implemented. TiC 3 has so many ways of obtaining slime that a slime substitute is less necessary, and blood does not have enough uses in the main mod.
+
+Blood removal will have the following consequences:
+
+* New liquid: mud
+    * Will integrate with some of the new vanilla mechanics related to mud.
+    * Potential usage in obtaining dirt as well.
+    * Zombie mobs will melt into mud in the smeltery (as they have all that mud from the graves they climbed out of!)
+* New liquid: meat soup
+    * Replaces aspects of blood as a food, in a way with less questionable morality.
+    * Will be used in alloying pig iron alongside iron and honey.
+    * Comes exclusively from melting edible meat (raw or cooked) in a smeltery or melting meat producing farm animals.
+    * Can be casted into a bowl to eat, or onto a bone to produce hambones.
+* Smeltery fallback: liquid soul
+    * Liquid soul is an existing fluid from melting soul sand, used in casting soul glass
+    * This allows obtaining soul glass earlier, but since liquid soul is not castable into soul sand its not a huge progression break.
+    * Notable mobs using the fallback is players.
+* New material: hambone
+    * Replaces bloodbone as the tier 2 weapon material.
+    * Same stats as bloodbone had, but the trait will be changed to Ravenous, which grants damage boost on low hunger.
+    * Raging will be reused as a trait for one of the [Sublimery](#Sublimery) materials.
+
+
+## Sublimery
+
+The sublimery is currently targeted for an early 1.19 build, likely before the first stable 1.19 release.
+
+* Upside-down smeltery unlocked at the end of the nether.
+* Created using slimestone (slime on quartz or calcite) and cobalt.
+* Allows melting items into gases, processing redstone, ichor, glowstone, experience, lapis, and dragon's breath.
+* Can melt entities into experience.
+* Cannot hold liquids, only gases.
+
+### Upsidedown Casting
+
+* Inverted faucets and casting channels will be made out of quartz bricks from casting molten quartz.
+* Instead of having a casting basin and a casting table, will just have 1 casting block, name pending.
+    * This is partly for thematics, as gas infusing a block or item does not make sense in an open block.
+    * This is partly for visuals, as both current casting blocks would make items inside difficult to see when upsidedown.
+    * This is partly for gameplay, as there will just be fewer gas casting recipes.
+* In addition, slimestone may be used for some new channel variants to allow pumping fluid upwards or gas downwards.
+
+### Fluid extraction
+
+* Slimestone will be used to create a new block that extracts fluid from an item into an adjacent tank. Unlike melting, this is designed for items that have an explicate container (e.g. a bucket).
+* Another block for filling a fluid container from an adjacent tank will also likely be included.
+* Both blocks will extract or fill on a redstone pulse, and allow hopper interaction to place the container inside and extract it.
+
+### New materials
+
+* Chromata
+    * General tier 4 material alloyed from redstone, glowstone, and lapis.
+    * Trait will relate to light in some way, details to be decided.
+* Slimebronze
+    * Harvest tier 4 material alloyed from ichor, redstone, and copper. Since it requires both liquids and gases, an alloyer will be required to make this.
+    * Trait will increase drop rates of "dust" ore blocks (redstone, lapis, etc.) by consuming additional overslime.
+* Lifebone
+    * Weapon tier 4 material composite from pouring liquid experience on bones.
+    * Trait is raging (previously belonging to bloodbone) which increases tool damage at low player health.
+
+
+## Soul Forge
+
+The soul forge at earliest will come in 1.19, though 1.20 or later is more likely.
+
+* End multiblock, suck the souls out of materials and put into other materials.
+* Allow for the creation of hollow, soul steel, and other cool tool materials.
+* New way to add modifiers to tools, replacing embossments from 1.12.
+
+### Soul Staff
+
+* Originally, enderslime staffs were going to get 3 starting soul slots, however further consideration suggested a new staff was better suited.
+    * The addition of the soul forge will lead to enderslime staffs starting with 1 soul slot.
+* Crafted from a hollow gem, hollow ingots, and whatever in hollow seems most like wood.
+* Starts with 2 upgrade slots, 2 ability slots, and 3 soul slots.
+
+### Teantium Ore
+
+* Unstable ore of the end
+* Will explode if mined improperly
+* To properly mine the ore, you need to use the melting modifier and obtain it as a liquid
+* If casted into ingots, the ingots will explode after a short time
+* To process the ore:
+    * Place the teantium ingot in the soul forge, and extract the shaluth and soulsteel souls. This leaves behind hollow
+    * Place the two souls back into separate hollow ingots to use
+* Shaluth and soulsteel will be tier 4 materials used in alloys. Unstable may be used in other crafting recipes but cannot be used as a material
+
+### Tool materials
+
+* Dragonstone
+    * Tier 3 material made used as the building block for the soul forge.
+    * Composite from dragons breath and endstone.
+    * Trait will increase tool speed against all blocks (even ineffective) at the cost of loss of block drops (like blasting in 1.12).
+* Shaluth
+   * Tier 4 material made from splitting teantium.
+* Soulsteel
+    * Tier 4 melee material made from splitting teantium.
+    * Temporarily lowers the targets max health at the cost of consuming the attackers XP.
+    * If the attacker runs out of XP, their max health will lower.
+* Re'dar
+    * Tier 4 harvest material made from casting liquid teantium on quartz, then shaping it in the part builder.
+    * Causes explosions when mining blocks.
+* Hollow
+    * Tier 4 special material made from removing the soul from metals.
+    * Grants the tool 1 additional soul slot.
+* KnightSlime
+    * Tier 5 general material alloyed from enderslime, shaluth, and dragonstone.
+    * Converts picked up XP into overslime.
+* Ebonite
+    * Tier 5 weapon material made by forging the souls of blazing bone, lifebone, and soulsteel.
+    * Charges as the player takes wither damage, then unleashes powerful effects based on the charge.
+* Matthium
+    * Tier 5 harvest material alloyed using soulsteel and some undecided gases.
+    * Temporarily boosts mining speed after attacking, and boosts attack speed after mining.
+* Alexandrite
+    * Tier 5 special material made by forging the souls of diamond, emerald, and shaluth.
+
+### Modifiers
+
+* Hollow gem
+    * Grants a tool an additional soul slot.
+* Gardite
+    * Modifier in a composite using rainbow slime and likely a hollow gem.
+    * Applies a stat boost to the tool based on how many low tier materials it contains.
+* Soul slots
+    * Obtained using either hollow gems, or the hollow material.
+    * Can be filled with souls from various materials, granting their trait.
+    * May have additional methods of adding more soul slots at the cost of applying curses to your tool.
+
+## Other future content
+
+This section contains ideas with no direct target on the roadmap. They may get included at random times among other features discussed above.
+
+**Smeltery interface**
+
+* Allows accessing the UI fluid tank
+* Comparator signal for tank level
+* On pulse, switches fluid order (bottom to top? Top to bottom?)
 
 ### Worldgen
 
@@ -187,34 +342,6 @@ This section contains features that we want done before marking the mod as relea
 * Ichor slime islands?
 * Would all be on the ceiling
 * Geodes may partially replace this, not sure
-
-**Teantium Ore**
-
-* Unstable ore of the end
-* Will explode if mined improperly
-* To properly mine the ore, you need to use the melting modifier and obtain it as a liquid
-* If casted into ingots, the ingots will explode after a short time
-* To process the ore:
-    * Place the teantium ingot in the soul forge, and extract the shaluth and soulsteel souls. This leaves behind hollow
-    * Place the two souls back into separate hollow ingots to use
-* Shaluth and soulsteel will be tier 4 materials used in alloys. Unstable may be used in other crafting recipes but cannot be used as a material
-
-### More Materials
-
-* Tier 4: Soulsteal, Shaluth, Dragonstone, Hollow
-* Tier 5: Alexandrite, Ebonite, Matthium, and KnightSlime
-
-### Later modifiers
-
-**Gardite**
-
-* The ultimate tier modifier. Boosts the tool based on the number of low tier materials
-
-### Soul Forge
-
-* End multiblock, suck the souls out of materials and put into other materials
-* Allow for the creation of hollow, soul steel, and other cool tool materials
-* New way to add modifiers to tools
 
 ### Throwing weapons
 
@@ -256,11 +383,3 @@ This section contains features that we want done before marking the mod as relea
 **Quick ability**
 
 * Way to upgrade small tools by granting them a non-combat ability on pressing right click
-
-## Weird ideas that need more work
-
-**Smeltery interface**
-
-* Allows accessing the UI fluid tank
-* Comparator signal for tank level
-* On pulse, switches fluid order (bottom to top? Top to bottom?)
