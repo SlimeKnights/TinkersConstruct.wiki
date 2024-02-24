@@ -1,10 +1,6 @@
 ## Next build
 
-Features in the next build for 1.18. This list was last update after [this commit](https://github.com/SlimeKnights/TinkersConstruct/commit/3e04b5d2f563c182e52891812fe294fd96ddd4f5).
-
-### Features still needed in next build
-
-* Fix tanks in modifier recipes acting oddly (see [#5155](/SlimeKnights/TinkersConstruct/issues/5155))
+Features in the next build for 1.18. This list was last update after [this commit](https://github.com/SlimeKnights/TinkersConstruct/commit/7cc4a7360c8e7ec873b48d629784b68f0b541dad).
 
 ### Tools
 
@@ -19,7 +15,7 @@ Features in the next build for 1.18. This list was last update after [this commi
 #### Enderslime Staff
 
 * New staff variant made from enderslime crystals, nahuatl, and netherite. Repaired with nahuatl
-* Starts with reach, 3 upgrade slots, 1 defense slot, and 2 ability slots
+* Starts with reach 2, 3 upgrade slots, 1 defense slot, and 2 ability slots
 * Higher block amount than other staffs save earthslime staffs
 * Recipe may change as future content gets implemented
 
@@ -50,6 +46,7 @@ Features in the next build for 1.18. This list was last update after [this commi
 * Fiery and freezing now both work on armor as new counterattack effects
 * Freezing also works on melee tools now
 * Sticky is no longer craftable, will likely be removed in 1.19 as its just inferior freezing
+* Wetting now only applies if the damage is not blocked, notably meaning you won't consume fire resistance potions from fire damage if the effect is active.
 
 #### Spitting
 
@@ -68,10 +65,12 @@ Features in the next build for 1.18. This list was last update after [this commi
 
 #### Piercing rework
 
+* Costs pointed dripstone instead of cactus
 * Instead of dealing extra damage that ignores armor, now cancels 1 point of armor per level
 * Grants a flat melee damage boost of 0.5 per level
 * Reduced max level to 3; by combining vein hammers and bone that means a max of 9 levels
-* Renamed to pierce to better disambiguate from the vanilla enchantment.
+* Renamed to pierce to better disambiguate from the vanilla enchantment
+* Thorns no longer grants piercing to unarmed attacks, unarmed uses the same pierce modifier as tools now.
 * Old behavior still exists under the ID `tconstruct:piercing`, with the new behavior under `tconsturct:pierce`. This also means old tools will still be using the old version of the modifier, you can use the modifier worktable to manually migrate if desired.
 
 ### Smeltery
@@ -79,7 +78,9 @@ Features in the next build for 1.18. This list was last update after [this commi
 * Made powdered snow a fluid so you can store it in tanks. May get a use in recipes in the future
 * Added tinted seared glass and tinted scorched glass, can be used to build a smeltery/foundry with windows without letting light through, because that might be useful
 * Added seared soul glass and scorched soul glass, can be used to build a smeltery/foundry but can also be walked though to make easy doors into the structure
+* Pistons now break seared tanks instead of being blocked, and dispensers can place seared tanks. Has some neat potential smeltery automation.
 * Fix scorched glass not being registered to its block entity properly. This could possibly cause issues breaking a foundry with a large window after a reload, however the lack of reports suggests that it somehow did not break anything?
+* Fix some recipes using tanks allowing filled tanks, causing the fluid to get consumed instead of the tank itself
 
 ### Guide
 
@@ -98,10 +99,23 @@ Features in the next build for 1.18. This list was last update after [this commi
 
 * Added support for Diet. Tasty now counts as eating Tinkers Construct bacon, while slurping fluids are all mapped to their related food item (with blood mapped to bottle o' blood and molten pig iron mapped to bacon).
 * Fix "large" cobalt ore veins averaging 4 blocks instead of 6 making cobalt *slightly* less common than it should be
-* Fix many typos across the books and language, probably added some new ones
 * Fix fluids tagged as water getting turned into water bottles (as the vanilla tags unfortunately do not represent water with mods)
 * Fix a crash with "School of Magic" which is entirely their fault (returning null from a vanilla nonnull method), but given its a trivial fix and that mod seems to be dead figured I might as well patch it 
 * Fix multiple overlapping sounds when shift clicking in part builders or tinkers stations/anvils
+
+### Books
+
+* Book sections on tools and modifiers now load pages based on item tags/modifier tags, meaning its possible for addons to add new pages to the books.
+* Presently supported sections include materials and you (small tools), puny smelting (upgrades and slotless modifiers), mighty smelting (broad tools, abilities and defense modifiers), tinkers gadgetry (slimestaffs), and the encyclopedia (all 3 tool types, armor, and all 4 modifier types).
+* Fix many typos across the books and language, probably added some new ones
+
+### Translation
+
+* Update Japanese translation (thanks koh-gh!)
+* Update Korean translation (thanks Sn0w0wl and gisellevonbingen!)
+* Update Ukrainian translation (thanks BetaCarotina!)
+* Update Chinese translation (thanks ChuijkYahus!)
+* Note that due to the timing of the translation updates and other book changes, even updated translations may still need some additional work. We are looking into a better way to process translations to make it easier to contribute and to get the updates faster.
 
 ### Technical
 
@@ -112,6 +126,7 @@ Features in the next build for 1.18. This list was last update after [this commi
 * In recipes that support material variant inputs (e.g. composite casting), you can now use `mod:name#default` to match only `mod:name` with no variant (as `mod:name` ignores variants).
 * Diamond, Emerald, and Netherite no longer apply larger effects at higher levels. This was done as it makes the modifiers a bit more efficient and we never used the higher levels in the mod.
 * Skyslimes now use the modifier tag `tconstruct:slime_defense` to select protection modifiers that randomly appear on their helmets at higher difficulties.
+* Adde
 
 #### Composable modifiers
 
