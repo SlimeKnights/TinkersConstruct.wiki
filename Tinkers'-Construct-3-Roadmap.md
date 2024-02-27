@@ -1,6 +1,6 @@
 ## Next build
 
-Features in the next build for 1.18. This list was last update after [this commit](https://github.com/SlimeKnights/TinkersConstruct/commit/7cc4a7360c8e7ec873b48d629784b68f0b541dad).
+Features in the next build for 1.18. This list was last update after [this commit](https://github.com/SlimeKnights/TinkersConstruct/commit/80931ce07bfad8143f1e0dca51ab1a4c2146ab53).
 
 ### Tools
 
@@ -10,6 +10,7 @@ Features in the next build for 1.18. This list was last update after [this commi
 * Excavators now apply the "bonk" particle on attack, from frypans in TiC 2
 * Pickadzes no longer get bane of sssss for free, and mattocks no longer get sticky. This was partly done as sticky is being removed, and partly as both tools do so many harvest things that the melee trait feels kinda tacked on.
 * Kamas once again start with tilling like they did in 1.16. This means either a mattock or a kama lets you till, giving a bit more flexability in getting that important modifier. If you manually added tilling to your kama, consider salvaging it using the modifier worktable
+* Gave skyslime, earthslime, and ichor staffs different ranged weapon stats.
 * Fix indestructible tools despawning after 10 minutes
 
 #### Enderslime Staff
@@ -75,6 +76,7 @@ Features in the next build for 1.18. This list was last update after [this commi
 
 ### Smeltery
 
+* Added cheese, cast milk into a basin or ingot cast then wait several minutes for it to congeal. Can be used as a building block or eaten to restore a bit of hunger and remove a random status effect.
 * Made powdered snow a fluid so you can store it in tanks. May get a use in recipes in the future
 * Added tinted seared glass and tinted scorched glass, can be used to build a smeltery/foundry with windows without letting light through, because that might be useful
 * Added seared soul glass and scorched soul glass, can be used to build a smeltery/foundry but can also be walked though to make easy doors into the structure
@@ -105,8 +107,10 @@ Features in the next build for 1.18. This list was last update after [this commi
 
 ### Books
 
+* Added icons to modifier pages in materials and you.
+* Moved travelers gear pages from materials and you to puny smelting.
 * Book sections on tools and modifiers now load pages based on item tags/modifier tags, meaning its possible for addons to add new pages to the books.
-* Presently supported sections include materials and you (small tools), puny smelting (upgrades and slotless modifiers), mighty smelting (broad tools, abilities and defense modifiers), tinkers gadgetry (slimestaffs), and the encyclopedia (all 3 tool types, armor, and all 4 modifier types).
+* Presently supported sections include materials and you (small tools), puny smelting (upgrades and slotless modifiers), mighty smelting (broad tools, abilities and defense modifiers), tinkers gadgetry (slimestaffs), and the encyclopedia (all 3 tool types, armor, and all 4 modifier types). First 5 books also have an armor section that shows if the tag is filled (materials and you/mighty smelting are hidden by default).
 * Fix many typos across the books and language, probably added some new ones
 
 ### Translation
@@ -119,6 +123,7 @@ Features in the next build for 1.18. This list was last update after [this commi
 
 ### Technical
 
+* You can now use overrides to add an existing material to a new stat type for the sprite generators.
 * Advanced tooltips now show material and modifier IDs for tools (though modifier IDs is locked behind config since its pretty bulky)
 * Migrated aqua affinity to the vanilla enchantment, the APIs that implemented it before are now deprecated for removal in 1.19
 * Starting modifier slots from the tool are now stored in volatile data instead of persistent data. This means they will automatically update if the datapack changes, and are guaranteed to be added to new tools no matter how they are created
@@ -126,7 +131,6 @@ Features in the next build for 1.18. This list was last update after [this commi
 * In recipes that support material variant inputs (e.g. composite casting), you can now use `mod:name#default` to match only `mod:name` with no variant (as `mod:name` ignores variants).
 * Diamond, Emerald, and Netherite no longer apply larger effects at higher levels. This was done as it makes the modifiers a bit more efficient and we never used the higher levels in the mod.
 * Skyslimes now use the modifier tag `tconstruct:slime_defense` to select protection modifiers that randomly appear on their helmets at higher difficulties.
-* Adde
 
 #### Composable modifiers
 
