@@ -119,7 +119,7 @@ Features in the next build for 1.18. This list was last update after [this commi
 * Update Japanese translation (thanks koh-gh!)
 * Update Korean translation (thanks Sn0w0wl and gisellevonbingen!)
 * Update Ukrainian translation (thanks BetaCarotina!)
-* Update Chinese translation (thanks ChuijkYahus!)
+* Update Chinese translation (thanks ChuijkYahus and Cactusstudent!)
 * Note that due to the timing of the translation updates and other book changes, even updated translations may still need some additional work. We are looking into a better way to process translations to make it easier to contribute and to get the updates faster.
 
 ### Technical
