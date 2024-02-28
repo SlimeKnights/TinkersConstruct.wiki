@@ -2,7 +2,7 @@ This FAQ is for general questions related to SlimeKnight's mods. For questions a
 
 This FAQ is up to date. If it has not been updated in awhile, that means nothing has changed. Asking a question that is on here because "it has not been updated in awhile" is a violation of our rules and is grounds for banning.
 
-Some questions have discord commands. This is for the sake of others asking the same question, it has identical information to this FAQ so there is no need to run it yourself.
+Some questions have discord commands. This is for the sake of others asking the same question, it has identical information to this FAQ so there is no need to run it for yourself.
 
 <table>
   <thead><th>Table of Contents</th></thead>
@@ -23,8 +23,9 @@ Some questions have discord commands. This is for the sake of others asking the 
 </table>
 
 ## What versions of Minecraft do you support?
+> Discord command `!support`
 
-We currently support 1.18.2 as bug or minor changes only, no new major features are planned. 1.16.5 may receive a final bug fix support depending on time. Anything before 1.16.5 is no longer supported.
+We currently primarily support 1.18.2, though it is end of life meaning no new major features are planned (just bug fixes or minor features). 1.16.5 may receive a final bug fix support depending on time. Anything before 1.16.5 is no longer supported.
 
 We are working on a 1.19.2 port, but there are no ETAs (do not ask), it will be done when its done. After that port is stable, we will likely target 1.19.4 with a quick release before moving onto 1.20.x or later. It is undecided which 1.20.x version we will support; it depends on whether a stable modpack version has arisen by then and whether the modloader split with Forge and NeoForge calms down.
 
