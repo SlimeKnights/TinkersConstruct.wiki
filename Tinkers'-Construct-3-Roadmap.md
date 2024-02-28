@@ -1,6 +1,6 @@
 ## Next build
 
-Features in the next build for 1.18. This list was last update after [this commit](https://github.com/SlimeKnights/TinkersConstruct/commit/80931ce07bfad8143f1e0dca51ab1a4c2146ab53).
+Features in the next build for 1.18. This list was last update after [this commit](https://github.com/SlimeKnights/TinkersConstruct/commit/9dfa6ed92833fb280fa34084403c202db1690f95).
 
 ### Tools
 
@@ -27,6 +27,7 @@ Features in the next build for 1.18. This list was last update after [this commi
 * Disallow applying a swappable modifier recipe (e.g. rebalanced) if that variant is already on the tool
 * Scope now works on crossbows and on staffs that are charging up
 * Bucketing now has the default priority, so you can reorder it more freely
+* Parrying on daggers now only works in the offhand, as it was providing undesirable results with dual wielding when used in the main hand
 * Fix tool belt salvage not having a max level
 * Fix too little fire protection on staffs and shields. The fire tick time reduction from fire protection requires modifying the vanilla enchantment, which is tied behind a config option just in case it breaks something.
 * Fix spilling effects not properly applying partial levels after level 1
