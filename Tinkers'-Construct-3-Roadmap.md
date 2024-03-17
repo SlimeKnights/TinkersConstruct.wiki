@@ -160,6 +160,7 @@ Our next target is 1.19.2 as it seems to be more popular than 1.19.4. 1.20 will 
 * Migrate tool definition data fully to hooks, will make it easier to support merging in the future.
 * Move recipe modifier restrictions (e.g. requirements on netherite) to a modifier hook and implement in JSON.
 * Migrate to the new enchantment 
+* Cleanup spilling effect API
 * Fix or remove EFLNs, they have been broken in their explosion logic for too long.
 
 ### Long term support
