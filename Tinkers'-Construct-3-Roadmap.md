@@ -1,43 +1,166 @@
+## Next 1.18.2 Update
+
+> *Last updated after [this commit](https://github.com/SlimeKnights/TinkersConstruct/commit/7e5cf1203308da7f4db76e5465c113a99f40a2e2)*
+
+These features will also be included in the first 1.19.2 release.
+
+### Tools
+
+* Strong bones and boon of sssss will no longer function if cheated onto a non-helmet. before they partly functioned but some features required helmets.
+* Fix conditional mining speed module not checking the holder condition (affects airborne trait)
+* Fix being able to cast water on oxidized copper to make oxidized copper
+* Fix tank module serializer having the wrong default keys
+* Fix extra ingredients in tool recipes being ignored in the tinker station under some circumstances
+
+### Books
+
+* Fix tool pages in materials and you loading from the wrong folder
+* Fix book index links not working for sections with modifiers in multiple groups
+
+### Technical & API
+
+* Added `ModifierHookProvider`, interface to create modules that don't serialize to JSON. It just adds default hooks so you don't have to manually specify them in the module map builder.
+* Added `BasicModifier`, extraction of the base class for `ComposableModifier` which includes a builder for registering a modifier with modules statically.
+* Added modifier priority command, to list all modifiers, the hooks they implement, and their priority value. Useful for ensuring hooks run in the right order.
+* Moved modifier usage command from `/tconstruct modifier_usage` to `/tconstruct report modifier_usage`. Partly for organization, partly to make tab completion on `/tconstruct modifiers` easier.
+
+
+## First 1.19.2 Release
+
+> *Last updated after [this commit](https://github.com/SlimeKnights/TinkersConstruct/commit/242d3eb3e46ae751e9b7b4b1b61f5e6946478e27)*
+
+Any changes marked <sup>TODO 1.18</sup> are planned for 1.18 as well. Changes marked <sup>1.18?</sup> are being considered for inclusion in 1.18.
+
+### Blood rework
+
+After thinking it over for awhile, blood does not really have a good place in TiC 3. Originally in TiC 1, blood was a slime substitute with a few funny plans, but mostly was a placeholder for future content that never got implemented. TiC 3 has so many ways of obtaining slime that a slime substitute is less necessary, and most of its plans were scrapped.
+
+* Removed blood slime variant, including the blood block, blood balls, congealed slime, and the blood fluid.
+* The fallback for mob melting is now liquid soul (also obtained from melting soul sand). Figured 1 underutalized fluid is better than 2.
+* Blood embellishments still exist, crafted using bloodshroom planks. Other slimy planks craft the appropriate embellishment.
+* Blood cake now uses honey in place of blood, providing much nicer flavor.
+* Piggybackpacks are now crafted using skyslime on a saddle.
+* Blood foliage (such as bloodshrooms) is unaffected, except getting the word "slimy" replaced with "bloody".
+* Blazing blood is also unaffected by this change.
+
+#### Meat soup
+
+* Edible animals such as cows, pigs, rabbits, fish, and sheep melt into meat soup instead of blood.
+* Can be poured into wooden bowls to use as a food, or used with modifiers such as slurping.
+* Since its just farm animals, there are no downsides to eating it unlike blood.
+* Used in alloying pig iron alongside honey and iron.
+
+#### Venombone
+
+* Replaces bloodbone as we need blood for bloodbone
+* Created by pouring venom (from melting spiders and spider eyes) on bone or bone tool parts.
+* Stats are the same as bloodbone used to be, putting it in tier 2 melee.
+* Trait boosts damage when poisoned, higher levels of poison grant more damage.
+* Consider drinking liquid venom, which grants poison and strength.
+* Raging (bloodbones trait) will return on a different material in the future.
+
+### Smeltery
+
+* Ducts (the filtered drain) are crafted using gold instead of cobalt. This is to free up cobalt for use in the sublimery (and allow earlier access to filtered drains).
+
+### Tools
+
+* Added magma embellishement from magma blocks and magma cream.<sup>add to 1.18?</sup>
+* Removed slime slings, they were replaced by flinging, springing, bonking, and warping (from 1.18). Apply to a slime staff for the most comparable experience.
+
+### World
+
+* Added ichor cake, it is currently uncraftable but that will change in the future.
+* Skyslime islands no longer spawn with congealed earth slime in the lakes, instead having just congealed skyslime.
+* Blood islands no longer spawn with congealed blood, instead having just congealed ichor. The lakes also now have magma blocks at the bottom.
+* Removed the earthslime mob, it only existed to work around a Minecraft limitation that prevented us from spawning vanilla slimes on the islands. Forge has a new API that fixed that. Only change in behavior is vanilla slimes cannot spawn with armor.
+
+### Datapacks and resource packs
+
+* Fluid ingredients referring to static fluids now use the key `fluid` instead of `name` for consistency with item ingredients and fluid stacks.
+* Use `no-load` data key to stop sections with no data file from erroring.<sup>TODO 1.18</sup> Apparently this was a problem on 1.18 but it did not produce visible errors?
+
+#### Tags
+
+* Moved `tconstruct/modifiable/melee_or_harvest` to `tconstruct/modifiable/loot_capable_tool` as all recipe usages got switched to compound ingredients (as we wanted more fine grained control between unarmed and ranged also wanting many modifiers). You probably should migrate to fine grained control instead of the loot tag unless doing loot.
+* Removed `tconstruct:tooltips/water` as we did not end up encountering any other bottleable water variants, the default behavior handles buckets and milibuckets.
+
+#### Models
+
+* Fallback textures for large tool models with no parts are now `large_tool` and `large_broken` instead of `tool_large` and `tool_broken`
+* Replaced `CopperCanModel` with `FluidContainerModel`. Its basically a specialized version of forge's fluid container model, ditching covers (which we don't need) but handling fluid stacks and static fluid tints.
+* Moved fluid textures from `textures/block/fluid/` to `textures/fluid` and organized into folders.
+* Fluid textures are now controlled by files in `mantle/fluid_texture/` instead of the block model, means JSON exists for powdered snow and potion fluids now.
+* Bow and crossbow charging states are now under `tconstruct:charge` and `tconstruct:charging` instead of the pull IDs. This is for consistency with non-bows.
+
+#### Worldgen
+
+* Slime islands are now registered in JSON, this allows modifying them or adding your own islands more easily.
+* Cobalt ore and geodes are now registered in JSON, meaning their config options were removed. Forge has documentation on how this registration works which is applicable to modpack makers.
+
+### API and technical
+
+* Datagen now sorts the keys due to a change Mojang made. This may cause some files with trivial updates when you regenerate data.
+* Casting recipes now pass their serializer in as a constructor parameter to handle basin/table recipes instead of using subclasses and factory methods.
+* Ditch various registry migrations, including materials, items, fluids, etc. from 1.16 and 1.18 features. We assume if you are updating, you are updating from the latest 1.18 build.
+
+#### Models
+
+* `MaterialRenderInfo.TintedSprite` now contains emissivity (renamed luminosity).
+* Simplify quad getting on `MaterialModel`, notably means `ToolModel` should create fewer quads during model baking.
+* Added `BakedUniqueGuiModel`, common logic between `TankModel` and `ToolModel`. There is a more advanced version in forge though its very bulky to construct.
+* Models no longer stitch the fallback texture if they have a unique texture. Likely will have no impact on addons as fallbacks are only used if the unique texture is missing, but maybe someone was doing something weird.
+* Fix race condition between material render info and tool/tool part models.<sup>needed on 1.18?</sup>
+
+#### Tools
+
+* Removed tool modifier slot migration from the old NBT format, you should only update from recent 1.18 builds.
+
+#### Modifiers
+
+* Added `CureOnRemovalModifier`, common logic between a couple slimeskull traits.
+* `IncrementalArmorLevelModifier`, `ScaledArmorLevelModifier`, and `TotalArmorLevelModule` were migrated to either `ArmorStatModule` or `ArmorLevelModule`, based on your goal.
+* `InteractionModifier` was migrated into the existing `ShowOffhandModule`
+* `HasteModifier#HASTE` is now a percentage boost instead of the total haste level.
+* Added default value to `ModifierPredicate`<sup>TODO 1.18</sup>
+* Removed `FAST_USE_ITEM` flag, as the toolstat exists.
+* Removed `IncrementalModifier#getScaledLevel` as `Modifier#getEffectiveLevel` exists.
+* Removed the non-chargeable variant of "General Interaction" hooks, you are now required to use the chargeable variant which has been renamed to `GENERAL_INTERACT`. This simplifies implementation notably by removing the return on the finished using methods.
+* Removed capability variant of drawspeed, since we moved to a NBT variant. See bows for an example of how to use the new method.
+* Removed `TankModifier`, use `TankModule` instead. Note some helpers were ditched as they were just less efficient ways of manually working with the tank.
+* Removed old module API (that is, `Modifier#getModule(Class<T>)`).
+* Removed all methods on modifier that have been migrated to a modifier hook or another form. With the exception of `processLoot`, remaining methods are not getting migrated to hooks.
+* Removed all modifier classes for modifiers migrated to JSON
+
+#### Utility relocation/renaming
+
+* Many deprecated constructors/methods were removed, check for an alternative with different paramters.
+* Many classes where repackaged, notably modifier hooks. A reimport may be needed for static usages/custom modules but the functionality should still be there.
+* `TooltipKey and `SafeClientAccess` were moved to Mantle.
+* `IJsonPredicate` was moved to Mantle, this notably means the IDs for many predicates are now under Mantle.
+* `ModifierUtil`: Looting and harvest enchantment static helpers were moved to the related modifier hook interface.
+* `ToolDamageUtil`: Removed durability display hooks as they exist in the durability display interface
+* `ValidatedResult` was replaced with `RecipeResult<ItemStack>`, though some usages were migrated to nullable components as they did not use the result.
+* `TagNotEmptyLootCondition` -> `TagEmptyLootCondition`
+* `StatPredicate` -> `StatInRangePredicate`
+
 ## Next Actions
 
-### API Cleanup
+### 1.19.2 TODO
 
-As part of the 1.18.2 lifecycle, many new APIs were created to replace existing APIs. These will get cleaned up on a branch before working on the port. There may be some additional technical changes as well to simplify the port.
+> See also [#5064](https://github.com/SlimeKnights/TinkersConstruct/issues/5064)
 
-### 1.19.2 Port
+Our next target is 1.19.2 as it seems to be more popular than 1.19.4. 1.20 will be considered after we have a 1.19 port. We currently have the code mostly ported, but it is not well enough tested for a release. In addition, we have some content and API changes we want to make before a release, which is not limited to what is described in this section.
 
-Our next target is 1.19.2 as it seems to be more popular than 1.19.4. 1.20 will be considered after we have a 1.19 port.
-
-As part of this port, some reworks to existing content will be made:
-
-* Ducts (the filtered drain) will be crafted using gold instead of cobalt. This is to free up cobalt for use in the sublimery (and allow earlier access to filtered drains).
-* Slime slings will be removed, these were fully replaced with slimestaffs in the latest 1.18.2 update.
-
-#### Blood removal
-
-After thinking it over for awhile, blood does not really have a good place in TiC 3. Originally blood was a slime substitute with a few funny plans, but mostly was a placeholder for future content that never got implemented. TiC 3 has so many ways of obtaining slime that a slime substitute is less necessary, and blood does not have enough uses in the main mod.
-
-Blood removal will have the following consequences:
-
-* New liquid: mud
-    * Will integrate with some of the new vanilla mechanics related to mud.
-    * Potential usage in obtaining dirt as well.
-    * Zombie mobs will melt into mud in the smeltery (as they have all that mud from the graves they climbed out of!)
-* New liquid: meat soup
-    * Replaces aspects of blood as a food, in a way with less questionable morality.
-    * Will be used in alloying pig iron alongside iron and honey.
-    * Comes exclusively from melting edible meat (raw or cooked) in a smeltery or melting meat producing farm animals.
-    * Can be casted into a bowl to eat, or onto a bone to produce hambones.
-* Smeltery fallback: liquid soul
-    * Liquid soul is an existing fluid from melting soul sand, used in casting soul glass
-    * This allows obtaining soul glass earlier, but since liquid soul is not castable into soul sand its not a huge progression break.
-    * Notable mobs using the fallback is players.
-* New material: venombone
-    * Replaces bloodbone as the tier 2 weapon material.
-    * Created by pouring venom on a bone
-    * Same stats as bloodbone had, but the trait will be changed to grant damage boosts when you are poisoned
-    * Raging will likely be moved to bone (the tier 1 material)
-
+* Implement fluid physics now that Forge has an API for it.
+* Smeltery/foundry blocks should not have a block entity when not in the structure unless they use it for other reasons.
+* Mud cleanup, since vanilla has mud now. Consider a blood fluid with an in world flowing form, but that is not strictly needed.
+* Move away from named section transformers in books.
+* Cleanup helpers on resource location variants now that we have `IdParser` and `LocationExtender`.
+* Migrate tool definition data fully to hooks, will make it easier to support merging in the future.
+* Move recipe modifier restrictions (e.g. requirements on netherite) to a modifier hook and implement in JSON.
+* Migrate to the new enchantment 
+* Fix or remove EFLNs, they have been broken in their explosion logic for too long.
 
 ### Long term support
 
@@ -45,7 +168,7 @@ We are considering one last 1.16.5 bug fix release with some of the bugs that ha
 
 ## Ancient Tools
 
-Ancient tools may possibly come to 1.18, but will more likely be added in a later update.
+Ancient tools are being considered for 1.19, but may be held off until 1.20.
 
 * Ancient tools are unique tools that appear as loot and cannot be crafted.
 * Each type of tool will have a unique method of obtaining.
@@ -61,9 +184,6 @@ Ancient tools may possibly come to 1.18, but will more likely be added in a late
     * And more!
 * Expect the tools to be slightly stronger than craftable tools on average but weaker than a well designed crafted tool.
 * Tools will have some randomized stats balancing them in favor of one of the two functions.
-
-
-## 1.19 reworks
 
 ## Sublimery
 
