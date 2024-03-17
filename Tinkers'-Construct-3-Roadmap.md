@@ -27,7 +27,7 @@ These features will also be included in the first 1.19.2 release.
 
 ## First 1.19.2 Release
 
-> *Last updated after [this commit](https://github.com/SlimeKnights/TinkersConstruct/commit/242d3eb3e46ae751e9b7b4b1b61f5e6946478e27)*
+> *Last updated after [this commit](https://github.com/SlimeKnights/TinkersConstruct/commit/7b514b39e5446e04dec3feed76b0472ffb3175b0)*
 
 Any changes marked <sup>TODO 1.18</sup> are planned for 1.18 as well. Changes marked <sup>1.18?</sup> are being considered for inclusion in 1.18.
 
