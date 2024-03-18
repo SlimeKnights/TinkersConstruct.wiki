@@ -156,7 +156,6 @@ Our next target is 1.19.2 as it seems to be more popular than 1.19.4. 1.20 will 
 * Smeltery/foundry blocks should not have a block entity when not in the structure unless they use it for other reasons.
 * Mud cleanup, since vanilla has mud now. Consider a blood fluid with an in world flowing form, but that is not strictly needed.
 * Move away from named section transformers in books.
-* Cleanup helpers on resource location variants now that we have `IdParser` and `LocationExtender`.
 * Migrate tool definition data fully to hooks, will make it easier to support merging in the future.
 * Move recipe modifier restrictions (e.g. requirements on netherite) to a modifier hook and implement in JSON.
 * Migrate to the new enchantment 
