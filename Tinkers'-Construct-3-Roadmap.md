@@ -79,6 +79,11 @@ After thinking it over for awhile, blood does not really have a good place in Ti
 
 * Fluid ingredients referring to static fluids now use the key `fluid` instead of `name` for consistency with item ingredients and fluid stacks.
 * Use `no-load` data key to stop sections with no data file from erroring.<sup>TODO 1.18</sup> Apparently this was a problem on 1.18 but it did not produce visible errors?
+* And, Or, Any, and Inverted predicates are now registered under `mantle` instead of `tconstruct` for all types.
+* Simplify JSON for variables: mining speed, melee damage, and conditional stats all automatically have access to tool variables now. Mining speed now automatically has access to conditional stat variables.
+* Defaulting fields in JSON will now often not include the default in our provided resources (e.g. most uses of `mantle:any`)
+* Ore melting recipes can now specify ore rate types of `default` (same behavior in byproduct as not specifying) and `none` (no boost on the fluid or byproduct from ore config). Note if you are just going to `none` or `default` everything, you might as well not use the ore loader.
+* Removed `tconstruct:tool` predicate in favor of the improved `tconstruct:tool_stack` predicate.
 
 #### Tags
 
@@ -103,6 +108,9 @@ After thinking it over for awhile, blood does not really have a good place in Ti
 * Datagen now sorts the keys due to a change Mojang made. This may cause some files with trivial updates when you regenerate data.
 * Casting recipes now pass their serializer in as a constructor parameter to handle basin/table recipes instead of using subclasses and factory methods.
 * Ditch various registry migrations, including materials, items, fluids, etc. from 1.16 and 1.18 features. We assume if you are updating, you are updating from the latest 1.18 build.
+* Migrate many serializers to the new Mantle Loadable API
+* Seared and scorched blocks no longer have block entities when not in a smeltery structure unless they were using it for other data (e.g. tanks for the fluid). This makes them a bit faster on world load/save when used for decoration.
+* Fix spilling fluid packet not setting handled, which for some dumb reason is something you have to do even though there is no case you would not.
 
 #### Models
 
@@ -123,6 +131,10 @@ After thinking it over for awhile, blood does not really have a good place in Ti
 * `InteractionModifier` was migrated into the existing `ShowOffhandModule`
 * `HasteModifier#HASTE` is now a percentage boost instead of the total haste level.
 * Added default value to `ModifierPredicate`<sup>TODO 1.18</sup>
+* Enchantment modifiers now take advantage of the new forge hook. This means they will be available to other mods looking for enchantments, and they will no longer overwrite enchantment NBT.
+* Looting hook and enchantment hook now have an armor hook that contains slot context, instead of reusing the tool hook.
+* Fix mob effect module serializing target condition to `entity` instead of `target`.<sup> TODO 1.18</sup>
+* Fix conditional melee damage module not serializing attacker condition.<sup> TODO 1.18</sup>
 * Removed `FAST_USE_ITEM` flag, as the toolstat exists.
 * Removed `IncrementalModifier#getScaledLevel` as `Modifier#getEffectiveLevel` exists.
 * Removed the non-chargeable variant of "General Interaction" hooks, you are now required to use the chargeable variant which has been renamed to `GENERAL_INTERACT`. This simplifies implementation notably by removing the return on the finished using methods.
@@ -153,13 +165,12 @@ After thinking it over for awhile, blood does not really have a good place in Ti
 Our next target is 1.19.2 as it seems to be more popular than 1.19.4. 1.20 will be considered after we have a 1.19 port. We currently have the code mostly ported, but it is not well enough tested for a release. In addition, we have some content and API changes we want to make before a release, which is not limited to what is described in this section.
 
 * Implement fluid physics now that Forge has an API for it.
-* Smeltery/foundry blocks should not have a block entity when not in the structure unless they use it for other reasons.
 * Mud cleanup, since vanilla has mud now. Consider a blood fluid with an in world flowing form, but that is not strictly needed.
 * Move away from named section transformers in books.
 * Migrate tool definition data fully to hooks, will make it easier to support merging in the future.
 * Move recipe modifier restrictions (e.g. requirements on netherite) to a modifier hook and implement in JSON.
-* Migrate to the new enchantment 
 * Cleanup spilling effect API
+* Move material registration to loadables instead of GSON static classes.
 * Fix or remove EFLNs, they have been broken in their explosion logic for too long.
 
 ### Long term support
