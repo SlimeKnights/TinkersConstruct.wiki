@@ -1,6 +1,6 @@
 ## Next 1.18.2 Update
 
-> *Last updated after [this commit](https://github.com/SlimeKnights/TinkersConstruct/commit/7e5cf1203308da7f4db76e5465c113a99f40a2e2)*
+> *Last updated after [this commit](https://github.com/SlimeKnights/TinkersConstruct/commit/c9fca6e05a2ab85fb1f182833a192264d8c26a4e)*
 
 These features will also be included in the first 1.19.2 release.
 
@@ -11,11 +11,14 @@ These features will also be included in the first 1.19.2 release.
 * Fix being able to cast water on oxidized copper to make oxidized copper
 * Fix tank module serializer having the wrong default keys
 * Fix extra ingredients in tool recipes being ignored in the tinker station under some circumstances
+* Fix feather falling not being marked as an incremental modifier
+* Fix part builder not always updating the material value when materials change
 
 ### Books
 
 * Fix tool pages in materials and you loading from the wrong folder
 * Fix book index links not working for sections with modifiers in multiple groups
+* Fix tooltip overlap on material pages
 
 ### Technical & API
 
@@ -27,7 +30,7 @@ These features will also be included in the first 1.19.2 release.
 
 ## First 1.19.2 Release
 
-> *Last updated after [this commit](https://github.com/SlimeKnights/TinkersConstruct/commit/681ebabf56b170d7158b4b9c6ee774d014492eb4)*
+> *Last updated after [this commit](https://github.com/SlimeKnights/TinkersConstruct/commit/2ebc2453a6112d88c98993fd3a7c35634942e6f6)*
 
 Any changes marked <sup>TODO 1.18</sup> are planned for 1.18 as well. Changes marked <sup>1.18?</sup> are being considered for inclusion in 1.18.
 
@@ -66,7 +69,17 @@ After thinking it over for awhile, blood does not really have a good place in Ti
 ### Tools
 
 * Added magma embellishement from magma blocks and magma cream.<sup>add to 1.18?</sup>
+* Added mangrove as a new wood variant
 * Removed slime slings, they were replaced by flinging, springing, bonking, and warping (from 1.18). Apply to a slime staff for the most comparable experience.
+
+
+#### Slime Staff aesthetics
+
+* Slime staffs no longer receive metal embellishments.
+* Instead, they receive wood embellishments using 2 planks and a pattern, which changes the wood variant of the handle.
+* Dyeing now changes the color of the crystal (previously was the handle).
+* The metal band is now the part of the texture which remains the same regardless of embellishments and dyeing (was the crystal before).
+* This should overall allow better matching your staff look to the modifier thematics, and also sets up wood embellishments for future content.
 
 ### World
 
@@ -74,6 +87,14 @@ After thinking it over for awhile, blood does not really have a good place in Ti
 * Skyslime islands no longer spawn with congealed earth slime in the lakes, instead having just congealed skyslime.
 * Blood islands no longer spawn with congealed blood, instead having just congealed ichor. The lakes also now have magma blocks at the bottom.
 * Removed the earthslime mob, it only existed to work around a Minecraft limitation that prevented us from spawning vanilla slimes on the islands. Forge has a new API that fixed that. Only change in behavior is vanilla slimes cannot spawn with armor.
+
+#### Emberbark
+
+* The end slime island trees have been revamped
+* Trees are now styled after mangrove trees, meaning leaves no longer drop saplings, but can be bonemealed to grow "propagules".
+* Trees also notably will grow enberbark roots under the stem, which can grow though congealed slime making slimy enderbark roots.
+* Slimy enderbark roots can also be created by casting slime onto enderbark roots, and can be used as a slime dirt alternative. They may get more uses in the future.
+* Enderbark is now used to craft enderslime staffs, and works as a slimewood material variant.
 
 ### Datapacks and resource packs
 
