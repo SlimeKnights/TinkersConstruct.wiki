@@ -25,9 +25,9 @@ Some questions have discord commands. This is for the sake of others asking the 
 ## What versions of Minecraft do you support?
 > Discord command `!support`
 
-We currently primarily support 1.18.2, though it is end of life meaning no new major features are planned (just bug fixes or minor features). 1.16.5 may receive a final bug fix support depending on time. Anything before 1.16.5 is no longer supported.
+We currently are primarily focused on 1.19.2, getting both API improvements and new features in that version before we are ready to mark it as stable. During that time, we support 1.18.2, though it is end of life meaning no new major features are planned (just bug fixes or minor features). 1.16.5 may receive a final bug fix support depending on time. Anything before 1.16.5 is no longer supported.
 
-We are working on a 1.19.2 port, but there are no ETAs (do not ask), it will be done when its done. After that port is stable, we will likely target 1.19.4 with a quick release before moving onto 1.20.x or later. It is undecided which 1.20.x version we will support; it depends on whether a stable modpack version has arisen by then and whether the modloader split with Forge and NeoForge calms down.
+1.20 will come after we are satisfied with content on 1.19.2. 1.19.4 may or may not get a release in the mean time. It is undecided which 1.20.x version we will support; it depends on whether a stable modpack version has arisen by then and whether the modloader split with Forge and NeoForge calms down.
 
 If you want help with gameplay, you are free to ask on [our discord](https://discord.gg/njGrvuh), though note help with 1.7.10 or 1.12 may be limited due to how old those versions are (its been years, details are forgotten). Additionally, anything older than 1.7.10 and any version between 1.8 and 1.11 are entirely unsupported. Make sure to mention what version you are talking about if asking about any version other than 1.18, as otherwise we will answer for 1.18.
 
