@@ -2,8 +2,6 @@
 
 > *Last updated after [this commit](https://github.com/SlimeKnights/TinkersConstruct/commit/c9fca6e05a2ab85fb1f182833a192264d8c26a4e)*
 
-These features will also be included in the first 1.19.2 release.
-
 ### Tools
 
 * Strong bones and boon of sssss will no longer function if cheated onto a non-helmet. before they partly functioned but some features required helmets.
@@ -36,6 +34,7 @@ These features will also be included in the first 1.19.2 release.
 * Fix spilling fluid packet not setting handled, which for some dumb reason is something you have to do even though there is no case you would not.
 * Fix mob effect module serializing target condition to `entity` instead of `target`.
 * Fix conditional melee damage module not serializing attacker condition.
+* Fix incremental recipes returning wrong leftovers
 
 #### Under consideration
 
