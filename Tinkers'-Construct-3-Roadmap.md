@@ -58,7 +58,6 @@
 
 Our next target is 1.19.2 as it seems to be more popular than 1.19.4. 1.20 will be considered after we have a 1.19 port. We currently have the code mostly ported, but it is not well enough tested for a release. In addition, we have some content and API changes we want to make before a release, which is not limited to what is described in this section.
 
-* Cleanup spilling effect API
 * Implement fluid physics now that Forge has an API for it.
 * Mud cleanup, since vanilla has mud now. Consider a blood fluid with an in world flowing form, but that is not strictly needed.
 * Move away from named section transformers in books.
