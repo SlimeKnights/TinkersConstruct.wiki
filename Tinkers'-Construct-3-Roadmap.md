@@ -30,6 +30,7 @@
 #### Planned fixes
 
 * Add default value to `ModifierPredicate`
+* Add broken tool item property predicate to tinker tools to help addons prepare for 1.19
 * Use `no-load` data key to stop sections with no data file from erroring.
 * Fix spilling fluid packet not setting handled, which for some dumb reason is something you have to do even though there is no case you would not.
 * Fix mob effect module serializing target condition to `entity` instead of `target`.
