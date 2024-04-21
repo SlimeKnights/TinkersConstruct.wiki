@@ -62,7 +62,6 @@ Our next target is 1.19.2 as it seems to be more popular than 1.19.4. 1.20 will 
 * Implement fluid physics now that Forge has an API for it.
 * Mud cleanup, since vanilla has mud now. Consider a blood fluid with an in world flowing form, but that is not strictly needed.
 * Move away from named section transformers in books.
-* Migrate tool definition data fully to hooks, will make it easier to support merging in the future.
 * Move material registration to loadables instead of GSON static classes.
 * Fix or remove EFLNs, they have been broken in their explosion logic for too long.
 * Figure out what to do with creative modifiers. Possibly ditch them as their true use is handled by commands and they get misused in poorly made modpacks too often.
