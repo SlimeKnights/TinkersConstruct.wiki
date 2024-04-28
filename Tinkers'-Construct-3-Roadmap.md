@@ -27,6 +27,10 @@
 
 ### 1.19.2 Backports
 
+#### Planned features
+
+* Backport broken tool item predicate
+
 #### Planned fixes
 
 * Add default value to `ModifierPredicate`
@@ -36,6 +40,9 @@
 * Fix mob effect module serializing target condition to `entity` instead of `target`.
 * Fix conditional melee damage module not serializing attacker condition.
 * Fix incremental recipes returning wrong leftovers
+* Fix magnetic not triggering on bow firing
+* Fix momentum level scaling being broken
+* Fix wrong blocking model on broad axes
 
 #### Under consideration
 
@@ -46,9 +53,108 @@
 
 ## Next 1.19.2 Release
 
-> *Last updated after [this commit](https://github.com/SlimeKnights/TinkersConstruct/commit/2ebc2453a6112d88c98993fd3a7c35634942e6f6)*
+> *Last updated after [this commit](https://github.com/SlimeKnights/TinkersConstruct/commit/aa203fcf2ed40baaf1662fdb81dc1cbf843943c1)*
 
-* Will be updated as the next build work starts
+### Plate Armor rework
+
+* Plate armor now has 2 tool parts instead of being made in the crafting table.
+* Plating comes in four variants for helmets, chestplates, leggings, and boots and provides the majority of stats.
+* Maille has a single variant used for all 4 armor pieces. It has the same set of traits as plating but no stats.
+* Plating is made from metals (including gold!) and ceramics (seared stone, scorched stone, or obsidian).
+* Maille is made from anything valid for plating plus leather or ancient hide.
+* While maille can be created in the part builder and via casting, plating can only be created via casting. To aid this, sand casts can now be created in the part builder by placing sand in the pattern slot. This is in addition to creating them in casting tables.
+* All available materials have traits that are effective on armor, full list coming soon to the book.
+* Since golden is now added to plate via the gold material, you can no longer apply golden to plate armor.
+* Since plate can be created with overworld materials in the tinker station, its now covered in puny melting instead of fantastic foundry.
+
+### Protection Modifier rebalance
+
+* All 5 protection types now use wood patterns as the base instead of obsidian panes.
+* Projectile protection is now made from iron instead of amethyst bronze.
+* Blast protection is now made from obsidian instead of emerald.
+* Projectile protection's secondary ability now boosts movement speed when using shields or bows instead of mob visibility.
+* Melee protection now boosts knockback resistance instead of attack speed.
+* The emerald modifier now grants toughness instead of knockback resistance.
+* Durability reinforcements now use emerald instead of iron.
+
+### Modifiers
+
+
+* Fix a few armor modifiers applying to held modifiers when they shouldn't, such as magnetic
+* Fix double jump not working
+* Fix magnetic not triggering on bow firing
+* Fix momentum level scaling being broken
+
+### Misc
+
+* Fix small tool models having z-fighting in some cases
+* Fix small tool models not processing material luminosity
+* Fix stray slimeskulls having no face texture
+
+### API
+
+#### Models
+
+* Added a builder for part models for datagen
+* Tool brokenness is now handled via an item override instead of being special cased in the tool model. This should simplify modifier model code and give more flexability, though its a bit more JSON
+* Added a data generator to help make broken and blocking models for tools, since they are all the same general structure.
+* Unknown materials now render as an outline instead of solid white.
+Tool models now pass unknown instead of null for missing materials.
+
+#### Modules
+
+* `ModifierModule#defaultHooks` moved to `HookProvider#defaultHooks` to make it easier to find for tools. Unfortunately static interface rules forbid that being an easy reference update.
+* Move `TooltipDisplay` to `BasicModifier` since it was weird the modifier used an enum defined in a subclass.
+* Renamed `ModifierHookMap` to `ModuleHookMap` and `ModifierHook` to `ModuleHook` for the sake of tool modules.
+* Renamed `TinkerHooks` to `ModifierHooks`, they are now registered to `ModifierHooks#LOADER`.
+
+#### Tool Definitions
+
+* Now uses modules and hooks instead of a bunch of hardcoded fields. This provides a lot more flexibility as addons can more easily define custom tool behavior.
+* Notable hooks granting new functionality: volatile data, material repair and missing materials
+* Material repair for non-multipart tools is notably defined using `MaterialRepairModule`
+* Tool definition random material tier is now part of the default material module
+* Tool definition stat provider is now part of the material stat or part stat module.
+* With the above changes, tool definitions no longer directly contain data, its all handled by JSON.
+ In the future, this set of changes may allow "global tool definitions" which add extra modules to all tools. Allows things like a global trait, a global stat multiplier, or adding behavior to existing tools.
+
+#### Tool Stats
+
+* Material stats (additive and multipliers) are now applied at the same time as modifier stats.
+* This means a handle multiplier will now multiply modifiers, e.g. a mining speed multiplier will affect haste.
+* Goal was partly simplicity of API, but mostly just reducing the difficulty in explaining the formulas.
+* On average tools will likely be a bit stronger due to this change.
+* Its possible handles will get further changes in the future to make bow limbs and handles more consistent.
+* Merged `MaterialStatsBuilder` and `IToolStatsProvider`, new object is registered as part of the tool definition JSON (instead of the tool definition) and no longer needs to throw away so many objects to generate stats.
+* Modifier stat builder now supports fetching a partially built stat
+* Tool stats can now access the modifier stat builder object on final stat build.
+
+#### Tool Stat Types
+
+* Now use loadables instead of GSON for parsing, should reduce boilerplate for packet buffers and allows reusing a single class for multiple types.
+* Bowstrings and bindings are both part of `StatlesMaterialStats` now, attempted to deprecate the old locations but it was not always feasible.
+* Handle stats now uses a builder instead of a bunch of with methods.
+
+#### Tool context
+
+* No longer contains stats due to the stat rework changes above.
+* No longer contains volatile data, as that was only populated for a single hook.
+* Added a new tool stack predicate for predicates wanting that additional context.
+* All usages of `ToolRebuildContext` in hooks are now `IToolContext`
+
+#### Modifiers
+
+* Volatile flag modifier now supports conditions, used to migrate offhanded to JSON
+* Overslime friends is now a modifier tag instead of a volatile flag
+* Overslime capacity is now a tool stat, allowing migrating overcast and overforced to JSON
+* As a result of this, overcast now multiplies overlord
+* Process loot hook now takes modifier entry as a parameter. Still not sure what I'm going to do with that one...
+* Protection enchantment subtraction is now a new module instead of part of the protection module. Reduces JSON boilerplate with repeating the enchantment settings.
+
+### Internal
+
+* Use data generator to create cast and tool part models since they are mostly just repetition of a texture name
+* Multiblocks (e.g. the smeltery) now store their positions in NBT relatively. This should make them friendlier to being relocated by things like structure blocks.
 
 
 ## Next Actions
@@ -62,9 +168,10 @@ Our next target is 1.19.2 as it seems to be more popular than 1.19.4. 1.20 will 
 * Implement fluid physics now that Forge has an API for it.
 * Mud cleanup, since vanilla has mud now. Consider a blood fluid with an in world flowing form, but that is not strictly needed.
 * Move away from named section transformers in books.
-* Move material registration to loadables instead of GSON static classes.
 * Fix or remove EFLNs, they have been broken in their explosion logic for too long.
 * Figure out what to do with creative modifiers. Possibly ditch them as their true use is handled by commands and they get misused in poorly made modpacks too often.
+* Plate armor materials in books
+* Update plate shields to reflect plate armor changes
 
 ### Long term support
 
