@@ -53,9 +53,106 @@
 
 ## Next 1.19.2 Release
 
-> *Last updated after [this commit](https://github.com/SlimeKnights/TinkersConstruct/commit/1465de3d8174d1c1f526789a15e4e6207ab960c8)*
+> *Last updated after [this commit](https://github.com/SlimeKnights/TinkersConstruct/commit/28ce9e8f57416bae916fac24c21df70876c6b900)*
+
+### Materials
+
+* Updated wood variant palettes to better match their planks (was based more on logs before).
+
+### Armor
+
+* Slimeskulls now tint the skull based on the embellishment color instead of always purple.
+* Fix tanned trait not reducing damage to 1 when the armor has custom protection types.
+
+### Modifiers
+
+* Added Wings, allowing any chestplate to get elytra like behavior. Costs 2 ability slots (meaning plate maxes out its slot usage to get wings).
+* Half the amount of diamonds needed for revitalizing, and remove the max level.
+* Fix many modifier recipes checking the trait level for their requirements.
+* For some recipes (e.g. tilling or bouncy), they will continue to check the trait level in lieu of hardcoding the list of "tools that already have it". This means they will show up in JEI tool lists, but also means addons can avoid getting the relevant modifiers twice.
+
+### API
+
+* `ModifiableItem` no longer forces the stack size to 1 in favor of the tool properties stack size. We notably use this for daggers (no longer need a custom class). You may need to set the max stack size if you were not before.
+* `ModifiableBowItem` and `ModifiableCrossbowItem` are now part of the library.
+* Removed `ModifiableStaffItem` (and its Json Things equivelent) in favor of `ModifiableItem` supporting left click interactions (provided the tool is in the tag).
+* Material render infos can now datagen including alpha, since a few places that use the color support alpha (and future Minecraft will as well).
+
+### JSON
+
+* Armor added in Json Things now properly gets the broken item predicate.
+* Modifier recipes can now choose whether to check the trait level or just recipe added modifiers.
+* Added `tconstruct:modifiable/armor/golden` item tag for armor that can receive golden (instead of hardcoded blacklist).
+* Added `tconstruct:modifiable/bonus_slots` for tools that can receive extra modifiers from gilded, writable, rebalanced, and alike. This will in the future allow tools that have materials but no modifiers, but notably requires addons to add the tag to their tool to continue allowing those modifiers.
+
+#### Armor Models
+
+* Now controlled by resource packs via `assets/<namespace>/tinkering/armor_models`
+* Can define fixed layers (which can be conditioned on a modifier), dyed layers (pulling a modifier color), and material layers (either embellishment or tool part).
+* Armor models support wings on chestplates, conditioned on having the wings modifier.
+* Armor models entirely replace `MaterialArmorItem` and `MaterialArmorModel`, so those have been removed.
 
 
+## Tinkers JSON Things
+
+Tinkers' JSON Things has a 1.19 port in the works. In addition to porting, it has the following changes:
+
+### General Gameplay
+
+* Hematite blocks now work as an "anvil metal".
+* Hematite is now alloyed using iron instead of blood (blood was removed).
+* Hematite is now a valid plating material, granting +2 defense slots and -5% protection per level.
+* Added silky cloth as a maille exclusive trait, granting +1 ability slot and -3 health. Serves as an example of a part builder material.
+* Fix various modifiers lacking salvage recipes (so no slots are returned on removal).
+
+### Laminar
+
+* Armor now has 3 tool parts: two armor plating (averaged) and a shield core (traits).
+* Shields now have 2 parts: shield plating (example of a custom tool part), and a second shield plating casted on top.
+* Armor now starts with 1 ability slot an 2 upgrades. Shields have 1 ability and 3 upgrades. (Compare to plate which is 2 upgrades, 3 defense).
+* Has +1 toughness and a 150% durability multiplier on all pieces as a bonus for the higher cost.
+* Removed the starting overcast trait on laminar, as slimesteel is a material option.
+
+### Makeshift
+
+* Reduce contrast on textures
+
+### Technical Changes
+
+This section has info if you have a JSON addon and wish to know what updating to 1.19.2 Tinkers takes.
+
+* Split generated resources into their own folder instead of saving them in the `src/` folder. This is not a required change for others, I just found it way easier to work with when I wanted to regenerate textures and remove "stale" generated resources. For instance, bloodbone and chain both no longer exist. Feel free to copy and adapt the build script which merges these two folders when building the jar.
+* Added a setup script to setup for live editing of resources using thingpacks.
+
+#### Assets
+
+* Swapped `tconstruct:extra` for `tconstruct:binding` in material stats.
+* Added broken tool models and use the broken predicate to dispatch them.
+* Update bow pulling predicates to the new IDs.
+* Updated to the new wood palettes.
+* Added wing textures to laminar and makeshift armor, so they render the new wings modifier.
+
+#### Data
+
+* Swapped `tconstruct:extra` for `tconstruct:binding` in texture generator JSON and render info.
+* Removed level from modifier recipe JSONs (result is now just a string).
+* Updated tool definitions to the new module format.
+* Added recipes to create sand casts in the part builder.
+* Updated usages of fluid ingredients to the new `fluid` key (was previously `name`)
+* Removed tool repair recipes (were merged into tool definitions) and updated modifier repair recipes (now require a stat type set).
+* Remove metal embellishments (no longer exist).
+
+**Tags**
+* Added tools to `modifiable/bonus_slots` and makeshift armor to `modifiable/armor/golden`.
+* Move tools from tag `modifiable/one_handed` to `modifiable/interactable/right`.
+* Moved tag `modifiable/melee` to `modifiable/melee/weapon` (root tag now also includes unarmed).
+
+#### Things
+
+* Updated fluid definition to use fluid types (JSON Things change)
+* Switched the type of the armor to `tconstruct:multilayer_armor`.
+* Switched the type of shields and staff to `tconstruct:tool` (staff no longer exists).
+* Set max stack size to 1 for all relevant tools.
 
 ## Next Actions
 
