@@ -56,67 +56,6 @@
 > *Last updated after [this commit](https://github.com/SlimeKnights/TinkersConstruct/commit/d346ef7820cf60362c78b7d534ea04f9948f0e98)*
 
 
-## Tinkers JSON Things
-
-Tinkers' JSON Things has a 1.19 port in the works. In addition to porting, it has the following changes:
-
-### General Gameplay
-
-* Hematite blocks now work as an "anvil metal".
-* Hematite is now alloyed using iron instead of blood (blood was removed).
-* Hematite is now a valid plating material, granting +2 defense slots and -5% protection per level.
-* Added silky cloth as a maille exclusive trait, granting +1 ability slot and -3 health. Serves as an example of a part builder material.
-* Fix various modifiers lacking salvage recipes (so no slots are returned on removal).
-
-### Laminar
-
-* Armor now has 3 tool parts: two armor plating (averaged) and a shield core (traits).
-* Shields now have 2 parts: shield plating (example of a custom tool part), and a second shield plating casted on top.
-* Armor now starts with 1 ability slot an 2 upgrades. Shields have 1 ability and 3 upgrades. (Compare to plate which is 2 upgrades, 3 defense).
-* Has +1 toughness and a 150% durability multiplier on all pieces as a bonus for the higher cost.
-* Removed the starting overcast trait on laminar, as slimesteel is a material option.
-
-### Makeshift
-
-* Reduce contrast on textures
-
-### Technical Changes
-
-This section has info if you have a JSON addon and wish to know what updating to 1.19.2 Tinkers takes.
-
-* Split generated resources into their own folder instead of saving them in the `src/` folder. This is not a required change for others, I just found it way easier to work with when I wanted to regenerate textures and remove "stale" generated resources. For instance, bloodbone and chain both no longer exist. Feel free to copy and adapt the build script which merges these two folders when building the jar.
-* Added a setup script to setup for live editing of resources using thingpacks.
-
-#### Assets
-
-* Swapped `tconstruct:extra` for `tconstruct:binding` in material stats.
-* Added broken tool models and use the broken predicate to dispatch them.
-* Update bow pulling predicates to the new IDs.
-* Updated to the new wood palettes.
-* Added wing textures to laminar and makeshift armor, so they render the new wings modifier.
-
-#### Data
-
-* Swapped `tconstruct:extra` for `tconstruct:binding` in texture generator JSON and render info.
-* Removed level from modifier recipe JSONs (result is now just a string).
-* Updated tool definitions to the new module format.
-* Added recipes to create sand casts in the part builder.
-* Updated usages of fluid ingredients to the new `fluid` key (was previously `name`)
-* Removed tool repair recipes (were merged into tool definitions) and updated modifier repair recipes (now require a stat type set).
-* Remove metal embellishments (no longer exist).
-
-**Tags**
-* Added tools to `modifiable/bonus_slots` and makeshift armor to `modifiable/armor/golden`.
-* Move tools from tag `modifiable/one_handed` to `modifiable/interactable/right`.
-* Moved tag `modifiable/melee` to `modifiable/melee/weapon` (root tag now also includes unarmed).
-
-#### Things
-
-* Updated fluid definition to use fluid types (JSON Things change)
-* Switched the type of the armor to `tconstruct:multilayer_armor`.
-* Switched the type of shields and staff to `tconstruct:tool` (staff no longer exists).
-* Set max stack size to 1 for all relevant tools.
-
 ## Next Actions
 
 ### 1.19.2 TODO
@@ -125,10 +64,7 @@ This section has info if you have a JSON addon and wish to know what updating to
 
 Our next target is 1.19.2 as it seems to be more popular than 1.19.4. 1.20 will be considered after we have a 1.19 port. We currently have the code mostly ported, but it is not well enough tested for a release. In addition, we have some content and API changes we want to make before a release, which is not limited to what is described in this section.
 
-* Implement fluid physics now that Forge has an API for it.
-* Mud cleanup, since vanilla has mud now. Consider a blood fluid with an in world flowing form, but that is not strictly needed.
 * Move away from named section transformers in books.
-* Fix or remove EFLNs, they have been broken in their explosion logic for too long.
 * Figure out what to do with creative modifiers. Possibly ditch them as their true use is handled by commands and they get misused in poorly made modpacks too often.
 
 ### Long term support
