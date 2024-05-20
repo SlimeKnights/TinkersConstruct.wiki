@@ -53,44 +53,7 @@
 
 ## Next 1.19.2 Release
 
-> *Last updated after [this commit](https://github.com/SlimeKnights/TinkersConstruct/commit/28ce9e8f57416bae916fac24c21df70876c6b900)*
-
-### Materials
-
-* Updated wood variant palettes to better match their planks (was based more on logs before).
-
-### Armor
-
-* Slimeskulls now tint the skull based on the embellishment color instead of always purple.
-* Fix tanned trait not reducing damage to 1 when the armor has custom protection types.
-
-### Modifiers
-
-* Added Wings, allowing any chestplate to get elytra like behavior. Costs 2 ability slots (meaning plate maxes out its slot usage to get wings).
-* Half the amount of diamonds needed for revitalizing, and remove the max level.
-* Fix many modifier recipes checking the trait level for their requirements.
-* For some recipes (e.g. tilling or bouncy), they will continue to check the trait level in lieu of hardcoding the list of "tools that already have it". This means they will show up in JEI tool lists, but also means addons can avoid getting the relevant modifiers twice.
-
-### API
-
-* `ModifiableItem` no longer forces the stack size to 1 in favor of the tool properties stack size. We notably use this for daggers (no longer need a custom class). You may need to set the max stack size if you were not before.
-* `ModifiableBowItem` and `ModifiableCrossbowItem` are now part of the library.
-* Removed `ModifiableStaffItem` (and its Json Things equivelent) in favor of `ModifiableItem` supporting left click interactions (provided the tool is in the tag).
-* Material render infos can now datagen including alpha, since a few places that use the color support alpha (and future Minecraft will as well).
-
-### JSON
-
-* Armor added in Json Things now properly gets the broken item predicate.
-* Modifier recipes can now choose whether to check the trait level or just recipe added modifiers.
-* Added `tconstruct:modifiable/armor/golden` item tag for armor that can receive golden (instead of hardcoded blacklist).
-* Added `tconstruct:modifiable/bonus_slots` for tools that can receive extra modifiers from gilded, writable, rebalanced, and alike. This will in the future allow tools that have materials but no modifiers, but notably requires addons to add the tag to their tool to continue allowing those modifiers.
-
-#### Armor Models
-
-* Now controlled by resource packs via `assets/<namespace>/tinkering/armor_models`
-* Can define fixed layers (which can be conditioned on a modifier), dyed layers (pulling a modifier color), and material layers (either embellishment or tool part).
-* Armor models support wings on chestplates, conditioned on having the wings modifier.
-* Armor models entirely replace `MaterialArmorItem` and `MaterialArmorModel`, so those have been removed.
+> *Last updated after [this commit](https://github.com/SlimeKnights/TinkersConstruct/commit/d346ef7820cf60362c78b7d534ea04f9948f0e98)*
 
 
 ## Tinkers JSON Things
