@@ -9,9 +9,10 @@ Some questions have discord commands. This is for the sake of others asking the 
   <tbody><td>
 
 - [What versions of Minecraft do you support?](#what-versions-of-minecraft-do-you-support)
-- [Can you backport Tinkers' Construct to X?](#can-you-backport-tinkers-construct-to-x)
-- [Where are the builds? I cannot find them on CurseForge!](#where-are-the-builds-i-cannot-find-them-on-curseforge)
 - [Do you plan to port the mod to Fabric, Bedrock, or any other platform besides Forge?](#do-you-plan-to-port-the-mod-to-fabric-bedrock-or-any-other-platform-besides-forge)
+- [Can you port Tinkers' Construct to X?](#can-you-port-tinkers-construct-to-x)
+- [Can I port Tinkers' Construct to X?](#can-i-port-tinkers-construct-to-x)
+- [Where are the builds? I cannot find them on CurseForge!](#where-are-the-builds-i-cannot-find-them-on-curseforge)
 - [I found a bug, what do I do?](#i-found-a-bug--what-do-i-do)
 - [I have a suggestion, can I share it?](#i-have-a-suggestion-can-i-share-it)
 - [Will you add support for X to your mod?](#will-you-add-support-for-x-to-your-mod)
