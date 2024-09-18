@@ -113,6 +113,7 @@
 ### Misc
 
 * Added a new JEI category for tool crafting in the tinker station or anvil (thanks paypur!)
+* JEI now shows variant names of swappable modifier recipes, such as rebalanced.
 * Correct disguise modifiers always showing "I" after the level, since they typically have just 1 level.
 * Fix slimy leaves being able to suffocate players
 * Fix JEI crafting table transfer failing if a table has a side chest
