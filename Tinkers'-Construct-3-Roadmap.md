@@ -1,121 +1,31 @@
-## Next 1.18.2 Update
-
-> *Last updated after [this commit](https://github.com/SlimeKnights/TinkersConstruct/commit/c9fca6e05a2ab85fb1f182833a192264d8c26a4e)*
-
-### Tools
-
-* Sand casts can now be created in the part builder
-* Fix extra ingredients in tool recipes being ignored in the tinker station under some circumstances
-* Fix part builder not always updating the material value when materials change
-
-### Modifiers
-
-* Modifier crystal and modifiers in JEI both now show the modifier description.
-* Strong bones and boon of sssss will no longer function if cheated onto a non-helmet. before they partly functioned but some features required helmets.
-* Make magnetic run after firing a bow.
-* Made revitalizing cheaper, and removed the max level.
-* Mob disguise (slimeskull traits) are now a bit stronger and support multiple levels (not that we use it currently, 1.19.2 does)
-* Fix magnetic modifier running when tools are held.
-* Fix conditional mining speed module not checking the holder condition (affects airborne trait)
-* Fix incremental modifier recipes having backwards leftover calculation.
-* Fix tank module serializer having the wrong default keys
-* Fix feather falling not being marked as an incremental modifier
-* Fix a couple of modifier recipes that require durability being available to tools that lack durability.
-* Fix temperate not working properly on bows
-
-### Smeltery
-
-* Part casts now show the material cost in the tooltip.
-* Fix a couple of compat recipes for Ceramics containing invalid byproducts.
-* Fix being able to cast water on oxidized copper to make oxidized copper
-* Fix spectators being able to change the order of smeltery fluids
-
-### Misc
-
-* Modifier variant names (e.g. rebalanced or embellishment) now show in JEI recipe.
-* Added a new recipe category for tool recipes (thanks paypur!)
-* Blacklisted various crafting blocks as valid "side inventories" for the crafting station and part builder. This works around an issue with output slots and in most cases this is not the desired block for the connection.
-* Fix platform blocks defaulting waterlogged to true (affects setblock)
-* Fix slimy leaves suffocating players.
-* Fix mud brick slabs and stairs having no proper tool.
-* Fix wrong blocking model on broad axes
-* Fix potential crash if a modifier model exists on large but not small or vice versa
-
-### Books & Language
-
-* Merged the melee/harvest material sections into a single section. Also merge the ranged material sections into a single section. This keeps the index to a much more manageable size.
-* Encyclopedia pages no longer require advancements to unlock. The above change meant too few sections still used this feature, and ultimately there was not much gained by it.
-* Material pages no longer list composites from the material to itself (e.g. oxidized copper from copper)
-* Many typos fixed, too many to list
-* Fix tool pages in materials and you loading from the wrong folder
-* Fix book index links not working for sections with modifiers in multiple groups
-* Fix tooltip overlap on material pages
-
-### Translation
-
-* Update zh_tw localization (thanks StarlightCraft!)
-* Update Japanese translation (thanks koh-gh!)
-* Update Turkish Translation (thanks imsi32!)
-* Update Chinese Translation (thanks Cactusstudent and ChuijkYahus!)
-
-### Technical & API
-
-* Add default value to `ModifierPredicate`
-* Added `ModifierHookProvider`, interface to create modules that don't serialize to JSON. It just adds default hooks so you don't have to manually specify them in the module map builder.
-* Added `BasicModifier`, extraction of the base class for `ComposableModifier` which includes a builder for registering a modifier with modules statically.
-* Added modifier priority command, to list all modifiers, the hooks they implement, and their priority value. Useful for ensuring hooks run in the right order.
-* Moved modifier usage command from `/tconstruct modifier_usage` to `/tconstruct report modifier_usage`. Partly for organization, partly to make tab completion on `/tconstruct modifiers` easier.
-* Properly mark empty book sections as `no-load`, prevents possible weird errors.
-* Material render info will now skip stitching fallback textures that are never used by any material.
-* Modifier recipes now take advantage of the cached tool instance to speed up recipe matching. Likely won't be noticable, but every little bit helps.
-* Fix a potential race condition when loading material textures
-* Fix log spam from spilling fluid packet not properly setting handled (why does the API even require this?)
-* Fix ordering of tool part sprites in the texture generator not being consistent, causing the file to "randomly" change. Order is now consistent, but it might cause the order to swap when you run datagen.
-* Fix wrong recipe serializer in ageable severing recipes
-* Fix wrong generics on material registry get tag values
-* Fix modifier slot module ignoring its conditions (was unused but existed in datagen)
-* Fix mob effect module serializing target condition to `entity` instead of `target`.
-* Fix conditional melee damage module not serializing attacker condition.
-* Fix HasMaterialPredicate not serializing index
-* Fix tank capacity module scale capacity being ignored
-
 ## Next 1.19.2 Release
 
 > *Last updated after [this commit](https://github.com/SlimeKnights/TinkersConstruct/commit/0243464a71905a95b46ec88eeaa6e19de903deef)*
 
 ## Next Actions
 
-### 1.19.2 TODO
-
 > See also [#5064](https://github.com/SlimeKnights/TinkersConstruct/issues/5064)
 
-Our next target is 1.19.2 as it seems to be more popular than 1.19.4. 1.20 will be considered after we have a 1.19 port. We currently have the code mostly ported, but it is not well enough tested for a release. In addition, we have some content and API changes we want to make before a release, which is not limited to what is described in this section.
+1.19.2 is currently considered stable. It is undecided on how many future features will target 1.19.2 as opposed to a future version. 1.20.1 is our next version target, though as always there is no timeline.
 
-* Move away from named section transformers in books.
-* Figure out what to do with creative modifiers. Possibly ditch them as their true use is handled by commands and they get misused in poorly made modpacks too often.
-
-### Long term support
-
-We are considering one last 1.16.5 bug fix release with some of the bugs that have been compiled since that version. 1.18.2 will continue to receive support as well.
+1.18.2 will continue to receive support for now, though baring any significant issues being reported another release is unlikely.
 
 ## Sublimery
 
-The sublimery is currently targeted for an early 1.19 build, likely before the first stable 1.19 release.
+The sublimery is currently targeted for an early 1.20 build, likely before the first stable 1.20 release.
 
-* Upside-down smeltery unlocked at the end of the nether.
-* Created using slimestone (slime on quartz or calcite) and cobalt.
-* Allows melting items into gases, processing redstone, ichor, glowstone, experience, lapis, and dragon's breath.
-* Can melt entities into experience.
-* Cannot hold liquids, only gases.
+* Upside-down smeltery unlocked at the beginning of the end.
+* Created using slimestone (slime on end stone) and cobalt.
+* Third variant of the multiblock melting structure, after the smeltery and foundry.
+* Will support melting entities into gaseous experience instead of transitional entity melting.
+* Will likely not support alloying (smeltery exclusive) or byproducts (foundry exclusive).
+* Will likely have the same ore output rate as smelteries, though it will be configurable in case a modpack wishes it to be higher.
 
 ### Upsidedown Casting
 
-* Inverted faucets and casting channels will be made out of quartz bricks from casting molten quartz.
-* Instead of having a casting basin and a casting table, will just have 1 casting block, name pending.
-    * This is partly for thematics, as gas infusing a block or item does not make sense in an open block.
-    * This is partly for visuals, as both current casting blocks would make items inside difficult to see when upsidedown.
-    * This is partly for gameplay, as there will just be fewer gas casting recipes.
-* In addition, slimestone may be used for some new channel variants to allow pumping fluid upwards or gas downwards.
+* Casting from a sublimery is upsidedown. This is neat, but has no impact on gameplay.
+* Sublimery faucets and channels are also upsidedown, this provides a cheap method of upwards fluid transfer.
+* Said upside-down channels will likely be made available more early game, undecided how. Perhaps sticking to the original idea of quartz?
 
 ### Fluid extraction
 
@@ -123,46 +33,46 @@ The sublimery is currently targeted for an early 1.19 build, likely before the f
 * Another block for filling a fluid container from an adjacent tank will also likely be included.
 * Both blocks will extract or fill on a redstone pulse, and allow hopper interaction to place the container inside and extract it.
 
-### New materials
-
-* Chromata
-    * General tier 4 material alloyed from redstone, glowstone, and lapis.
-    * Trait will relate to light in some way, details to be decided.
-* Slimebronze
-    * Harvest tier 4 material alloyed from ichor, redstone, and copper. Since it requires both liquids and gases, an alloyer will be required to make this.
-    * Trait will increase drop rates of "dust" ore blocks (redstone, lapis, etc.) by consuming additional overslime.
-* Lifebone
-    * Weapon tier 4 material composite from pouring liquid experience on bones.
-    * Trait is raging (previously belonging to bloodbone) which increases tool damage at low player health.
-
-
-## Ancient Tools
-
-Ancient tools are being considered for 1.19, but may be held off until 1.20.
-
-* Ancient tools are unique tools that appear as loot and cannot be crafted.
-* Each type of tool will have a unique method of obtaining.
-* Each tool features a randomized head material which determines stats and repair material. They can additionally be modified, and may start with some random modifiers.
-* Each tool combines two functions in a way not previously seen in craftable tools.
-* New tools potentially include:
-    * War Pick: a cross between a pickaxe and a bow, can be discovered in illager outposts or raids
-    * Knight's Shovel: the shovel wielded by one of the greatest warriors of the past, found in dungeons or in the hands of zombies
-    * Battle Sign: The Zisteaonian combat shield of legend, found in nether fortresses and pigmen hands
-    * Ancient Trident: a throwable high range weapon, found in deep sea chests and wielded by drowned
-    * Boxing Gloves: chestplate ideal for unarmed combat
-    * Metal Wings: does what it says on the tin
-    * And more!
-* Expect the tools to be slightly stronger than craftable tools on average but weaker than a well designed crafted tool.
-* Tools will have some randomized stats balancing them in favor of one of the two functions.
-
-
 ## Soul Forge
 
-The soul forge at earliest will come in 1.19, though 1.20 or later is more likely.
+The soul forge at earliest will come in 1.20, though 1.21 or later is more likely.
 
-* End multiblock, suck the souls out of materials and put into other materials.
-* Allow for the creation of hollow, soul steel, and other cool tool materials.
+* Multiblock made from all the dimensions. Allows advanced manipulation of traits and creation of unique materials.
+
+### Soul Extractor
+
+* Requires materials from ancient cities to build.
+* Allows you to remove the soul from materials, granting hollow.
+    * Hollow is a tier 4 material with pretty solid stats, but a hollow trait (+1 soul slot).
+    * You can fill it with traits using the other parts of the soul forge, with some risk.
+* Also allows creation of hollow gems. Hollow gems are inverted diamonds, reducing a variety of stats in exchange for +1 soul slot.
+
+### Soul Infuser
+
+* Requires materials from bastions to build.
+* Allows you to add a soul to an existing material.
+* Using alone only works with liquid soul, which can be infused into a few things including iron to make soulsteel.
+    * Soulsteel is a tier 4 special material, with a trait that consumes your XP to mine faster and do more damage.
+
+### Soul Slots
+
+* Combining the soul extractor and the soul infuser lets you fill soul slots on tools.
+* Simply extract the relevant material soul then connect it into the infuser using some hollow wires to fill a tool.
+* The first soul slot filled on a tool has no consequences.
+* Every soul slot filled after the first also adds a random curse alongside the intended trait.
+    * The curse is randomly chosen from a list, some will be relatively tame and some pretty horrible.
+* Soul slots can be obtained in several ways:
+    * Every tool can get a soul slot from a hollow gem, which reduces its stats.
+    * Tools with materials can use hollow to get a soul slot.
+    * Rebalanced can grant a soul slot.
+    * Possibly include a 4th way that can be repeated for more curses.
 * New way to add modifiers to tools, replacing embossments from 1.12.
+
+### Soul Merger
+
+* Combining multiple souls together allows creating "soul alloys" of sorts.
+* This requires both hollow and soulsteel to construct.
+* Used for many tier 4 and tier 5 materials.
 
 ### Soul Staff
 
@@ -182,18 +92,24 @@ The soul forge at earliest will come in 1.19, though 1.20 or later is more likel
     * Place the two souls back into separate hollow ingots to use
 * Shaluth and soulsteel will be tier 4 materials used in alloys. Unstable may be used in other crafting recipes but cannot be used as a material
 
+### Soul Splitter
+
+* Crafted from materials found in the end.
+* Required to process teantium into a usable form.
+* Can also split alloys into their core components for recycling.
+
 ### Tool materials
 
-* Dragonstone
-    * Tier 3 material made used as the building block for the soul forge.
-    * Composite from dragons breath and endstone.
-    * Trait will increase tool speed against all blocks (even ineffective) at the cost of loss of block drops (like blasting in 1.12).
+* Soulsteel
+    * Tier 4 melee material made from forcing a lot of liquid soul into an iron ingot.
+    * Temporarily lowers the targets max health at the cost of consuming the attackers XP.
+    * Can also ignore a portion of mined blocks's hardness.
+    * If the attacker runs out of XP, their max health will lower.
 * Shaluth
    * Tier 4 material made from splitting teantium.
-* Soulsteel
-    * Tier 4 melee material made from splitting teantium.
-    * Temporarily lowers the targets max health at the cost of consuming the attackers XP.
-    * If the attacker runs out of XP, their max health will lower.
+* Ardite
+   * Tier 4 material made from splitting teantium.
+   * Trait will increase tool speed against all blocks (even ineffective) at the cost of loss of block drops (like blasting in 1.12).
 * Re'dar
     * Tier 4 harvest material made from casting liquid teantium on quartz, then shaping it in the part builder.
     * Causes explosions when mining blocks.
@@ -217,12 +133,46 @@ The soul forge at earliest will come in 1.19, though 1.20 or later is more likel
 * Hollow gem
     * Grants a tool an additional soul slot.
 * Gardite
-    * Modifier in a composite using rainbow slime and likely a hollow gem.
+    * Modifier in a soul merging sing all the slime into a hollow gem.
     * Applies a stat boost to the tool based on how many low tier materials it contains.
 * Soul slots
     * Obtained using either hollow gems, or the hollow material.
     * Can be filled with souls from various materials, granting their trait.
     * May have additional methods of adding more soul slots at the cost of applying curses to your tool.
+* ????
+    * Trait is raging (previously belonging to bloodbone) which increases tool damage at low player health.
+
+## Ancient Tools
+
+Ancient tools are being considered for 1.20, but may be held off until longer.
+
+* Ancient tools are unique tools that appear as loot and cannot be crafted.
+* Each type of tool will have a unique method of obtaining.
+* Each tool features a randomized head material which determines stats and repair material. They can additionally be modified, and may start with some random modifiers.
+* Each tool combines two functions in a way not previously seen in craftable tools.
+* New tools potentially include:
+    * War Pick: a cross between a pickaxe and a bow, can be discovered in illager outposts or raids
+    * Knight's Shovel: the shovel wielded by one of the greatest warriors of the past, found in dungeons or in the hands of zombies
+    * Battle Sign: The Zisteaonian combat shield of legend, found in nether fortresses and pigmen hands
+    * Ancient Trident: a throwable high range weapon, found in deep sea chests and wielded by drowned
+    * And more!
+* Expect the tools to be slightly stronger than craftable tools on average but weaker than a well designed crafted tool.
+* Tools will have some randomized stats balancing them in favor of one of the two functions.
+
+
+## Slimesuit Slimy 2.0
+
+### More Slime
+* Instead of making the slimesuit from enderslime, make it from any slime type
+* Use the soul forge to craft it.
+* Each slime has different effects! Like clay for armor!
+
+### More Materials
+
+* All parts will work like slimeskulls, having multiple bases!
+* Chestplates use bones to boost melee effects, or elytra for flight.
+* Leggings and boots do other neat stuff, will write more on it here later.
+
 
 ## Other future content
 
