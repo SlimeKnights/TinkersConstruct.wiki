@@ -10,28 +10,52 @@
 
 1.18.2 will continue to receive support for now, though baring any significant issues being reported another release is unlikely.
 
+## Slimemetal Casting
+
+Slimesteel and King's Slime will be usable to make late game fluid mechanics.
+
+### King's Slime
+
+* New tier 3 material alloyed from gold, ichor, and scorched stone.
+* Trait boosts damage/velocity/protection provided the tool has its overslime bar non-empty.
+* Requires ichor being added as a fluid, now that plans for it are more settled.
+
+### Inverted Channels
+
+* Slimesteel and King's Slime can make channels and faucets.
+* They work identically to seared/scorched channels/faucet except for one small difference: downwards pouring is replaced with upwards pouring.
+
+### Casting Tank
+
+* Crafted from slimesteel.
+* This tank has a slot that accepts an item via automation such as hoppers.
+* Tank will immediately fill/empty the item if possible, or wait to empty if the tank is full/unable to accept the fluid.
+* After interacting with the item, its moved to the "output slot" so it won't interact again. Automation can then extract it and insert a new item.
+* Useful to automatically fill or empty buckets/copper cans.
+
+### Tinker Tank
+
+* Crafted from King's Slime.
+* Tank has a single slot that can hold an item with a fluid handler.
+* Any interactions to the tank will interact with the item's fluid handler, essentially proxying it.
+* Useful to automatically fill or empty variable sized tanks or tools.
+
 ## Sublimery
 
 The sublimery is currently targeted for an early 1.20 build, likely before the first stable 1.20 release.
 
 * Upside-down smeltery unlocked at the beginning of the end.
-* Created using slimestone (slime on end stone) and cobalt.
+* Created using slimestone (slime on end stone) and slimesteel/king's slime/queen's slime (undecided).
 * Third variant of the multiblock melting structure, after the smeltery and foundry.
 * Will support melting entities into gaseous experience instead of transitional entity melting.
 * Will likely not support alloying (smeltery exclusive) or byproducts (foundry exclusive).
 * Will likely have the same ore output rate as smelteries, though it will be configurable in case a modpack wishes it to be higher.
 
-### Upsidedown Casting
+## Tool Part Tweaks
 
-* Casting from a sublimery is upsidedown. This is neat, but has no impact on gameplay.
-* Sublimery faucets and channels are also upsidedown, this provides a cheap method of upwards fluid transfer.
-* Said upside-down channels will likely be made available more early game, undecided how. Perhaps sticking to the original idea of quartz?
-
-### Fluid extraction
-
-* Slimestone will be used to create a new block that extracts fluid from an item into an adjacent tank. Unlike melting, this is designed for items that have an explicate container (e.g. a bucket).
-* Another block for filling a fluid container from an adjacent tank will also likely be included.
-* Both blocks will extract or fill on a redstone pulse, and allow hopper interaction to place the container inside and extract it.
+* Round Plate becomes an Adze Head
+* Add new tool part: plate binding, meant for large tools to have a binding.
+* Idea still under consideration.
 
 ## Soul Forge
 
@@ -53,6 +77,15 @@ The soul forge at earliest will come in 1.20, though 1.21 or later is more likel
 * Allows you to add a soul to an existing material.
 * Using alone only works with liquid soul, which can be infused into a few things including iron to make soulsteel.
     * Soulsteel is a tier 4 special material, with a trait that consumes your XP to mine faster and do more damage.
+
+### Soul Movement
+
+* Souls are axis aligned projectiles similar to shulker bullets
+* The soul extractor shoots out a soul after extracting.
+* Souls can hit "soul refractors" to be redirected down a different axis.
+* Souls can also be split into multiple smaller souls if hitting the right block.
+* Souls decay if they exist too long, or if they hit a block where they lack interactions.
+* Refracting into soul forge blocks will continue the recipe.
 
 ### Soul Slots
 
@@ -97,41 +130,44 @@ The soul forge at earliest will come in 1.20, though 1.21 or later is more likel
 * Crafted from materials found in the end.
 * Required to process teantium into a usable form.
 * Can also split alloys into their core components for recycling.
+* Input is liquids instead of items
 
 ### Tool materials
 
 * Soulsteel
-    * Tier 4 melee material made from forcing a lot of liquid soul into an iron ingot.
+    * Tier 4 melee material made from forcing a lot of liquid soul into an ingot.
     * Temporarily lowers the targets max health at the cost of consuming the attackers XP.
     * Can also ignore a portion of mined blocks's hardness.
     * If the attacker runs out of XP, their max health will lower.
-* Shaluth
-   * Tier 4 material made from splitting teantium.
-* Ardite
-   * Tier 4 material made from splitting teantium.
-   * Trait will increase tool speed against all blocks (even ineffective) at the cost of loss of block drops (like blasting in 1.12).
-* Re'dar
-    * Tier 4 harvest material made from casting liquid teantium on quartz, then shaping it in the part builder.
-    * Causes explosions when mining blocks.
 * Hollow
     * Tier 4 special material made from removing the soul from metals.
     * Grants the tool 1 additional soul slot.
+* Shaluth
+   * Tier 4 material made from splitting teantium.
+   * Trait will increase drops from mobs at the cost of damage.
+* Ardite
+   * Tier 4 material made from splitting teantium.
+   * Trait will increase tool speed against all blocks (even ineffective) at the cost of loss of block drops (like blasting in 1.12).
+* Gardite
+    * Tier 5 gem made from ((((ardite + earthslime) + skyslime) + ichor) + enderslime) into a hollow gem in the soul forge.
 * KnightSlime
-    * Tier 5 general material alloyed from enderslime, shaluth, and dragonstone.
-    * Converts picked up XP into overslime.
+    * Tier 5 composite, from pouring shaluth (possibly combined with other stuff) onto slimestone.
 * Ebonite
-    * Tier 5 weapon material made by forging the souls of blazing bone, lifebone, and soulsteel.
+    * Tier 5 weapon material made by forging the souls of blazing bone, venombone, and shaluth.
     * Charges as the player takes wither damage, then unleashes powerful effects based on the charge.
 * Matthium
-    * Tier 5 harvest material alloyed using soulsteel and some undecided gases.
+    * Tier 5 harvest material alloyed using soulsteel, ardite, hollow, and gaseous XP
     * Temporarily boosts mining speed after attacking, and boosts attack speed after mining.
 * Alexandrite
-    * Tier 5 special material made by forging the souls of diamond, emerald, and shaluth.
+    * Tier 5 special material made by forging the souls of diamond, emerald, and shaluth into an ender pearl.
 
 ### Modifiers
 
 * Hollow gem
     * Grants a tool an additional soul slot.
+* Soul Gem
+    * Modifier that removes a single curse from the tool.
+    * Requires 1 soul slot to apply.
 * Gardite
     * Modifier in a soul merging sing all the slime into a hollow gem.
     * Applies a stat boost to the tool based on how many low tier materials it contains.
