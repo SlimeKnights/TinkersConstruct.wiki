@@ -21,7 +21,6 @@
 
 #### Datapacks
 * [[Datapack Modifiers]]
-* [[Modifier Slot Types]]
 * [[Recipe JSON List]]
 * [[Tag List]]
 * [[Texture Generators|Texture Generators (Data Packs)]]
