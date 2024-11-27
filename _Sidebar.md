@@ -28,6 +28,5 @@
 #### Modders
 * [[Block Model Loaders|Tinkers Construct Block Model Loaders]]
 * [[Modifier Priorities]]
-* [[Persistent Inventory Crafting Blocks]]
 * [[Texture Generators|Texture Generators (Modders)]]
 * [[Tool NBT Format]]
