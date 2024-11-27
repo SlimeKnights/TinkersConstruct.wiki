@@ -1,5 +1,7 @@
 ## [[Home]]
 
+* [SlimeKnights Documentation](https://slimeknights.github.io/docs/)
+
 ### General
 * [[General FAQ]]
 * [[Building an addon]]
@@ -17,7 +19,6 @@
 * [[What's New?|New-in-Tinkers'-Construct-3]]
 * [[Roadmap|Tinkers' Construct 3 Roadmap]]
 * [[Commands]]
-* [[Design Documents|Tinkers' Construct 3 Design Documents]]
 
 #### Datapacks
 * [[Datapack Modifiers]]
