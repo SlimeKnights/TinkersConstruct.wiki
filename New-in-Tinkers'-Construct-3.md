@@ -1,1 +1,1 @@
-This page has been moved to the [SlimeKnights Documentation](https://slimeknights.github.io/docs/whats-new/).
+This page has been moved to the SlimeKnights Documentation under [What's New](https://slimeknights.github.io/docs/whats-new/) and [Removed Features](https://slimeknights.github.io/docs/removed/).
