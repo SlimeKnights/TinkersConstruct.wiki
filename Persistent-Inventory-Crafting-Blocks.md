@@ -1,1 +1,1 @@
-Moved to the [SlimeKnights Documentation](https://slimeknights.github.io/docs/design/persistent-inventory/)
+Moved to the [SlimeKnights Documentation](https://slimeknights.github.io/docs/addons/persistent-inventory/)
