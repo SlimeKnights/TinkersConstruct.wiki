@@ -1,3 +1,5 @@
+This page is in the process of getting migrated to the SlimeKnights Documentation.
+
 <table>
   <thead><th>Table of Contents</th></thead>
   <tbody><td>
@@ -26,52 +28,31 @@ These value types are defined either by vanilla Minecraft or by Mantle. Many of 
 
 ### ResourceLocation
 
-String representing the registry name of an object in the game. Format is always `<domain>:<name>`, where `<domain>` typically represents a mod or datapack ID, and `<name>` is the specific name for this object. Valid characters are any lowercase letter, any number, `-`, `_`, and `/`. A single `:` is allowed between the domain and name.
-
-Some JSON specifies resource locations belonging to particular registries:
-
-* **Block**: Registry entry in block registry. For example `minecraft:stone` or `tconstruct:cobalt_ore`.
-* **Item**: Registry entry in item registry. For example `minecraft:diamond` or `tconstruct:iron_reinforcement`.
-    * **`IFluidHandlerItem`**: Item that contains a `IFluidHandlerItem` capability. For example `minecraft:bucket` or `tconstruct:copper_can`.
-    * **`IModifiable`**: Item that implements the `IModifiable` interface giving it a tool definition. For example `tconstruct:axe`
-    * **`IMaterialItem`**: Item that implements the `IMaterialItem` interface, typically a tool part. For example `tconstruct:pickaxe_head`.
-* **Fluid**: Registry entry in fluid registry. For example `minecraft:water` or `tconstruct:molten_iron`.
-* **Modifier**: Registry entry in modifier registry. For example `tconstruct:haste` or `tconstruct:revitalized`.
-* **MaterialId**: Represents a specific material registered through a datapack. See `data/<domain>/materials/` for material definitions.
-* **Tag**: Tag ID for some registry. For example, the item tag `forge:ingots/copper` or the block tag `tconstruct:planklike`.
+See the [SlimeKnights Documentation](https://slimeknights.github.io/docs/json/basic-types/#resource-location).
 
 ### Ingredient
-Vanilla recipe input. See [Mantle's wiki](/SlimeKnights/Mantle/wiki/Recipe-Components#ingredient) for more info. In addition to ingredients defined by vanilla or Mantle, Tinkers' Construct defines several new types of ingredients.
 
-#### Material Ingredient
-
-This ingredient serves two purposes: creating an ingredient that matches a material item with a specific material, and creating an ingredient that matches any material for a material item but displays all material variants in JEI.
-
-**Keys**:
-
-* `type` (string): Always `tconstruct:material`.
-* `item` ([Item](#resourcelocation)): Item matched by this ingredient. Should be a material item.
-* `tag` ([Item Tag](#resourcelocation)): Makes the ingredient match any item in this tag.
-* `material` ([MaterialId](#resourcelocation)): If set, the ingredient must have this material. If unset any material is valid and the display list will expand to show all material variants.
+See the [SlimeKnights Documentation](https://slimeknights.github.io/docs/json/ingredients#item-ingredients).
 
 ### FluidIngredient
 
-Mantle fluid ingredient for recipes taking fluids as input. See [Mantle's wiki](/SlimeKnights/Mantle/wiki/Recipe-Components#fluidingredient) for keys and more info.
+See the [SlimeKnights Documentation](https://slimeknights.github.io/docs/json/ingredients#fluid-ingredients).
 
 ### EntityIngredient
 
-Mantle entity ingredient for recipes taking entities as input. See [Mantle's wiki](/SlimeKnights/Mantle/wiki/Recipe-Components#entityingredient) for keys and more info.
+See the [SlimeKnights Documentation](https://slimeknights.github.io/docs/json/ingredients#entity-ingredients).
 
 ### SizedIngredient
 
-Mantle ingredient for an ingredient with a minimum size. See [Mantle's wiki](/SlimeKnights/Mantle/wiki/Recipe-Components#sizedingredient) for keys and more info.
+See the [SlimeKnights Documentation](https://slimeknights.github.io/docs/json/ingredients#sized).
 
 ### ItemOutput
 
-Mantle result for item outputs in recipes. Supports outputting items both from an item name and from a tag using Mantle's preference. See [Mantle's wiki](/SlimeKnights/Mantle/wiki/Recipe-Components#itemoutput) for keys and more info.
+See the [SlimeKnights Documentation](https://slimeknights.github.io/docs/json/basic-types#item-output).
 
 ### FluidStack
-Represents a fluid as a recipe output. See [Mantle's wiki](/SlimeKnights/Mantle/wiki/Recipe-Components#fluidstack) for keys and more info.
+
+See the [SlimeKnights Documentation](https://slimeknights.github.io/docs/json/basic-types#fluid-stack).
 
 ### Tick
 1/20th of a second.
@@ -167,17 +148,7 @@ Matches any two of the diamond, emerald, and netherite modifiers:
 
 ### SlotCount
 
-Contains information about the modifier slots in a recipe. The format for `SlotCount` is `{ "<type>": <slots> }` where `<type>` is the type of modifier slots required, and `<slots>` is the number of that type needed. At most one type can be specified, if no type is specified the modifier is considered "slotless".
-
-For more information on modifier slots, see [[Modifier Slot Types]]
-
-#### Example
-
-Requires 2 modifier slots of type `upgrades`:
-
-```json
-"slots": {"upgrades": 2}
-```
+See the [SlimeKnights Documentation](https://slimeknights.github.io/docs/json/slot-types#slot-count).
 
 ### RandomItem
 
