@@ -1,1 +1,1 @@
-This page has been moved to the [SlimeKnights Documentation](https://slimeknights.github.io/docs/design/texture-generators/)
+This page has been moved to the [SlimeKnights Documentation](https://slimeknights.github.io/docs/addons/texture-generators/)
