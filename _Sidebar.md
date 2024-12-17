@@ -11,6 +11,8 @@
 
 ### 1.16+ (TiC 3)
 
+* [[Changelog Draft]]
+
 #### Datapacks
 * [[Datapack Modifiers]]
 * [[Recipe JSON List]]
