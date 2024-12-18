@@ -1,20 +1,29 @@
-Last updated: https://github.com/SlimeKnights/TinkersConstruct/commit/e6c461723bf7f4150a7ef6707d6e4a9e4341c808
+Last updated: https://github.com/SlimeKnights/TinkersConstruct/commit/1ee073630cf26df039056d5f97d897595bd52398
 
 ## Ancient Tools
 
 * New tool variant which must be found in loot instead of being crafted.
 * Designed as a strong tool variant with a little less freedom of design. In addition, each ancient tool has very unique functions.
 * Materials on the tool are randomized, and part swapping is not supported. However, modifiers may still be applied.
-* Ancient tools get twice the levels of the traits on the tool, and get more slots from rebalanced.
+* Ancient tools get more slots from rebalanced.
 * All ancient tools can be bought from wandering traders.
 * Currently 2 ancient tools are in the mod.
+
+### Melting Pan
+
+* The melting pan is a cross between a mining tool and a staff.
+* Can mine any meltable blocks, but melts the result into fluid which is placed in its internal tank.
+* Can only hold one fluid type, meaning blocks that melt into a different fluid cannot be mined.
+* Has two materials - a shield plating (armor) and a limb (ranged).
+* Found in dungeons, igloos, and sometimes in the hands of zombie villagers.
+* Can also be obtained from a toolsmith villager as a hero of the village reward.
 
 ### War Pick
 
 * Cross between a pickaxe and a crossbow.
-* Has two materials - a tool head (melee/harvest) and a limb (ranged).
+* Has three materials - a tool head (melee/harvest), a limb (ranged), and a bowstring (ranged).
 * Found in mineshafts, pillager outposts, woodland mansions, and sometimes in the hands of vindicators.
-* Can also be obtained from a toolsmith villager as a hero of the village reward.
+* Can also be obtained from a weaponsmith villager as a hero of the village reward.
 
 ### Battlesign
 
@@ -26,6 +35,8 @@ Last updated: https://github.com/SlimeKnights/TinkersConstruct/commit/e6c461723b
 ## Tools
 
 * Parts tooltip list now shows the stat type name next to the material name for materials that don't have a part.
+* Zoom and bonking now both support blocking while using.
+* Shields can now receive flinging, springing, bonking, warping, spitting, and zoom.
 * Fix animated sprite transformer not being registered, prevented using the generate part textures command to make blazewood properly.
 * Fix some tools not registering item colors properly, which potentially affects modifier models
 
@@ -36,8 +47,17 @@ Last updated: https://github.com/SlimeKnights/TinkersConstruct/commit/e6c461723b
 * Fix freezing fluid effect consuming wrong amount of fluid when a mob is already frozen.
 * Fix mob effect fluid effects possibly increasing the duration of a high level mob effect.
 
+### Smelting
+
+* New modifier for any interactable tools and any worn armor.
+* Costs 1 upgrade slot and 1 campfire per level.
+* Adds 2 slot per level for cooking items.
+* When using the tool (attacking mobs, mining blocks, etc.), slowly cooks the items inside using furnace recipes.
+
 ## Smeltery
 
+* Compatibility alloy materials now are available if either a mod adds the relevant ingot, or a mod adds the relevant ingot for all components.
+    * For example, bronze is available if either a mod adds tin or a mod adds bronze.
 * Molding recipes now properly ignore count on the output, since the table cannot store stack sizes above 1.
 * Remove broken recipes for golden bricks from Ceramics, they just cost too little gold.
 * Fix molting recipe lookup running twice when the player's hand is empty.
@@ -53,3 +73,8 @@ Last updated: https://github.com/SlimeKnights/TinkersConstruct/commit/e6c461723b
 * Stained clear glass now has its color set in the block model instead of in code.
 * Protection modifiers are now all defined in JSON, adding new modules for the secondary effects.
 * Inventory modifiers now use modifier modules instead of specialized modifier serializers. This means all modifier serializers are now migrated.
+* The part sprite generator now supports setting multiple stat types on a single texture. If any stat type is present on the material the texture will generate.
+* Added the volatile flag tool module, same as the modifier module with the same name.
+* Migrated melting to JSON using the new melting module.
+* Migrated searing to JSON using a new meltable item condition.
+* The tank modifier model now uses the partial texture for full if full is missing.
