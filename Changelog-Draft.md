@@ -1,4 +1,4 @@
-Last updated: https://github.com/SlimeKnights/TinkersConstruct/commit/1ee073630cf26df039056d5f97d897595bd52398
+Last updated: https://github.com/SlimeKnights/TinkersConstruct/commit/c149dde4d2eb973e3c33926ee591b1f7cfbb4e86
 
 ## Ancient Tools
 
@@ -15,14 +15,14 @@ Last updated: https://github.com/SlimeKnights/TinkersConstruct/commit/1ee073630c
 * Can mine any meltable blocks, but melts the result into fluid which is placed in its internal tank.
 * Can only hold one fluid type, meaning blocks that melt into a different fluid cannot be mined.
 * Has two materials - a shield plating (armor) and a limb (ranged).
-* Found in dungeons, igloos, and sometimes in the hands of zombie villagers.
+* Found in dungeons, igloos, and sometimes in the hands of husks.
 * Can also be obtained from a toolsmith villager as a hero of the village reward.
 
 ### War Pick
 
 * Cross between a pickaxe and a crossbow.
 * Has three materials - a tool head (melee/harvest), a limb (ranged), and a bowstring (ranged).
-* Found in mineshafts, pillager outposts, woodland mansions, and sometimes in the hands of vindicators.
+* Found in mineshafts, pillager outposts, woodland mansions, and sometimes in the hands of zombie villagers.
 * Can also be obtained from a weaponsmith villager as a hero of the village reward.
 
 ### Battlesign
