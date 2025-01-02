@@ -1,4 +1,4 @@
-Last updated: https://github.com/SlimeKnights/TinkersConstruct/commit/c149dde4d2eb973e3c33926ee591b1f7cfbb4e86
+Last updated: https://github.com/SlimeKnights/TinkersConstruct/commit/30d9978b973fb835f90f5d0fd50d9ba169af2f16
 
 ## Ancient Tools
 
@@ -7,7 +7,7 @@ Last updated: https://github.com/SlimeKnights/TinkersConstruct/commit/c149dde4d2
 * Materials on the tool are randomized, and part swapping is not supported. However, modifiers may still be applied.
 * Ancient tools get more slots from rebalanced.
 * All ancient tools can be bought from wandering traders.
-* Currently 2 ancient tools are in the mod.
+* Currently 3 ancient tools are in the mod.
 
 ### Melting Pan
 
@@ -38,14 +38,20 @@ Last updated: https://github.com/SlimeKnights/TinkersConstruct/commit/c149dde4d2
 * Zoom and bonking now both support blocking while using.
 * Shields can now receive flinging, springing, bonking, warping, spitting, and zoom.
 * Fix animated sprite transformer not being registered, prevented using the generate part textures command to make blazewood properly.
-* Fix some tools not registering item colors properly, which potentially affects modifier models
+* Fix some tools not registering item colors properly, which potentially affects modifier models]
+* Fixed color in fixed texture data provider not being datagenned.
+* Fix broken crossbow string textures not being generated.
 
 ## Modifiers
 
 * Deprecated modifier salvage having nullable slots, all salvage does is apply modifier slots.
+* Disabled cheating in modifier crystals from JEI if the crystal is unextractable (aka it is not usable in recipes).
+* Quick charge is now crafted from sunflowers instead of redstone.
 * Fix some severing recipe variants not syncing to client properly.
 * Fix freezing fluid effect consuming wrong amount of fluid when a mob is already frozen.
 * Fix mob effect fluid effects possibly increasing the duration of a high level mob effect.
+* Fix harvest modifier not using the tools enchantments on harvest.
+* Fix modifier sorting recipe letting you "sort" with just 1 modifier.
 
 ### Smelting
 
@@ -68,13 +74,20 @@ Last updated: https://github.com/SlimeKnights/TinkersConstruct/commit/c149dde4d2
 
 ## Resources
 
-* Loot table modifications that were previous done in code (e.g. modifying the spawn chest) are now JSON controlled.
+### Provided
+
 * Render types are now controlled by block models instead of in code.
 * Stained clear glass now has its color set in the block model instead of in code.
 * Protection modifiers are now all defined in JSON, adding new modules for the secondary effects.
 * Inventory modifiers now use modifier modules instead of specialized modifier serializers. This means all modifier serializers are now migrated.
 * The part sprite generator now supports setting multiple stat types on a single texture. If any stat type is present on the material the texture will generate.
-* Added the volatile flag tool module, same as the modifier module with the same name.
 * Migrated melting to JSON using the new melting module.
 * Migrated searing to JSON using a new meltable item condition.
+* Fixed embellishment description in books not being updated since 1.19 early changes.
+
+### API
+
+* Loot table modifications that were previous done in code (e.g. modifying the spawn chest) are now JSON controlled.
+* Added the volatile flag tool module, same as the modifier module with the same name.
 * The tank modifier model now uses the partial texture for full if full is missing.
+* Fix slot count non-nullable serialzier network implementation.
