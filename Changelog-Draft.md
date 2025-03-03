@@ -1,15 +1,6 @@
 # Mantle
 
-Last updated: https://github.com/SlimeKnights/Mantle/commit/a1cf98cb88aa1f5a85b199dee28a2094b9525637
-
-* Added enum set loadable for more performant enum set loading.
-* Add several improved tag conditions for datapack loading.
-* Add option to `ElementScreen` to specify a blit offset.
-* Implement helpers for GUI based fluid transfer.
-* Add freeze related entity predicates.
-* Make fluid output and item output record loadable.
-* Add ability to lookup a loader name from a loader registry.
-* Fix fluid and item output tag NBT not deserializing.
+Last updated: 1.11.44 release
 
 # 1.20.1
 
