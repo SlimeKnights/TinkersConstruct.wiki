@@ -11,6 +11,7 @@ Last updated: https://github.com/SlimeKnights/TinkersConstruct/commit/e4c67690d0
 * Nether grout can now be made from magma blocks instead of just magma cream.
 * Casting seared bricks via composite is now clay on flint, for consistency with scorched bricks.
 * Allow faucets to move lighter than air fluids.
+* Smeltery structure checking now ignores light blocks and glows. There is also a tag to mark other blocks as "fake air" for compatibility with mods that do weird block things.
 * Fix tank scala rendering behind fluids.
 
 ### UI Improvements
@@ -136,6 +137,7 @@ Last updated: https://github.com/SlimeKnights/TinkersConstruct/commit/e4c67690d0
 * Right clicking fluid items onto tools with tank now transfer the fluid.
 * Right clicking a tool with inventory now opens the tool UI.
 * If a tool has a tank, it now shows in the tool UI.
+* Tools can now be repaired by right clicking them with a repair kit.
 * Fix shields breaking when damaged on block.
 * Fix multishot firing too many arrows when stacks are split between slots.
 * Fix tool tank modifying the input fluid, which breaks some other mods fluid handlers (its the annoying thing with fluid handlers, have to copy on input and copy on receive).
@@ -147,7 +149,8 @@ Last updated: https://github.com/SlimeKnights/TinkersConstruct/commit/e4c67690d0
 
 * Added headlight - new compat upgrade for https://www.curseforge.com/minecraft/mc-mods/headlight
 * Added crafting table - new pants ability adding a crafting table to the UI.
-* Added workbench - miniature crafting table costing just an upgrade slot. 
+* Added workbench - miniature crafting table costing just an upgrade slot.
+* Added glowing to boots - places light when you walk into a too dark area.
 
 ### Tweaks
 
@@ -160,7 +163,24 @@ Last updated: https://github.com/SlimeKnights/TinkersConstruct/commit/e4c67690d0
 * Ichor staffs now use veining AOE.
 * Enderstaffs now use cubic AOE, and have less block angle.
 * Tank is now allowed on any held tool and any armor, instead of an ever growing list of options.
+* Merged pathing and path maker; tilling and plowing; and the two modifiers named lightspeed. You shouldn't notice any notable differences.
+* Interaction modifiers now use steel instead of cobalt to apply.
 * Experimental: reduce melee and projectile protection from 10% to 8% due to how common these damage types are. Will further incentivize using the other types, or otherwise just charge a bit more to make full melee protection builds.
+
+### Creative Tool Crafting
+
+* Creative slot items are now applied by right clicking the tool with the creative slot.
+* Right clicking the creative slot with the tool will reduce the slot count.
+* Removed the recipe to apply creative slots at the tinker station.
+* Both of the above interactions require being in creative mode. As a result, creative slots are no longer usable outside of creative. If you wish to add a modifier slot as a reward, make use of our fantastic datapack features to add a modifier that you can configure with both limits and an interesting recipe.
+* Modifier crystals in creative can right click on a tool to apply the modifier.
+* Tools can right click a modifier crystal to remove the modifier.
+* Both modifier crystal interactions ignore slots and are creative only. Survival can continue to use modifier crystals to apply modifiers for a cost.
+
+## Misc
+
+* Tinker station and modifier workbench armor stand displays can now be rotated.
+* Adjust placement of slime islands to be less gridlocked.
 
 ## JSON
 
