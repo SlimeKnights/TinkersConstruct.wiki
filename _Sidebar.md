@@ -16,8 +16,6 @@
 #### Datapacks
 * [[Datapack Modifiers]]
 * [[Recipe JSON List]]
-* [[Tag List]]
 
 #### Modders
-* [[Block Model Loaders|Tinkers Construct Block Model Loaders]]
 * [[Tool NBT Format]]
