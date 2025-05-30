@@ -4,10 +4,15 @@ Last updated: 1.11.44 release
 
 # 1.20.1
 
-Last updated: https://github.com/SlimeKnights/TinkersConstruct/commit/12c44eabd185cc67bee6e3ce25b33e6c799974ef
+Last updated: https://github.com/SlimeKnights/TinkersConstruct/commit/349d05562166d9780a4eb0ce29b9965318571341
 
 ## Tools
 
+* Scythes no longer require being "fully charged" to use their AOE attack. Means you can "spam click" low damage AOE if you must.
+* When right clicking with armor piece in hand, it only opens inventory if you are sneaking, using the standard armor swap when not sneaking.
+* Plate shields and ancient tools now support tool recycling in the part builder, like other tools.
+* Piglins will now sometimes barter tool parts.
+* Damaging tools now uses venom, magma, lava, and blazing blood instead of potions of harming.
 * Fix some pickadze modifiers being the wrong shape ([#5372](/SlimeKnights/TinkersConstruct/issues/5372))
 * Fix negative slots not displaying (indicates a tool that did not migrate well).
 
@@ -32,23 +37,48 @@ Last updated: https://github.com/SlimeKnights/TinkersConstruct/commit/12c44eabd1
 
 ### Modifiers
 
-* Recurrent protection (hepatizon's armor trait) now performs a flat reduction of half the damage you took instead of a percentage. Higher levels scale up the duration of this effect.
+* Added brush modifier, allows the tool to brush suspicious sand and gravel.
 * Tank capacity is now shown in the modifier list instead of the stats list.
 * Slinging and springing now have their effects scaled by knockback attributes, notably including ricochet.
+* Feather falling now costs 15 feathers per level instead of 40.
+* Overslime recipes now restore a bit more overslime, and can be applied with bottles in the crafting table. In addition, enderslime can be used to apply overslime.
+* Increase max level for boundless from 1 to 2, allowing up to 95% protection with a single shield.
+* Workbench modifier is now slotless instead of an upgrade.
+* Scope and zoom both work on any tool now.
 * Fix piglin heads being unavailable in severing ([#5365](/SlimeKnights/TinkersConstruct/issues/5365))
 * Fix antitoxin applying when the player is not poisoned ([#5364](/SlimeKnights/TinkersConstruct/issues/5364))
 * Fix several interaction modifiers not showing the toggled information in the tooltip.
 * Fix reflecting not damaging shields.
+* Fix crystalshot crystal not being able to be applied if crystalshot was previously removed from the tool and had a variant of random.
+* Fix inventory not syncing after opening a tinker's container via the inventory. Also increase allowed list of containers for the function.
+* Fix blast protection protecting against the wrong damage types.
+* Fix too much slime being consumed when restoring overslime with overworked.
+
+### Bows
+
+* Flinging, springing, bonking, and warping all now work on bows and can be stacked with other modifiers such as spitting.
+* Zoom and scope similarly work on any tool now and stack in the same way, for super zoom bows.
+* Longbows now show the arrow being used in their model while drawing back. This includes when they have no arrow for sling modifiers.
+* Crystalshot no longer takes priority over arrows in the inventory.
+* The new barebow modifier allows preventing the bow from using inventory arrows. Useful in combination with a sling modifier (to make a bow not for arrows), crystalshot (to prefer crystals), or bulk quiver (to use the quiver over inventory).
 
 ## Materials
 * Hepatizon now costs 1 quartz per craft (2 ingots instead of 4).
 * Seared and scorched now cost 1 brick per unit of material instead of 2, and half a brick for composite casting. Means you lose a bit more stone from the composite recipe but get cheaper parts overall.
 * Slimesteel and cinderslime blocks now push entities when pushed by pistons. Finally replaces the missing bloodslime behavior.
 * Slimesteel and cinderslime now use solid render type for the metal part; should reduce graphical glitches.
+* Crumbling now grants +1 mining speed instead of +0.5. Since this is typically used for ineffective blocks, it means a single level doubles your mining speed against the wrong block.
+* Recurrent protection (hepatizon's armor trait) now performs a flat reduction of half the damage you took instead of a percentage. Higher levels scale up the duration of this effect.
+* Moved non-nether wood material variants (specifically oak, spruce, birch, jungle, acacia, dark oak, mangrove, and cherry) as they did not quite fit my newer vision of material variants. For those who enjoyed them, they are now in [Tinkers' Wood](https://slimeknights.github.io/projects/#tinkers-wood), which is either available or soon to be available on all modding sites.
+
+### Slimeskin
+
+* New maille exclusive material created from casting earthslime on leather.
+* Has the overgrowth trait like slimewood, which was previously not available to armor.
 
 ### Ancient
 
-* New loot exclusive material found primarily on ancient tools.
+* New loot exclusive material found primarily on ancient tools, though also available via bartering.
 * Grants the tool +1 ability slot at the cost of reduced speed.
 * Repaired with ancient debris.
 * Has a lovely ancient debris palette.
@@ -64,12 +94,17 @@ Last updated: https://github.com/SlimeKnights/TinkersConstruct/commit/12c44eabd1
 ## Smeltery
 
 * Tank comparators now show 0 only when the tank is empty, having a minimum of 1 when there is fluid inside. 15 likely means completely full.
+* Increases melter capacity from 12 ingots to 24 ingots to more closely resemble tanks.
 * Lighter than air fluids now render at the top of the melter, alloyer, and alike.
 * Moving fluids via tank items and UI tank areas now plays fluid sounds.
+* Spider eyes now produce 250mb of venom instead of 50mb.
+* Wither bones can now be purified into regular bones by casting milk on them.
+* Ichor melting now produces 200mb ichor byproduct but only 10mb blazing blood. This is to address it being a little too easy to farm blazing blood from ichor geodes.
 * Fix no min unit for the steel part of chainmail melting.
 * Fix part casting swapping not validating the tool, causing -1 upgrade slots in some circumstances.
 * Fix possible loss of stacked fluid tank when interacting with a full inventory or the first slot in the hotbar.
 * Fix emptying smeltery tanks not updating liquid heights.
+* Fix channels being unable to move lighter than air fluids ([#5387](https://github.com/SlimeKnights/TinkersConstruct/issues/5387)).
 
 ### Fluid Cannon
 
@@ -82,7 +117,15 @@ Last updated: https://github.com/SlimeKnights/TinkersConstruct/commit/12c44eabd1
 * Can hold a single item stack, which is used with fluid effects such as ichor (place blocks) or ender (interaction).
 * Notably does not count as a player, which means it does not count as a player kill and some interactions are restricted.
 
-### Proxy Tank
+### Casting Tank
+
+* New block created from copper and seared stone.
+* Special tank with an item slot, which will be automatically filled or drained when an item is added.
+* Designed to allow filling and emptying bottles, bowls, buckets, and copper cans using the smeltery automatically.
+* Supports hopper, faucet, and channel interactions to move items and fluids.
+* Notably awkward with tools, use the Tinker Tank for that.
+
+### Tinker Tank
 
 * New block created from scorched stone and obisidan plates.
 * Special tank that redirects all fluid calls to the item inside.
@@ -90,11 +133,12 @@ Last updated: https://github.com/SlimeKnights/TinkersConstruct/commit/12c44eabd1
 * Supports hopper, faucet, and channel interactions to move items and fluids.
 * Notably does not support copper cans or buckets, use the casting tank for that.
 
-## Gadgets
+## Gadgets & World
 
 * Dispensers can now shoot shurikens, glowballs, and EFLNs.
+* Added new cobalt textures, thanks to @moon-st0ne! ([#5398](https://github.com/SlimeKnights/TinkersConstruct/pull/5398))
 
-### Eating Slime
+### Slimy Confections
 
 * Slime bottles have new unique effects
     * Earth bottles now grant experienced instead of luck.
@@ -104,21 +148,29 @@ Last updated: https://github.com/SlimeKnights/TinkersConstruct/commit/12c44eabd1
     * Magma bottles now light the drinker on fire instead of applying fire resistance.
     * All slime bottles now apply slowness II instead of slowness I.
 * All slime bottles now have a matching potion, brewed using a congealed slime block. These work as splash potions and in fluid modifiers.
+* Slime bottles now stack to 16.
+* Slime bottles now can be used to apply overslime, both in the tinker station and crafting table.
 * Slimy cakes got brand new powerful effects.
     * Earth cake now grants bouncy.
     * Sky cake now grants double jump.
     * Ichor cake now grants anti-gravity and is craftable. It is also upsidedown.
     * Ender cake now grants returning, causing you to teleport to the location of the cake when the timer runs out. Each slice adds 30 seconds to the timer.
+* Swimming in slime also grants the new effects:
+    * Swimming in earthslime grants bouncy.
+    * Swimming in skyslime grants ricochet.
+    * Swimming in enderslime grant enderference.
 
 ## Tables
 
+* Books can now be opened by right clicking from the inventory.
 * Removed chiseled bookshelves from the crafting station whitelist as they are buggy when shift clicked. ([#5361](/SlimeKnights/TinkersConstruct/issues/5361))
 * Fix wrong name on the tool forge.
 * Fix crafting station not properly scaling up maps ([#5360](/SlimeKnights/TinkersConstruct/issues/5360))
 
-## Compatability
+## Compatibility
 
 * Add protections for other mods filling stacked fluid containers ([#5383](/SlimeKnights/TinkersConstruct/issues/5383))
+* When farmer's delight is installed, you can now cast wheat dough using water on wheat.
 
 ### Immersive Engineering
 
@@ -131,22 +183,39 @@ Last updated: https://github.com/SlimeKnights/TinkersConstruct/commit/12c44eabd1
     * Many of the fluids grant Immersive Engineering status effects.
 * Updated chemthrower for Tinkers' fluids to just redirect to our fluid effect registry
     * Runs off three different tags to direct block, entity, or both effects. We notably make the distinction so we are not spamming lingering clouds as IE fires very small fluid amounts often.
+* Immersive Engineering steel tools now melt in the smeltery.
+
+### JEI
+
+* Improve display of material variants in melting, composite casting, and the part builder.
+* Modifier slots now act as an "ingredient" in JEI, allowing lookup on recipes for the slot type and usages of the slot type.
 
 ## Language
 
 * Added translation keys for projectiles.
 * Added armor builders for multiply stats and material stats for datagen.
 * Fix some missing traits on the slime suit book pages.
+* Fix many typos in books.
 
 ## Technical
 
-* Implement display name hook on basic modifier instead of composable. Allows static modifiers via the builder to use it.
 * Energy handler modifier now shows energy in the modifier list.
 * Allow right click interaction on tanks if the tank is empty.
 * Fluid effect context now uses a builder instead of a ton of constructor overloads.
 * Render items now use the new per block state `mantle/model/item_lists/` instead of the old property invariant `mantle/model/render_items/`.
 * Added fake registry entry API to help with datagen.
 * Persistent data now applies to all living entities instead of just players.
+* Added additional debug errors when a static modifier and a dynamic modifier have the same ID.
+* Relax bow and crossbow requirements to be fired by a player.
+* Fix item capability data getting lost on tool modification ([#5310](https://github.com/SlimeKnights/TinkersConstruct/issues/5310))
+* Fix rarity module being clamped to vanilla rarities ([#5405](https://github.com/SlimeKnights/TinkersConstruct/issues/5405)).
+* Fix wrong pack version for generated part textures.
+* Added new material tag blacklist for ancient tool material options.
+
+### Hooks
+
+* Implement display name hook on basic modifier instead of composable. Allows static modifiers via the builder to use it.
+* Added using tool modifier hook, allowing modifiers to trigger behavior when the tool is being used for any reason.
 
 ### Creative
 
@@ -161,6 +230,7 @@ Last updated: https://github.com/SlimeKnights/TinkersConstruct/commit/12c44eabd1
 * Modifier slot module now supports setting a flat amount instead of just each level.
 * Migrated material repair due to a modifier to a new modifier hook.
 * Attribute modules have a new tooltip field, allowing overriding the default attribute tooltip to either not display, or display as a percent or flat value despite the operation.
+* Added logical operators to postfix expressions, including equal, greater than, less than, and approximately equal.
 
 #### Fluid Effects
 
@@ -175,7 +245,7 @@ Last updated: https://github.com/SlimeKnights/TinkersConstruct/commit/12c44eabd1
 
 #### Predicates
 
-* Added material predicates, used in JSON to add conditions on material matching tags, fixed IDs, and alike.
+* Added material predicates, used in JSON to add conditions on material matching tags, fixed IDs, and alike. Now used in `RandomMaterial`, along with the material ingredient.
 * Added block at feet entity predicate - matches entities standing in the given block.
 * Added bush block predicate - matches blocks that extend `BushBlock`.
 * Added "can be replaced" block predicate - matches blocks that can be replaced by another block on placing.
