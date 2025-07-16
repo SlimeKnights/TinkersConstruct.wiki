@@ -1,38 +1,6 @@
 # Mantle
 
-Last updated: https://github.com/SlimeKnights/Mantle/commit/2fda3e397fbffda225eed2675d17146f11a3b986
-
-## Books
-
-* Added `AbstractBookItem` for creating a basic book with right click open functionality.
-* Added `BookScreenOpener` to make it easier to reference `BookData` methods in item classes.
-* Added `ContentPageIconList` from Tinkers' for an index with icons.
-* Added `uniformFont` option to `appearance.json` to use the compact unform font in the book.
-* Added helpers to `BookScreen` to fetch the uniform and enchanting table fonts.
-* Fix title font centering wrongly when using custom book fonts.
-* Fix missing shadow on book cover titles.
-
-## Combat
-
-* Introduce `CombatHelper`.
-  * Methods for creating damage sources.
-  * Method for attacking with a tool in offhand.
-  * Tool action for bypassing weapon knockback.
-  * Helper to fetch main hand attribute from stack in the "wrong slot".
-* Remove the need to mark the offhand cooldown tracker as active.
-
-## Utility
-
-* Added `metalborn` to the default tag preferences list.
-* Make `SmartItemHandlerSlot` more compatible with JEI slot expectations.
-* Added `LogicHelper.orElseNull` to resolve a lazy optional to null if absent.
-* Make `layers` in `mantle:item_layer` optional, as the model is useful for anti-z-fighting. Make `LayerData#DEFAULT` public to help with layer datagen.
-* Fix `DamageSourcePredicate#CAN_PROTECT` not checking `DamageTypeTags#BYPASS_EFFECTS`.
-
-## Network
-
-* Added option for network version to be set to ensure exceptions on version mismatch.
-* Improve exception logging for failed packet decoding.
+Last updated: 1.11.71 release
 
 
 # 1.20.1
