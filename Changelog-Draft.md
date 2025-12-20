@@ -1,11 +1,17 @@
 # Mantle
 
-Last updated: https://github.com/SlimeKnights/Mantle/commit/09b8769ec4900af54882b6fa5dadf1fadaea919d
+Last updated: https://github.com/SlimeKnights/Mantle/commit/47af8f95598260cbfc9349d153b4b3fc9cdf1912
+
+## Content
+
+* Allow wetting a sponge using fluid transfer.
+* Retextured blocks now show the block ID under advanced tooltips.
 
 ## Commands
 
 * Allow registering custom tag sources for the tags command.
 * New command `/mantle sources ...` - lists all sources of a file in a resource pack or datapack.
+* New command `/mantle remove (structure_set|biome_modifier)` to allow disabling parts of worldgen. `/mantle remove_recipes` is now `/mantle remove recipes`.
 
 ### Tags
 
@@ -39,12 +45,30 @@ Last updated: https://github.com/SlimeKnights/Mantle/commit/09b8769ec4900af54882
 ## Helpers
 
 * Added `TextureColorHelper` for getting the average color of a block, item, or general sprite.
+* Added loadable helper that catches errors and supplies a default, for more safe JSON parsing.
+* Make the JEI crafting index helper public.
 
 ### Deferred
 
 * `BlockDeferredRegister` has new helpers to add potted plant blocks.
 * Added `ArgumentTypeDeferredRegister`, `AttributeDeferredRegister`, and `PotionDeferredRegister` to aid in registering the respective objects.
 * Added `EnumDeferredRegister` to allow enum object registration for any registry without a dedicated register.
+
+### JSON
+
+* Added block predicates `mantle:blocks_motion` and `mantle:can_be_replaced`.
+* Added item predicate `mantle:has_container`.
+* Added Entity predicates `mantle:sprinting`, `mantle:has_effect`, `mantle:block_at_entity`, and `mantle:blocking`.
+* Added `mantle:load_condition` to all relevant loader registries. Allows using a load condition to change the object loaded. Requires condition context in the typed map for tag access.
+* Added potion display ingredient, which displays all variants of a potion bottle.
+* Fix potion ingredient not serializing in datagen properly.
+
+## Books
+
+* Improve placement of padding in books. Ensures its more likely to end up in the previous section and not mess with other indices.
+* Item lists no longer cycle during book export and reset to index 0.
+* Improve setting of element parents.
+* Change default scale for export command to 2.
 
 # 1.20.1
 
