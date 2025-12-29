@@ -19,7 +19,7 @@ Last updated: https://github.com/SlimeKnights/TinkersConstruct/commit/fbcdd056a9
 * Relax restrictions on enderporting teleporting - the multishot fix accidently broke some desired functions including teleporting using crystalshot
 * Adjust priorities to ensure that bounce runs before explosive on arrows (gunpowder + slimewood will bounce three times then explode).
 * Allow shields and battle signs to receive offhanded and nohanded.
-* Allow collecting to pull "creative only" arrows out of the sky, such as from skeletons.
+* Allow collecting to pull "creative only" arrows out of the sky, such as from skeletons (#5562).
 * Fix possible dupe and deletion bug when killing yourself with a ballista or thrown tool.
 
 #### Blockade
