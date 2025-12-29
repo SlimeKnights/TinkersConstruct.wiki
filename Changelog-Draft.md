@@ -4,8 +4,72 @@ Last updated: 1.11.95 release
 
 # 1.20.1
 
-Last updated: 3.10.2 release
+Last updated: https://github.com/SlimeKnights/TinkersConstruct/commit/fbcdd056a90a5e5c5521758d9ba4938e3a131f85
 
+## Materials
+
+* Fixed wrong harvest tier on steeleaf (#5552).
+
+## Tools
+
+* Reduce fishing rod damage slightly (multiplier reduced from 2 to 1.5) as it was a bit too close to bow damage.
+
+### Modifiers
+
+* Relax restrictions on enderporting teleporting - the multishot fix accidently broke some desired functions including teleporting using crystalshot
+* Adjust priorities to ensure that bounce runs before explosive on arrows (gunpowder + slimewood will bounce three times then explode).
+* Allow shields and battle signs to receive offhanded and nohanded.
+* Allow collecting to pull "creative only" arrows out of the sky, such as from skeletons.
+* Fix possible dupe and deletion bug when killing yourself with a ballista or thrown tool.
+
+#### Blockade
+
+* New modifier for anything that supports blocking or parrying.
+* Grants +100% block amount per level.
+* Costs obsidian panes to apply, plus 1 upgrade slot.
+
+### Materials
+
+* Tweak ductile (steel) stats:
+  * Now grants 5% melee damage instead of 8% (since it also grants durability).
+  * Now grants +0.25 power instead of +5% power (stronger when power is less than 5).
+  * Handle stats now properly boost melee damage instead of melee speed (got swapped accidently from the design doc).
+* Reduce extra drop chance from autosmelt+ (fiery) from 25% to 20%, to better match up with melting pan multipliers.
+* Featherweight (aluminum), lightweight (cobalt), and heavy (lead) now all add their ranged stats instead of multiplying, to better match the book descriptions. This will be slightly stronger on tools with low stats, but slightly weaker on tools with high stats.
+* Buffed momentum (hepatizon) similarly to the recent insatiable buff:
+  * Mining speed bonus is now granted after mining just 10 blocks instead of 32.
+  * Effect duration of mining speed is now longer against high hardness blocks, and has a minimum duration.
+  * Drawspeed bonus comes from firing just 10 arrows instead of 16.
+* Maintained (bronze) now grants +10% velocity per level instead of +5%.
+* Fixed part swapping with economical (wooden arrows) not consuming the arrow properly.
+* Fixed stalwart (knightmetal armor) not scaling with trait level.
+* Fixed tooltip on insatible (manyullyn, #5558) and momentum (hepatizon).
+
+## World
+
+* Allow terracubes to spawn anywhere, same weight as endermen.
+* Allow smelting metal shards (steel, cobalt, and knightmetal) into nuggets in a furnace/blast furnace.
+
+### Slime Islands
+
+* Skyslime islands now have a 25% chance to spawn with greenheart trees, for variety.
+* Ocean slime islands now have a 50% chance to spawn as a skyslime variant. Same as the floating variant except no vines.
+* Both earth and sky ocean slime islands have a 50% chance of greenheart and a 50% chance of skyroot trees.
+* These changes overall allow disabling the sky islands and using the ocean islands for tinkers progression. See the new `/mantle remove structure_set` command if you wish to disable either island set.
+
+### Geodes
+
+* Ichor geodes now have a chance to spawn with cobalt shards.
+* Ichor geodes now have less tolerance to air, so you will see fewer floating geodes in the nether.
+* Earthslime geodes now have a chance to spawn with steel shards.
+* Skyslime geodes are now a little larger and spawn a little deeper, should prevent some of the really ugly spawns in rivers and alike.
+* Both skyslime and earthslime geodes are a bit less common as we believe the ocean islands are the better alternative for packs that dislike sky islands.
+
+## Documentation
+
+* Make all tooltips that talk about conditional projectile power use "power" instead of "damage".
+* Updated ability master advancement.
+* Fix ammo pages showing casting and composite - ammo materials override to part builder.
 
 # 1.19.2
 
