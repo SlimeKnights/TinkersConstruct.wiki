@@ -4,7 +4,7 @@ Last updated: 1.11.95 release
 
 # 1.20.1
 
-Last updated: https://github.com/SlimeKnights/TinkersConstruct/commit/b6a3729b747ee33194a2954c3614e97fb19c3afd
+Last updated: https://github.com/SlimeKnights/TinkersConstruct/commit/cfdb7387da7fa6a54a1807e9f897eb521b99b8fe
 
 ## Materials
 
@@ -16,6 +16,7 @@ Last updated: https://github.com/SlimeKnights/TinkersConstruct/commit/b6a3729b74
 * Reduce fishing rod damage slightly (multiplier reduced from 2 to 1.5) as it was a bit too close to bow damage.
 * Give staffs all 1 level of reach, to set them apart from barebows.
 * Fix barebow still firing arrows in creative on longbows.
+* Fix tools with too much NBT being unable to open their UI. This does make it less resilient to laggy servers, so we provided a config option for the older behavior.
 
 ### Modifiers
 
