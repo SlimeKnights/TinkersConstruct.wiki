@@ -6,15 +6,11 @@ Last updated: 1.11.95 release
 
 Last updated: https://github.com/SlimeKnights/TinkersConstruct/commit/cfdb7387da7fa6a54a1807e9f897eb521b99b8fe
 
-## Materials
-
-* Allow more of our alloys to be used to create and feed beacons.
-* Fixed wrong harvest tier on steeleaf (#5552).
-
 ## Tools
 
 * Reduce fishing rod damage slightly (multiplier reduced from 2 to 1.5) as it was a bit too close to bow damage.
 * Give staffs all 1 level of reach, to set them apart from barebows.
+* Arrows now support the velocity stat from traits, multiplying by the bow velocity.
 * Fix barebow still firing arrows in creative on longbows.
 * Fix tools with too much NBT being unable to open their UI. This does make it less resilient to laggy servers, so we provided a config option for the older behavior.
 
@@ -27,6 +23,7 @@ Last updated: https://github.com/SlimeKnights/TinkersConstruct/commit/cfdb7387da
 * Grapple now requires slimesteel instead of cinderslime.
 * Smelting modifier now uses the `ProjectileWithPower` interface for smelting time from projectiles.
 * Flip side hit for exchanging for better slab placement.
+* Reduced extra projectiles at higher levels of spitting from +2 per level to +1 per level, on account of them being so good by ignoring iframes.
 * Fix possible dupe and deletion bug when killing yourself with a ballista or thrown tool.
 * Fix incremental modifier recipe not running the validation hook.
 * Fix projectile hit merger not calling the newest version of the hook.
@@ -65,6 +62,7 @@ Last updated: https://github.com/SlimeKnights/TinkersConstruct/commit/cfdb7387da
   * Now grants 5% melee damage instead of 8% (since it also grants durability).
   * Now grants +0.25 power instead of +5% power (stronger when power is less than 5).
   * Handle stats now properly boost melee damage instead of melee speed (got swapped accidently from the design doc).
+* Cactus now works as a bowlimb and arrow shaft material. It grants +10% velocity at the cost of damaging you when an arrow is fired.
 * Reduce extra drop chance from autosmelt+ (fiery) from 25% to 20%, to better match up with melting pan multipliers.
 * Featherweight (aluminum), lightweight (cobalt), and heavy (lead) now all add their ranged stats instead of multiplying, to better match the book descriptions. This will be slightly stronger on tools with low stats, but slightly weaker on tools with high stats.
 * Lightweight (cobalt) now grants 8% mining speed and attack speed instead of 7%.
@@ -74,8 +72,13 @@ Last updated: https://github.com/SlimeKnights/TinkersConstruct/commit/cfdb7387da
   * Drawspeed bonus comes from firing just 10 arrows instead of 16.
 * Maintained (bronze) now grants +8% velocity per level instead of +5%.
 * Valiant (knightmetal) now properly gets 4x effect against "small armor" mobs such as slimes.
+* Allow more of our alloys to be used to create and feed beacons.
+* Molten netherite fluid effect now causes "impact damage", making it exempt from most protection types (other than melee and projectile).
+* Molten hepatizon now does cold damage instead of magic, so travelers is immune to it.
+* Tag damage types from twlight forest to work better with modifiers.
 * Fixed part swapping with economical (wooden arrows) not consuming the arrow properly.
 * Fixed stalwart (knightmetal armor) not scaling with trait level.
+* Fixed wrong harvest tier on steeleaf (#5552).
 * Fixed tooltip on insatible (manyullyn, #5558) and momentum (hepatizon).
 * Fixed swapped legging and chestplate armor values on aluminum (#5570).
 
@@ -125,6 +128,7 @@ Last updated: https://github.com/SlimeKnights/TinkersConstruct/commit/cfdb7387da
 * Fix ammo pages showing casting and composite - ammo materials override to part builder.
 * Fix more typos in various places.
 * Fixed higher levels of multilevel recipes showing wrongly in JEI.
+* Simplified Chinese Translation Update by @Don-Trueno (https://github.com/SlimeKnights/TinkersConstruct/pull/5555)
 
 ## Technical
 
@@ -136,6 +140,7 @@ Last updated: https://github.com/SlimeKnights/TinkersConstruct/commit/cfdb7387da
 
 * Added multilevel incremental modifier recipe. Basically like multilevel and incremental rolled into one.
 * Allow material stats to be marked as optional, suppressing the error if the serializer is absent (#5557).
+* The damage on unequip module (used in entangled) now lets you specify a different damage type.
 
 #### Tags
 
