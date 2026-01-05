@@ -4,7 +4,7 @@ Last updated: 1.11.95 release
 
 # 1.20.1
 
-Last updated: https://github.com/SlimeKnights/TinkersConstruct/commit/cfdb7387da7fa6a54a1807e9f897eb521b99b8fe
+Last updated: https://github.com/SlimeKnights/TinkersConstruct/commit/ba351b6ce91772beb49aa730b03774f4148e4bab
 
 ## Tools
 
