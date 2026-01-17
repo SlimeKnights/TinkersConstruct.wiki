@@ -106,5 +106,5 @@ Last updated: https://github.com/KnightMiner/Metalborn/commit/09e10effae0759e545
 ## Documentation
 
 * Added indexes to each section of the book.
-* Added detailed page on satchels.
+* Added pages on new content: satchels, soulbound spikes, and soulbound rings.
 * Clarify the effect of tapping investiture on the book page.
