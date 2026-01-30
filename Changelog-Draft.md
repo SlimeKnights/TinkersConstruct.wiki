@@ -37,7 +37,7 @@ Last updated: https://github.com/SlimeKnights/TinkersConstruct/commit/c3038dae25
 
 # Metalborn
 
-Last updated: https://github.com/KnightMiner/Metalborn/commit/09e10effae0759e54569efead1255b91261f6515
+Last updated: https://github.com/KnightMiner/Metalborn/commit/017b92b66feb61640702576541e5ec35d51a20b2
 
 ## Gameplay
 
@@ -47,11 +47,15 @@ Last updated: https://github.com/KnightMiner/Metalborn/commit/09e10effae0759e545
   * For stackable metalminds, they will transfer 1 item on right click if both are full or both are empty. Otherwise will attempt to transfer.
 * Relax count restriction on unsealed rings, allowing you to use up to 8 at once. This was changed as they are so difficult to make.
 * Holding shift and clicking the tap/store button on a metalmind causes all matching metalminds to do the same.
+* Netherite nuggets, invested nuggets, and unsealed rings are now all fire resistant due to the netherite component.
+  * Note that netherite metalminds are not fire resistant as that is difficult to do without a custom item.
 * Fix shift clicking spikes out of the metalborn inventory not properly updating granted powers or lost max health.
 * Fix shift clicking investiture or identity metalminds not updating the state.
 * Fix metal forge having no proper tool (#4, #6, thanks @twigtarsier).
 * Fixed being unable to transfer power between two unkeyed metalminds when you have identity.
 * Fix identity not copying over when transferring nicrosil or a power metalmind into an empty metalmind.
+* Fix metalmindds not properly calling the `onStop` hook (#7). This currently has no impact due to the unsealed rebalance.
+* Fix some cases of swapping spikes dealing too little damage.
 
 ### Satchels
 
@@ -78,14 +82,19 @@ Last updated: https://github.com/KnightMiner/Metalborn/commit/09e10effae0759e545
 * For spikes, soulbound requires and echo shard, plus a nicrosil spike and a metal spike filled with the same power.
   * In terms of gameplay, you must kill enough of the correct mob plus spike a player.
   * Remember that invested nuggets exist to change or restore your power.
-* For rings, you can craft it using a full identity ring, an empty metal ring, and an echo shard.
+* For rings, you can craft it using a full identity ring, an empty metal ring, and an ender pearl.
   * You will likely have extra identity rings after storing your identity to make unsealed rings.
   * Unsealed and soulbound are mutually exclusive ring upgrades.
 
 ### Power Rebalances
 
-* Pewter now grants +0.5 damage per level instead of +1.
-* Tapping heat (constantan or brass) now no longer ignites you unless you perform a melee attack. The melee attack does half damage when not on fire, and no longer ignites the target.
+* Pewter:
+  * Now grants +0.5 damage per level instead of +1.
+  * When tapping health, you immediately restore it. However, you also lose the same number when you stop tapping. e.g. tapping 4 health heals 4 when you start and damages you 4 when you stop. Storing is unchanged.
+* Brass and constantan:
+  * Tapping heat now no longer ignites you unless you perform a melee attack.
+  * The melee attack does half damage when not on fire, and no longer ignites the target (since that made it harder to hit multiple times).
+  * Storing heat no longer reduces your melee damage.
 * Iron now grants 0.1 knockback resistance per level instead of 0.05, meaning tapping 10 iron metalminds grants full knockback immunity.
 
 ## Compatibility
@@ -108,3 +117,5 @@ Last updated: https://github.com/KnightMiner/Metalborn/commit/09e10effae0759e545
 * Added indexes to each section of the book.
 * Added pages on new content: satchels, soulbound spikes, and soulbound rings.
 * Clarify the effect of tapping investiture on the book page.
+* Metal pages now have booleans to allow appending effects instead of replacing, allowing a mix of generated and manually created effects.
+* Fix some potential double newlines with certain line lengths in the effect lists.
