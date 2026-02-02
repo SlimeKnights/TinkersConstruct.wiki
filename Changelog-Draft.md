@@ -1,40 +1,6 @@
 # Mantle
 
-Last updated: https://github.com/SlimeKnights/Mantle/commit/09803aae3aac07a31c8303fb0109148421793764
-
-Increased network version to 2. While this was done due to breaking changes on the network, thats not unique to this build; I just keep forgetting to increment network version.
-
-## Data packs
-
-* Added `mantle:soulbound` item tag. Any items in this are kept on the player upon death.
-  * Soulbound logic is reusable in mods like Tinkers' Construct by just using the NBT key from `MantleEvents` in `LivingDeathEvent`.
-* Added `mantle:elytra_flying` entity condition.
-* Added `mantle:has_loot_context_set` loot condition to allow running a global loot modifier on all loot tables of a type (e.g. entity loot tables).
-
-## Utility
-
-* Added `FluidPredicate`, like `ItemPredicate` but for fluids.
-* Added helpers for building HTML. Will be used in the future book export to HTML feature. For now consider them unstable.
-
-### Loadable
-
-* Added `LazyRegistryLoadable` for non-vanilla registries such as Forge Registries.
-  * Used in `Loadables#FLUID_TYPE`.
-* Optimize enum loadable fields when written to the packet buffer.
-
-## Commands
-
-* Added `/mantle hunger` command to add or set hunger levels. I cannot tell you how many times I needed to test a less full hungerbar.
-
-## Books
-
-* Added new linebreak option to force a newline, useful in bulleted lists. Should be more stable than any of the `\n` based approaches. Works in book JSON.
-* Added helper to `TextData` for null-safe grabbing of the text contents (as its possible by some means to end up with null text).
-* Fix columns in index builder breaking if the last list item was split across lines.
-
-## Translation
-
-* Added Russian Translation (#238, thanks @deaddiesel!)
+Last updated: 1.11.104 release
 
 # 1.20.1
 
