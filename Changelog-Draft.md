@@ -4,7 +4,7 @@ Last updated: 1.11.104 release
 
 # 1.20.1
 
-Last updated: https://github.com/SlimeKnights/TinkersConstruct/commit/c490edc026bc293e113c815832ffdf01dd2c2512
+Last updated: https://github.com/SlimeKnights/TinkersConstruct/commit/baada87bd489c7804b2c62f2cf94ba056d057f14
 
 ## Tools
 
@@ -126,8 +126,12 @@ Migrated many modifiers to JSON:
 
 ### Nicrosil
 
-* New compatibility alloy available from tin or chromium.
+* New compatibility alloy available from tin, nickel, or chromium.
   * Recipe will vary based on the presence of tin, chromium, and nickel.
+  * If both nickel and chromium are available, alloying both with some quartz gets nicrosil.
+  * Without chromium, diamond is substituted.
+  * Without nickel, tin is substituted to mirror metalborn.
+  * This is changed compared to the previous version which used iron instead of diamond.
 * On melee/ranged, it grants insatiable, boosting melee damage and power on consecutive hits.
 * On armor, it grants kinetic, turning taken hits into melee damage.
 * Both traits fit the idea of storing up power for later release.
