@@ -4,7 +4,7 @@ Last updated: 1.11.104 release
 
 # 1.20.1
 
-Last updated: https://github.com/SlimeKnights/TinkersConstruct/commit/b5dcbe97909bee53161bee9bb15a8871ba187ec2
+Last updated: https://github.com/SlimeKnights/TinkersConstruct/commit/a225b8e9f1750c2ecb3bb16ee2e97e721ccc8f78
 
 ## Tools
 
@@ -17,47 +17,143 @@ Last updated: https://github.com/SlimeKnights/TinkersConstruct/commit/b5dcbe9790
 * Fix thrown tools not updating their appearance when something changes on hit (#5584).
 * Fix longbows not rendering the broken override when firing broken tools.
 * Fix tools storing inventory out of order, causing some inconsistencies with modifiers such as bulk quiver.
-* Fix swapped recycling recipes on earth and sky staffs (#5634)
+* Fix swapped recycling recipes on earth and sky staffs (#5634).
+* Fix modifiable armor with 0 armor points showing a blank "When on ..." attributes section.
+* Fix waterlogged tables not updating properly (#5697).
 
-### Slimeskull
+### Slimesuit
 
 * Allow swapping skulls by crafting a skull item with the tool.
   * This notably conflicts with the recipe for recapitated/draconic, so applying recapitated/draconic on a slimeskull now requires an extra slimeball.
   * As part of skull updates, some skulls may have changed "materials". So you may need to swap to return to the desired type.
 * Piglin slimeskull now wiggle the ears as you walk.
 
-#### New Skulls
+#### More Slime
+
+* Slimesuit now supports using any slime instead of just enderslime.
+  * The recipe was changed to cost 1/4 of the slime as before, so 5/8/7/4 slimeballs for casting helmets/chestplate/legging/boots.
+* Additionally, all slimesuit pieces except slimelytra now start with 2 ability slots instead of 1.
+  * To compensate, slimesuit now has 2 less upgrade slots than it did before.
+* Slimes each have unique traits and different durability and overslime amounts. Additionally, the slime type acts as a repair material.
+  * Earthslime grants Overgrowth, restoring overslime over time.
+  * Skyslime grants Skyfall, reducing the effect of gravity.
+  * Ichor grants Godspeed, boosting your movement, attack, and mining speed.
+  * Enderslime grants Enderdodging, giving you a chance to entirely avoid attacks.
+  * Magma grants Fire Protection, reducing incoming fire damage and fire duration.
+  * Ender Pearls grant Magic Protection, reducing incoming magic damage and negative effect duration.
+  * Clay grants Self-Forming, boosting your armor.
+  * Honey grants Scrumptious, allowing you to eat your armor after taking damage.
+* Any slimesuits crafted before this update will be automatically migrated to Blood, which restores modifier slots to those before this update.
+  * You can swap the slime type on existing slimesuit pieces by casting the new desired slime onto it.
+  * Keep in mind your armor may need have some modifiers removed first to swap, since removing blood will cause it to lose 2 upgrade slots.
+
+#### New Slimeskulls
 
 * Added dragon slimeskull:
   * Crafted from enderslime on a dragon head.
   * Trait is dragonheart, which caps damage taken to `max_health - 2 * level` after armor.
   * Effectively means you cannot be one shot from mostly full health.
-* Added venombone slimeskull:
-  * Crafted from venom on a skeleton skull, before applying the slime.
-  * Trait is magic bones, which makes you immune to Venom I and apply it on your ranged attacks.
-  * Protects you from blazing bone projectiles!
-* Added blazing bone slimeskull:
-  * Crafted from blazing blood on a wither skeleton skull, before applying the slime.
-  * Trait is flaming bones, which makes you immune to Conductive I and apply it on your melee attacks.
-  * Protects you from blazing bone projectiles!
-* Added necronium slimeskull:
-  * Crafted from uranium (compat) on a wither skeleton skull, before applying the slime.
-  * Trait is decayed bones, which makes you immune to Wither I and apply it on your melee attacks.
-  * Protects you from blazing bone projectiles!
 * Added knightmetal slimeskull:
   * Crafted from a knightmetal fluid cannon (which is made from mob drops!)
   * Trait is spitting, which works just like staffs except uses the helmet keybind.
   * Will not get as strong as a staff, but doesn't require your hands.
 
-#### Skull Trait Rework
+#### Slimeskull Reworks
 
+* Skull types no longer boost armor and durability, instead just adding an extra repair material.
 * Zombie now grants resistance to undead (consecrated) instead of copying fire.
+* Husk now grant rebuff, which restores 50% of health loss on hit (after armor) in the form of regeneration.
 * Drowned now grant more air time underwater (respiration) instead of melee air stealing.
-* Wither skeletons now grant rebuff, which restores 50% of health loss on hit (after armor)
-* Spiders continue to grant boon of Sssss, boosting duration of positive effects. Now reduces effect of positive effects on removal instead of removing affected effects.
-* Cave spiders now grant balm of sssss, which reduces duration of all negative effects.
+* Wither skeletons now also make you immune to Wither I. 
 * Stray now grants slow bones, which both applies slowness to arrows and grants immunity from Slowness I.
-* Blaze now grants fireborn, which makes you immune to damage from being on fire and makes your melee and ranged attacks cause fire.
+* Spiders continue to grant boon of Sssss, boosting duration of positive effects. Now reduces effect of positive effects on removal instead of removing affected effects.
+* Cave spiders now grant balm of Sssss, which reduces duration of all negative effects.
+* Blaze now grants fireborn, which makes you immune to being set on fire and the conductive effect.
+* Zombified Piglins now grant vital protection, boosting defense when at low health.
+* Enderman now grants Warping, letting you teleport in the direction you look by holding the helmet key.
+
+#### Slimecage
+
+* New chestplate option for the slimesuit.
+* Crafted by pouring slime on a ribcage, which is crafted in the part builder using bone-like materials.
+* Starts with reach and a 75% unarmed attack damage multiplier (higher than any other armor!)
+* Materials grant repair options alongside slime, plus 2 levels of a trait to help with unarmed combat:
+  * Bone - Pierce: boosts unarmed damage and temporarily lowers the target's armor.
+  * Venombone - Antitoxin: boosts unarmed damage while poisoned.
+  * Necrotic Bone - Necrotic: causes critical hits to heal the player. Will want sharpness to make it effective.
+  * Blazing Bone - Conductive: target will temporarily take more damage from fire.
+  * Blaze - Scorching: deals bonus damage to targets that are on fire.
+* Additionally, there are two brand new materials:
+  * Horn:
+    * Crafted from Goat Horns in the part builder.
+    * Trait is Ram Attack: boosts unarmed damage while sprinting and plays a unique sound on sprint attacks.
+  * Jadeite:
+    * Crafted from casting emerald on blaze rods.
+    * Trait is Insatible: boosts melee damage on consecutive hits (manyullyn's previous trait).
+
+#### Slimeshell
+
+* Crafted from pouring slime on the new shell tool part in a basin. Shells are made from shell-like materals in the part builder.
+* Starts with Shell Storage, which grants 9 inventory slots.
+* Materials provide unique traits and repair options:
+  * Magnetite - Magnetic: attracts nearby items passively.
+  * Prismarine - Thorns II: chance to deal damage to attackers.
+  * Shulker - Shulker Box: adds an additional 6 inventory slots.
+  * Dragon Scale - Dragonfall: boosts critical hit damage and safe fall distance.
+  * Knightly (knightmetal shards) - Loyal: grants a large amount of protection for every empty armor slot.
+* Additionally, several new materials show up on slimeshells:
+  * Turtle:
+    * Crafted from turtle scutes.
+    * Trait is Turtle's Grace: boosts swim speed and respiration.
+  * Phantom:
+    * Crafted from phantom membranes.
+    * Trait is Skyfall: reduces effects of gravity.
+  * Kobald:
+    * Crafted from cobalt shards (from ichor geodes).
+    * Trait is Cobalamin: boosts attack speed, mining speed, and use item speed.
+* Existing slimeshells will be migrated to shulker, granting them 6 of the previous inventory slots. Additionally, the blood material will grant another 3, giving the full 18 slots of former slimeshells.
+    * For new slimeshells, you can achieve the same count using the rebalanced (trait) modifier.
+
+#### Slimeboots
+
+* Crafted from casting slime onto laces in a basin. Laces are a new tool part made using strings.
+* Starts with bouncy.
+* Lace traits grant extra repair material and unique traits:
+  * String - Step Up: increases step height letting you step up a full block.
+  * Leather - Snow Boots: allows walking on powder snow.
+  * Vine - Solar Powered: boots take less damage in sunlight.
+  * Skyslime Vine - Leaping: allows you to jump higher.
+  * Darkthread - Looting: boosts drops from mobs.
+  * Twisting Vine - Entwined: boosts movement speed at the cost of taking damage when taking off the boots.
+  * Weeping Vine - Soulspeed: move faster on soulsand.
+  * Jeweled Hide - Fortune: grants more drops from mined blocks.
+  * Enderslime Vine - Enderclearance: adds a chance to teleport attackers away.
+* Additionally, several new materials show up as laces:
+  * Cheese:
+     * Crafted from cheese ingots or blocks in a part builder. Cheese is created by casting milk into a basin or ingot cast.
+     * Trat is Savory: adds a chance to eat your boots when taking damage, removing a random effect.
+* Slimeboots crafted before this update will automatically be migrated to skyslime vine binding, keeping their leaping from before.
+* Rebalanced (trait) on most traits will grant an extra level as expected, but a few behave differently:
+  * Darkthread: second level grants an experience boost instead of more looting.
+  * Jeweled Hide: second level grants looting instead of more fortune.
+* Additionally, pants can no longer receive lucky. The additional looting and fortune levels were moved to laces.
+
+#### Slimelytra
+
+* Slimelytras still exist as a late game slimesuit option.
+* Support more slime types now like the rest of the slimesuit.
+* Do not get the extra ability slot the other types get, instead having 1 more upgrade slots then them.
+  * In total they lose 1 upgrade slot, but gain the slime trait.
+* Rebalanced now grants an extra copy of the slime trait, giving them up to 3 copies.
+* Can still be repaired by phantom in addition to the slime type.
+
+### Ancient Part Swapping
+
+* Tools can now swap parts by sacrificing another copy of the same tool.
+* The part swapped is based on the slot the sacrifice is placed in.
+* The sacrifice must have no crafted modifiers to do this. You can remove them using the modifier worktable.
+* Notably useful to swap materials on ancient tools, which lack craftable tool parts.
+   * On other tools, usually its better to recycle them in the part builder as this lets you preserve some of the other parts.
 
 ## Modifiers
 
@@ -79,6 +175,9 @@ Last updated: https://github.com/SlimeKnights/TinkersConstruct/commit/b5dcbe9790
 * Trim, dyed, and embellishment no longer show in modifier tooltips outside the tinker station.
 * Make dragonborn cost 5 scales instead of 10.
 * Make turtle shell swim speed bonus based on max level instead of total level, but also make it slightly larger.
+* Fortune and Lucky on armor now both grant +1 luck per level, for the sake of fishing luck of the sea.
+* Bouncy no longer bounces on falls less than your step height.
+* Tasty armor can now be eaten even when not hungry.
 * Fix bucketing not calling the new forge fluid vaporizing hook.
 * Fix bucketing modifier disparity with vanilla buckets when pouring on a replaceable block (#5597).
 * Fix glowing consuming the ammo or durability when it failed to place.
@@ -86,6 +185,9 @@ Last updated: https://github.com/SlimeKnights/TinkersConstruct/commit/b5dcbe9790
 * Fix being unable to break glows or fires on harvest or melee weapons. The logic was only supposed to affect left click staffs.
 * Fix overslime supporting modifier extraction, which was not functional.
 * Fix health not updating when unequipping revitalized armor.
+* Fix modifier renderers running multiple times, breaking their transparency.
+* Fix recipe for the necrotic modifier not using the wither bones tag.
+* Fix spitting draining the tool tank, unlike other fluid modifiers (#5682).
 
 ### Slimeball
 
@@ -97,48 +199,15 @@ Last updated: https://github.com/SlimeKnights/TinkersConstruct/commit/b5dcbe9790
   * Ichor: fire damage, fiery
   * Enderslime: magic damage, enderclearance
   * Magma: explosion damage, explosive
+* Essentially replaces the firebreath modifier from the reworked blaze slimeskull.
 
-### Migration to JSON
+### Banner
 
-Migrated many modifiers to JSON:
-
-* No configuration: harvest (from scythes and kamas), blocking, firestarter, and bucketing.
-  * Note blocking and bucketing have some configuration via other modules such as tool stats.
-* Autosmelt: new autosmelt module allows configuring the chance of extra drops on fiery.
-* Shears:
-  * Shears module allows configuring the base value, plus multipliers on expanded and higher levels of shears.
-  * Shears and silky shears both support higher levels for AOE instead of needing a separate modifier.
-  * Silky AOE shears is now deprecated, as 2 levels of silky shears recreates the same thing.
-* Expanded, multishot, fireprimer, and reflecting: all make use of the volatile int module with new keys.
-  * Fireprimer now works the same as expanded, meaning it expands other modifiers on flint and brick such as tilling.
-* Sweeping edge: allows configuring the percentage of damage added per level.
-* Nearsighted and farsighted: FOV module allows configuring the amount increased or decreased per level.
-* Soulspeed: dedicated module is effectively a copy of the constant enchantment module, expect show a tooltip of the current effect.
-* Tanned: uses the new tool damage range module.
-* Flinging, springing, boning, and warping: uses new modules to control force and drawtime multipliers plus other stats:
-  * Flinging and springing use sling leap, which also contains some extra height configuration. Requires the drill attack modifier tag to support that behavior.
-  * Bonking uses sling knockback.
-  * Warping uses sling teleport.
-* Flamewake: supports setting the radius scaling.
-* Tasty: edible module allows configuring durability usage, counter chance, and the representative item (for diet).
-  * Additionally, added tool stats for configuring the amount of hunger and saturation restored.
-* Fluid modifiers: all use the tool stat module for configuring capacity per level.
-  * Slurping: allows configuring the slurp duration and the effect strength.
-  * Splashing: allows configuring the effect strength.
-  * Spitting: allows configuring the shots per level. Effect strength uses power.
-* Solar powered: uses existing formula modules for high configuration.
-* Cosmetic modifiers:
-  * Trim, dyed, and embellishment all use new dedicated modules for their function.
-  * Embellishment notably allows a tool to have multiple embellishments using the swappable modifier recipe.
-  * For recipes, dyed and trim are still hardcoded as otherwise you just get a recipe conflict.
-  * In armor models, can notably specify alternatives to these modifiers.
-* Necrotic: migrated as necrotic (using lifesteal module) and restore (using lost health module). Both modifiers can configure durability usage and restore percentage.
-* Experienced: removed hardcoding of experience boost to modifier ID. Now uses volatile float module to set that amount.
-* Boon of Sssss: uses the positive effect duration attribute and the new `tconstruct:reduce_effect_on_unequip` module.
-* Migrated decay to JSON, using new `tconstruct:tool_usage_mob_effect` module with previous effect modules.
-* Migrated magnetic to JSON, using `tconstruct:tool_usage_mob_effect` and some new data keys.
-* Migrated enderference to JSON; most of its unique code was moved to the effect so its just a standard effect module plus data key now.
-* Migrated revenge to JSON, using the new `tconstruct:clear_effect_on_unequip`.
+* New cosmetic plate shield modifier crafted using a banner.
+* Will copy the banner patterns to the shield.
+* Should support all modded banner patterns that support shields.
+* Not currently supported on travelers shields due to the different shape.
+* Shields without banners may look slightly different as part of rotating the banner to show on front.
 
 ### Enderference
 
@@ -160,7 +229,9 @@ Currently, plate and travelers have a little bit too much overlap when it comes 
   * See Jeweled Hide for the harvest replacement.
   * For migration, the material will still exist on 1.20, just be hidden and uncraftable.
 * Slotless defense slot:
-  * Using armor trim on armor or shield will grant it +1 defense slot alongside the cosmetic.
+  * Using armor trim on armor will grant it +1 defense slot alongside the cosmetic.
+    * Notably does not work on shields, so they now have fewer defense slots  than their counterpart.
+    * On the slimesuit, armor trim will instead grant a second copy of the slime trait.
   * This modifier also now works on shields and travelers goggles. It was chosen to not work on current ancient tools.
   * This change gives plate a needed boost to make better-than-vanilla protection possible pre-end.
   * This also means that travelers gear in this update has a net gain of 0 defense slots (lost 1 from ancient hide, gained one from trimmed).
@@ -170,6 +241,7 @@ Currently, plate and travelers have a little bit too much overlap when it comes 
 * Added turtle as a new maille material, granting turtle shell as its trait.
 * Trigger momentum upon throwing tools.
 * Allow crafting pig iron bows. Tasty trait will eat as you pull back the bow.
+* Allow crafting cheese bowstrings. Savory trait will eat as you pull back the bow, removing a random effect.
 * Valiant (knightmetal) tweaks:
   * Now based on the mobs "armor coverage", giving it better support for mobs with less equipment.
   * On melee, does 1.6 damage per level instead of 2.0.
@@ -186,6 +258,9 @@ Currently, plate and travelers have a little bit too much overlap when it comes 
   * Reusable enderporting is not removed after teleporting.
   * Smashing and explosive remain incompatible with reclaim.
 * Tweaked decay (necronium): now grants a flat time duration instead of random duration.
+* Shulker now provides 2 material per shell instead of 1, increasing output of arrows heads and maille.
+* Slime-adjacent materials that do not provide overslime will now still be marked as "overslime friend". This allows materials such as skyslime vine or ichorskin to use overslime without debuffs.
+* Disallow melting the ancient tool material into ancient debris, to prevent the fluid from being too easily obtained.
 * Fix enderference bows causing ballista tools to be deleted.
 * Fix insatiable, Olympic, and necrotic all applying even when blocking with a shield.
 * Fix insatiable showing its power tooltip on javelins (which do not use power).
@@ -193,6 +268,7 @@ Currently, plate and travelers have a little bit too much overlap when it comes 
 * Fix enderporting damaging fishing rods on cast instead of on teleport.
 * Fix pierce and impact damage not being marked as melee damage for spilling or splashing.
 * Fix depth protection sometimes showing "+0%" in the tooltip.
+* Fix smashing dupe on glass shurikens filled with damaging fluids when the fluid kills an enemy (#5687).
 
 ### Knightslime
 
@@ -266,19 +342,27 @@ Additionally, pewter's stats were just wrong compared to the design docs, so ret
 * Added redstone to the fluid cannon recipe, mirroring dispensers and as a hint for how it works.
 * Allow fluid cannons to harvest berry bushes using liquid ender and kamas or scythes. Previously did not work as its harvest type (interaction) requires a player.
 * Fluid projectiles are now slowed down underwater.
+* Ducts now expose a filtered view of the multitank instead of the full tank, ensuring more reasonable behavior with pipes that support accessing all tank indices.
 * Fix wrong inside texture on scorched fluid cannons.
 * Fix tinker tank not being on the blacklist for melting pans.
+* Fix being unable to hang lanterns (#5654).
+* Fix soul glass being washed away by water (#5667).
 
 ### Knightmetal Fluid Cannon
 
 * End variant of fluid cannon crafted from knightmetal and shulker shells.
 * Fires at a higher velocity, and has more capacity.
+* Spiky to the touch like knightmetal blocks.
 
 ## World
 
 * Armored slimes now report 100% armor coverage when wearing their helmet.
 * Remove recipe for crafting magma cream from tinkers slime. Decided magma is specifically earthslime.
+* Reduce cooking time for knightmetal shards in furnaces to more closely match Twilight Forest armor clusters.
+* Tag enderbark roots and saplings to work with Create (#5671).
 * Fix swapped earth and sky geode crystal blocks in slime spawning tags.
+* Fix enderslime saplings not growing.
+* Fix slimes drowning in liquid slime.
 
 ## Documentation
 
@@ -288,17 +372,44 @@ Additionally, pewter's stats were just wrong compared to the design docs, so ret
 * Renamed "Recurrent Projection" modifier to "Recurrent" as its not protection.
 * Correct whitestone description in encyclopedia.
 * Improve accuracy of description of strength modifier.
+* Added flavor and modifier description to the "overslime friend" trait, since that is now available on more tools.
+* Update slimeskull and slimesuit sections with info on new slimesuit behaviors.
+* Fix netherite tier advancement being granted on non-harvest tools.
+
+### Renames
+
+* Rename "Shulker Shell" material to just "Shulker".
+* Rename "Slimeskull" stat type to simply "Skull".
+* Rename "Withered" modifier to "Withered Bones".
+
+### Online Books
+
+* Added HTML online books, thanks to a big effort from @paypur.
+* Allows navigating the books using buttons, selecting the text, and even includes some tooltip support.
+* Does not display animations still, but is notably better than the images.
+* Will still provide the classic image books on our website since they work better on mobile devices.
+* Custom book pages will need to implement `toHtml` to get proper export behavior. See our page types for examples.
 
 ### JEI
 
-* Show the amount restored in the overslime recipe (#5645)
+* Show the amount restored in the overslime recipe (#5645).
+* Tools tagged as "single part" now use the first material for their subtype interpreter instead of all materials.
 * Fix recipes with both needed and value set above 1 showing unexpected stack sizes in JEI.
+* Fix composite recipes with "any variant" as the input and a variant as the output showing the recipe crafting the output into itself (this is not a valid recipe) (#5652).
+* Fix hidden tool materials not supporting some recipe lookup options.
+* Fix mods that use Registrate to create a fluid with no bucket breaking our entire JEI plugin. See https://github.com/tterrag1098/Registrate/issues/69 for more info.
 
 ## Textures
 
 * Improve texture of steel blocks using the now unused texture from knightslime.
 * Change cinderslime palette to include more orange.
 * Create new textures for cinderslime ingots and nuggets. These textures were originally meant for knightslime before its visual overhaul.
+* Improve palettes for slime materials. Mainly used on the slimesuit, which should be more faithful to slimeballs now.
+* Piggybackpack now uses separate icons for each level instead of using the icons sheet.
+* Skull textures on slimeskulls no longer have a purple tint. The tint is still applied to the armor model.
+* Enderman slimeskull now has white eyes to show the armor model tint better.
+* Improve textures for necrotic and severing modifiers.
+* Fix fiery not having its fallbacks set, affecting addons that used the texture generation command.
 
 ## Technical
 
@@ -316,6 +427,7 @@ Additionally, pewter's stats were just wrong compared to the design docs, so ret
 * Status effects from various modifiers and fluids now set the effect source to the relevant entity.
 * Improve stability of offhand attribute fetching. Prevents issues with attacking within the same tick as swapping items.
 * Optimize default implementation of the inventory modifier hook.
+* Catch and log more errors in various packets.
 * Fix `finishHarvest` being called with too many blocks when a block is failed to be removed.
 * Fix a few cases where armor modifier hooks are called on armor in the wrong slots.
 * Fix some custom entity tags being in the wrong namespace (`forge` instead of `tconstruct`).
@@ -323,17 +435,34 @@ Additionally, pewter's stats were just wrong compared to the design docs, so ret
 
 ### Books
 
+* Material sections now support taking a list of material sources to make a single index for multiple different material lists. See the slimesuit materials for an example.
+* Material sections now support adding a title suffix to all materials, useful to disambiguate a single material showing up twice when using the above feature.
 * Fix certain line lengths of bullet points (e.g. on modifier or tool pages) causing a double line break.
 * Fix modifier pages showing recipes where no tool matches the filter.
+* Fix leather page showing confusing recipes from cleaning leather variants (used by curiass).
+
+### Commands
+
+* Added new set durability command to change the durability on a tinker tool.
+* Fix the stat override command improperly handling partial values.
 
 ### JSON
 
-* Added chance fields to severing recipe JSON. Replaces the previous tag for "rare mobs".
-* Added new tags for bypassing various types of durability reducing modifiers.
 * Blunted now properly works on melee weapons, though no current plans to allow that combination. Could use the module to recreate sponge from 1.12.
 * Tool "has modifier predicate" now properly sums all matching modifier levels if multiple match a tag or complex predicate.
   * For efficiency, has a quick exit if the range matches all levels or just 0 (absent).
 * Added `tconstruct:fixed_material_swapping` and `tconstruct:part_swapping_override` recipes to allow overriding part swapping behavior beyond the tool definition.
+* Added `has_hook` tool predicate to check if a tool overrides the given tool hook.
+* Error messages on parsing material stats will now include the material being parsed.
+* Invalid modifier formulas will now fail to parse in JSON instead of crashing at runtime.
+* Stats in JSON can now use other stat types such as block stats instead of being limited to "custom stat".
+* Fix tools adding using Json Things not supporting stack sizes like Daggers.
+
+#### Recipes
+
+* Added chance fields to severing recipe JSON. Replaces the previous tag for "rare mobs".
+* Added `consumed_offset` cast purpose to tool casting recipes, which will cause the extra material to set the first material and the fluid the second. Used to treat the consumed cast as the material.
+* Material fluid recipe has a new boolean `hide_in_book` to exclude the recipe from the book.
 
 #### Tags
 
@@ -341,6 +470,9 @@ Additionally, pewter's stats were just wrong compared to the design docs, so ret
 * Tag bobber under `forge:bobber` (#5632)
 * Added `forge:tridents` entity tag for both thrown tridents and our thrown tool.
 * Added `tconstruct:modifiable/ranged/power`, `tconstruct:modifiable/ranged/bounce`, and `tconstruct:modifiable/ranged/quick_charge` as new tags controlling the respective modifier. Allows giving a tool access to them without making it a bow or staff.
+* Added new tags for bypassing various types of durability reducing modifiers.
+* Added `tconstruct:show_hand` item tag which forces the hand to render even when holding an item. Will potentially be used for a future tool concept.
+* Deprecate `tconstruct:modifiable/embellishment/slime` since we no longer use slime embellishments.
 
 #### Modifier Modules
 
@@ -350,18 +482,51 @@ Additionally, pewter's stats were just wrong compared to the design docs, so ret
 * Added flat damage reduction to reduce damage either before or after armor. Used in warded and dragonheart.
 * Added the "show interaction source" module to show interaction sources on right click related modules.
   * Separated out of many modules to avoid it showing twice when a modifier has multiple types of interaction.
+* Added `tconstruct:block_item_provider` so a modifier can consume durability to provide a block. Used by glowing notable.
+* Added `tconstruct:energy_as_capacity` module to allow the capacity modules to interact with Forge energy on the tool.
+* Added `tconstruct:fluid_as_capacity` module to allow capacity modules to interact with the tool's fluid tank.
+* Added `tconstruct:fluid_predicate_as_capacity` module to allow drain only access to a tag or other set of fluids on the tool's tank.
+* Added `tconstruct:fireball` module:
+  * Works a lot like the previous firebreath modifier, but can be used on held or helmets.
+  * Can specify the type of ammo consumed along with its effects and damage multiplier.
+* Durability shield module now supports specifying how much capacity is lost per durability.
+* Tool circle and sweep modules now support changing the multiplier on expanded (#5638).
+* Looting and enchantment modules now support using a leveling int instead of just flat ints.
+* The conditional stat module will now log an error if created with a stat that does not support the hook. In future versions, this will cause the modifier to error. This is done to help mod authors catch unsupported stats early instead of not realizing it until runtime.
+* Fix modify damage hook sometimes running with 0 damage.
+* Fix set stat module storing unsupported stats on tools.
+* Deprecate for removal the level range condition on the modifier trait module as it did not behave in a reasonable manner when multiple copies of the modifier are added.
+
+##### Mob Effect Module
+
+* Allow setting `curative_items`:
+  * If unset, will use default curative items.
+  * If set to an empty list, will clear the curative items.
+  * Can be set to a list of items to override the curative item list.
 * Split mob effect module into a few parts:
   * `tconstruct:weapon_mob_effect` for applying effects on melee or ranged.
   * `tconstruct:counter_mob_effect` for applying effects on counter when attacked. Can also be swapped to target yourself instead of the attacker.
   * `tconstruct:tool_usage_mob_effect`: new module for applying mob effects to yourself on tool usage, such as for magnetic.
   * `tconstruct:mob_effect` sticks around for legacy behavior, for removal in 1.21.
-* Added `tconstruct:block_item_provider` so a modifier can consume durability to provide a block. Used by glowing notable.
-* Added `tconstruct:energy_as_capacity` module to allow the capacity modules to interact with Forge energy on the tool.
-* Added `tconstruct:fireball` module:
-  * Works a lot like the previous firebreath modifier, but can be used on held or helmets.
-  * Can specify the type of ammo consumed along with its effects and damage multiplier.
-* Durability shield module now supports specifying how much capacity is lost per durability.
-* Tool circle and sweep modules now support changing the multiplier on expanded.
+
+##### Edible Module
+
+* New module allowing creating modifiers like tasty, used for savory and scrumptious.
+* To use, use the modifier trait modifier to grant relevant tools the internal `tconstruct:edible` modifier trait.
+* The `tconstruct:edible_consume_durability` module will remove tool durability.
+* The `tconstruct:edible_representative_item` module will add a representative item to eating the tool, used by Diet and the particles.
+* The `tconstruct:edible_cure_effects` module will cure effects using an item like a milk bucket.
+* The `tconstruct:edible_cure_random_effect` will cure a random milk-curable effect from the item.
+* The `tconstruct:edible_remove_effect` will remove a specific effect.
+* The `tconstruct:edible_mob_effect` module allows granting a potion effect when the tool is eaten.
+* The `tconstruct:hunger` tool stat will control how much hunger is restored.
+* The `tconstruct:saturation` tool stat will control how much saturation that hunger is applied at.
+* The `tconstruct:eat_duration` tool stat controls how long it takes to eat held tools.
+
+##### Tool Name
+
+* Tool name hook is now composable, allowing missing a base item name and a material name.
+* Added `tconstruct:custom_material_name`, allowing the item name to change based on a material. Used by most of the slimesuits so we get names like "Slimeskull", "Honeyskull", and "Enderskull".
 
 #### Variable
 
@@ -371,7 +536,54 @@ Additionally, pewter's stats were just wrong compared to the design docs, so ret
   * Matches when the variable is between the given values.
   * Support open, closed, right open, and left open matches.
   * Supports tools, entities, and block states.
+* Added `tconstruct:player_stat` to fetch player stats. Only works on serverside modifiers.
+* Added variables for using a tool's fluid amount and capacity.
 * Fix sky light in light level variables not being corrected for time of day.
+
+#### Modifiers Migrated to JSON
+
+Migrated many modifiers to JSON:
+
+* No configuration: harvest (from scythes and kamas), blocking, firestarter, and bucketing.
+  * Note blocking and bucketing have some configuration via other modules such as tool stats.
+* Autosmelt: new autosmelt module allows configuring the chance of extra drops on fiery.
+* Shears:
+  * Shears module allows configuring the base value, plus multipliers on expanded and higher levels of shears.
+  * Shears and silky shears both support higher levels for AOE instead of needing a separate modifier.
+  * Silky AOE shears is now deprecated, as 2 levels of silky shears recreates the same thing.
+* Expanded, multishot, fireprimer, and reflecting: all make use of the volatile int module with new keys.
+  * Fireprimer now works the same as expanded, meaning it expands other modifiers on flint and brick such as tilling.
+* Sweeping edge: allows configuring the percentage of damage added per level.
+* Nearsighted and farsighted: FOV module allows configuring the amount increased or decreased per level.
+* Soulspeed: dedicated module is effectively a copy of the constant enchantment module, expect show a tooltip of the current effect.
+* Tanned: uses the new tool damage range module.
+* Flinging, springing, boning, and warping: uses new modules to control force and drawtime multipliers plus other stats:
+  * Flinging and springing use sling leap, which also contains some extra height configuration. Requires the drill attack modifier tag to support that behavior.
+  * Bonking uses sling knockback.
+  * Warping uses sling teleport.
+* Flamewake: supports setting the radius scaling.
+* Tasty: edible module allows configuring durability usage, counter chance, and the representative item (for diet).
+  * Additionally, added tool stats for configuring the amount of hunger and saturation restored.
+* Fluid modifiers: all use the tool stat module for configuring capacity per level.
+  * Slurping: allows configuring the slurp duration and the effect strength.
+  * Splashing: allows configuring the effect strength.
+  * Spitting: allows configuring the shots per level. Effect strength uses power.
+* Solar powered: uses existing formula modules for high configuration.
+* Cosmetic modifiers:
+  * Trim, dyed, and embellishment all use new dedicated modules for their function.
+  * Embellishment notably allows a tool to have multiple embellishments using the swappable modifier recipe.
+  * For recipes, dyed and trim are still hardcoded as otherwise you just get a recipe conflict.
+  * In armor models, can notably specify alternatives to these modifiers.
+* Necrotic: migrated as necrotic (using lifesteal module) and restore (using lost health module). Both modifiers can configure durability usage and restore percentage.
+* Experienced: removed hardcoding of experience boost to modifier ID. Now uses volatile float module to set that amount.
+* Boon of Sssss: uses the positive effect duration attribute and the new `tconstruct:reduce_effect_on_unequip` module.
+* Migrated decay to JSON, using new `tconstruct:tool_usage_mob_effect` module with previous effect modules.
+* Migrated magnetic to JSON, using `tconstruct:tool_usage_mob_effect` and some new data keys.
+* Migrated enderference to JSON; most of its unique code was moved to the effect so its just a standard effect module plus data key now.
+* Migrated revenge to JSON, using the new `tconstruct:clear_effect_on_unequip`.
+* Migrated enderdodging to JSON, using the new `tconstruct:teleport_dodge` module.
+
+The methods to register modifiers in Java have all been marked as deprecated to encourage addon authors to migrate their modifiers to JSON given that provides the majority of our modifier configuration. The exact update that removes these methods is undetermined, but will likely not be until 26.x at least to give addon authors time to migrate.
 
 ### API
 
@@ -397,6 +609,7 @@ Additionally, pewter's stats were just wrong compared to the design docs, so ret
 
 * Added new system for modifier models.
   * Core difference is instead of using existence of modifier textures, tools can specify 1 or more modifier model maps that specify the models for each modifier. These JSON support merging across datapacks.
+  * JSON are located in `assets/<domain>/tinkering/modifiers/sprites`.
   * This notably means you can have a modifier have different appearances on different tools.
   * This also makes it easier to reuse textures for modifiers.
   * Supports constant models, which will show on any tool regardless of crafted modifiers. Replaces forced modifiers in the model JSON, along with the "show traits" boolean.
@@ -426,9 +639,14 @@ Last updated: https://github.com/SlimeKnights/TinkersConstruct/commit/451172af93
 
 ## Tools
 
+* In the tool part listing on the tooltip, stats are now scaled like how they are scaled on the tool.
+* Improve crossbow transforms in first and third person (#5657)
 * Fix daggers not being stackable.
 * Fix Tinkers' Anvil resetting names set by vanilla Anvil on any modification.
 * Fix battlesign using dagger modifier textures.
+* Fix the circle tool attack hitting more mobs than it should (#5662).
+* Fix the haste modifier boosting mining speed on melting pans twice.
+* Fix piercing arrows running modifiers even if the piercing limit was exceeded.
 
 ## Misc
 
