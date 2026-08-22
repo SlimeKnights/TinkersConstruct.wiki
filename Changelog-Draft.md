@@ -1,6 +1,37 @@
 # Mantle
 
-Last updated: 1.11.104 release
+Last updated: https://github.com/SlimeKnights/Mantle/commit/8f1d40e8b3a7735aedf135a78728e1d3a33050a1
+
+## Utility
+
+* Work around issues with swapping hands and attacking too close together.
+* Make offhand attribute fetching more stable by not mutating attributes on the player.
+* Added `CombatHelper#isAttackable`, which is the start of melee attack logic.
+* Added damage source parameter to `CombatHelper#attack`.
+* Ensure blend is enabled for offhand cooldown attack indicator.
+* Update `InventoryBlock#use` to better mirror `ChestBlock`/`AbstractFurnaceBlock`.
+* Made `ModuleScreen#handleMouseReleased` called regardless of the mouse location
+  * Allows handling releasing in a click and drag which is the main usage of that hook.
+  * Fixed scrollbar release being called from a too large area which caused it to be called outside the module below or to the right often.
+* Fix fluid renderer not properly applying block and sky light.
+
+### Error handling
+
+* Catch and log exceptions from failed multi-recipe expansion in `RecipeHelper#getJEIRecipes`. This should cause exceptions to skip adding recipes over making the whole plugin fail.
+* Improve logging for packet encoder exceptions in network wrapper.
+* Improve exception message for logging recipe serializer errors.
+
+## Loadable
+
+* Add "while parsing" debug info to legacy loadable.
+* Relocated `Loadables#RESOURCE_LOCATION` to `ResourceLocationLoadable#DEFAULT` to prevent a potential class loading deadlock.
+
+## Book
+
+* In book export commands, add new namespace option to export all books under a single namespace.
+* Add command to export books to HTML for use on GitHub pages site (thanks @paypur)
+* Mantle book pages will handle exporting, but mods adding custom pages may need to implement the HTML export.
+* Html utilities under `slimeknights.mantle.util.html` are no longer marked unstable as part of this.
 
 # 1.20.1
 
