@@ -4,7 +4,7 @@ Last updated: 1.11.104 release
 
 # 1.20.1
 
-Last updated: https://github.com/SlimeKnights/TinkersConstruct/commit/a225b8e9f1750c2ecb3bb16ee2e97e721ccc8f78
+Last updated: https://github.com/SlimeKnights/TinkersConstruct/commit/680cd90d768d078123b98db0782f4a8a6e890271
 
 ## Tools
 
@@ -13,6 +13,7 @@ Last updated: https://github.com/SlimeKnights/TinkersConstruct/commit/a225b8e9f1
 * Allow dyeing plate armor, which changes the color of the maille.
 * On tools with 2 heads that have distinct durability values, repair now uses the largest instead of the first.
 * Remove the nose guard on slimeskull helmets, so we can see more of the skull.
+* If a tool is destroyed in world (e.g. by cactus or lava), it will now drop all contained items. For example, a bow with quiver will drop all its arrows when destroyed, or a slimeshell will drop its contained items.
 * Fix missing material textures for cast fishing rod reel (#5591).
 * Fix thrown tools not updating their appearance when something changes on hit (#5584).
 * Fix longbows not rendering the broken override when firing broken tools.
@@ -178,6 +179,7 @@ Last updated: https://github.com/SlimeKnights/TinkersConstruct/commit/a225b8e9f1
 * Fortune and Lucky on armor now both grant +1 luck per level, for the sake of fishing luck of the sea.
 * Bouncy no longer bounces on falls less than your step height.
 * Tasty armor can now be eaten even when not hungry.
+* Tasty tools now show hunger and saturation in their tooltip.
 * Fix bucketing not calling the new forge fluid vaporizing hook.
 * Fix bucketing modifier disparity with vanilla buckets when pouring on a replaceable block (#5597).
 * Fix glowing consuming the ammo or durability when it failed to place.
@@ -188,6 +190,7 @@ Last updated: https://github.com/SlimeKnights/TinkersConstruct/commit/a225b8e9f1
 * Fix modifier renderers running multiple times, breaking their transparency.
 * Fix recipe for the necrotic modifier not using the wither bones tag.
 * Fix spitting draining the tool tank, unlike other fluid modifiers (#5682).
+* Fix indirect kills (e.g. TNT explosions) triggering tool loot abilities such as Severing (PR #5708, issue #5699).
 
 ### Slimeball
 
@@ -374,6 +377,7 @@ Additionally, pewter's stats were just wrong compared to the design docs, so ret
 * Improve accuracy of description of strength modifier.
 * Added flavor and modifier description to the "overslime friend" trait, since that is now available on more tools.
 * Update slimeskull and slimesuit sections with info on new slimesuit behaviors.
+* Added some tips to Mighty Smelting about how to use protection modifiers.
 * Fix netherite tier advancement being granted on non-harvest tools.
 
 ### Renames
@@ -381,6 +385,14 @@ Additionally, pewter's stats were just wrong compared to the design docs, so ret
 * Rename "Shulker Shell" material to just "Shulker".
 * Rename "Slimeskull" stat type to simply "Skull".
 * Rename "Withered" modifier to "Withered Bones".
+
+### Translations
+
+* Added Classical Chinese translation (thanks @BeiDou114514 and @UltrioG, PR #5624)
+* Updated Russian Translation (thanks @deaddiesel, PR #5615)
+* Updated Simplified Chinese (thanks @Don-Trueno and @yzy32767, PR #5644)
+* Updated Japanese Translation (thanks @kju8, PR #656)
+* Updated Ukrainian Translation (thanks @Tenwoc, PR #5676)
 
 ### Online Books
 
@@ -409,6 +421,8 @@ Additionally, pewter's stats were just wrong compared to the design docs, so ret
 * Skull textures on slimeskulls no longer have a purple tint. The tint is still applied to the armor model.
 * Enderman slimeskull now has white eyes to show the armor model tint better.
 * Improve textures for necrotic and severing modifiers.
+* Add many new modifier textures for plate armor, longbows, and fishing rods from [Fresh Tinker Grain](https://modrinth.com/resourcepack/fresh_tinker_grain) (thanks to @CreepingCreeper and wearespeedcome/Frozen_Ender, PR #5705)
+* Improve armor reinforcement textures (thanks @Zen9890, PR #5226).
 * Fix fiery not having its fallbacks set, affecting addons that used the texture generation command.
 
 ## Technical
@@ -492,10 +506,13 @@ Additionally, pewter's stats were just wrong compared to the design docs, so ret
 * Durability shield module now supports specifying how much capacity is lost per durability.
 * Tool circle and sweep modules now support changing the multiplier on expanded (#5638).
 * Looting and enchantment modules now support using a leveling int instead of just flat ints.
-* The conditional stat module will now log an error if created with a stat that does not support the hook. In future versions, this will cause the modifier to error. This is done to help mod authors catch unsupported stats early instead of not realizing it until runtime.
 * Fix modify damage hook sometimes running with 0 damage.
 * Fix set stat module storing unsupported stats on tools.
 * Deprecate for removal the level range condition on the modifier trait module as it did not behave in a reasonable manner when multiple copies of the modifier are added.
+* The conditional stat module will now log an error if created with a stat that does not support the hook. In future versions, this will cause the modifier to error. This is done to help mod authors catch unsupported stats early instead of not realizing it until runtime.
+  * Use `ToolStats#markConditional` to mark an existing stat as supporting conditionals. Discouraged to call on another mod's tool stats.
+  * Alternatively, use `ToolStat#registerConditional` to mark it and register it at the same time.
+  * Use `ToolStat#CONDITIONAL_LOADER` to parse tool stats that support conditionals.
 
 ##### Mob Effect Module
 
@@ -522,6 +539,7 @@ Additionally, pewter's stats were just wrong compared to the design docs, so ret
 * The `tconstruct:hunger` tool stat will control how much hunger is restored.
 * The `tconstruct:saturation` tool stat will control how much saturation that hunger is applied at.
 * The `tconstruct:eat_duration` tool stat controls how long it takes to eat held tools.
+* The `tconstruct:edible_counter_chance` tool stat controls the chance of armor being eaten upon taking damage.
 
 ##### Tool Name
 
