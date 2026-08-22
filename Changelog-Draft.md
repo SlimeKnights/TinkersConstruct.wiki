@@ -4,7 +4,7 @@ Last updated: 1.11.104 release
 
 # 1.20.1
 
-Last updated: https://github.com/SlimeKnights/TinkersConstruct/commit/680cd90d768d078123b98db0782f4a8a6e890271
+Last updated: https://github.com/SlimeKnights/TinkersConstruct/commit/c022f09a40ce847d98649563516e4baa1a4e9377
 
 ## Tools
 
@@ -503,16 +503,17 @@ Additionally, pewter's stats were just wrong compared to the design docs, so ret
 * Added `tconstruct:fireball` module:
   * Works a lot like the previous firebreath modifier, but can be used on held or helmets.
   * Can specify the type of ammo consumed along with its effects and damage multiplier.
+* Added `tconstruct:stat_tooltip` to show a tool stat in the tooltip. Used by the new edible module to show hunger and saturation, and provides an example for how addons can show their new modifier stats in tooltips.
 * Durability shield module now supports specifying how much capacity is lost per durability.
 * Tool circle and sweep modules now support changing the multiplier on expanded (#5638).
 * Looting and enchantment modules now support using a leveling int instead of just flat ints.
-* Fix modify damage hook sometimes running with 0 damage.
-* Fix set stat module storing unsupported stats on tools.
-* Deprecate for removal the level range condition on the modifier trait module as it did not behave in a reasonable manner when multiple copies of the modifier are added.
 * The conditional stat module will now log an error if created with a stat that does not support the hook. In future versions, this will cause the modifier to error. This is done to help mod authors catch unsupported stats early instead of not realizing it until runtime.
   * Use `ToolStats#markConditional` to mark an existing stat as supporting conditionals. Discouraged to call on another mod's tool stats.
   * Alternatively, use `ToolStat#registerConditional` to mark it and register it at the same time.
   * Use `ToolStat#CONDITIONAL_LOADER` to parse tool stats that support conditionals.
+* Fix modify damage hook sometimes running with 0 damage.
+* Fix set stat module storing unsupported stats on tools.
+* Deprecate for removal the level range condition on the modifier trait module as it did not behave in a reasonable manner when multiple copies of the modifier are added.
 
 ##### Mob Effect Module
 
@@ -621,6 +622,7 @@ The methods to register modifiers in Java have all been marked as deprecated to 
 * `KeybindInteractModifierHook` now passes in the charge time and the active modifier to `stopInteract`, allowing you to run things closer to held interaction modifiers.
 * Helpers in `BowAmmoModifierHook` now support passing `ItemStack#EMPTY` for the bow stack to do an inventory search instead of the entity ammo hook for ammo location. Useful for non-arrow ammo.
 * Move cooldown helpers to `GeneralInteractionModifierHook`.
+* Added `IntegerToolStat` and `PercentToolStat`, two new variants of `FloatToolStat` with different tooltip formatting.
 * Fix wrong generics on `MaxArmorStatModule.Builder`, preventing usage of the parent methods (#5635)
 
 ### Modifier Models
