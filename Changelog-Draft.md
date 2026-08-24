@@ -1,19 +1,29 @@
 # Mantle
 
-Last updated: https://github.com/SlimeKnights/Mantle/commit/8f1d40e8b3a7735aedf135a78728e1d3a33050a1
+Last updated: https://github.com/SlimeKnights/Mantle/commit/ab9b68fc26d72b28f1595995c16084756b66d03a
 
 ## Utility
+
+* Made `ModuleScreen#handleMouseReleased` called regardless of the mouse location
+  * Allows handling releasing in a click and drag which is the main usage of that hook.
+  * Fixed scrollbar release being called from a too large area which caused it to be called outside the module below or to the right often.
+* Added a new alternative fallback fluid render type which better handles fog and block/sky light. Will be automatically used if the Mantle type is disabled.
+* Fix fluid renderer not properly applying block and sky light.
+
+### Combat
 
 * Work around issues with swapping hands and attacking too close together.
 * Make offhand attribute fetching more stable by not mutating attributes on the player.
 * Added `CombatHelper#isAttackable`, which is the start of melee attack logic.
 * Added damage source parameter to `CombatHelper#attack`.
 * Ensure blend is enabled for offhand cooldown attack indicator.
+
+### Blocks
+
 * Update `InventoryBlock#use` to better mirror `ChestBlock`/`AbstractFurnaceBlock`.
-* Made `ModuleScreen#handleMouseReleased` called regardless of the mouse location
-  * Allows handling releasing in a click and drag which is the main usage of that hook.
-  * Fixed scrollbar release being called from a too large area which caused it to be called outside the module below or to the right often.
-* Fix fluid renderer not properly applying block and sky light.
+* Improve stability and errors from `BaseContainerMenu#getTileEntityFromBuf`
+* Added `BlockEntityHelper#getLoaded` as a replacement for `BlockEntityHelper#get` (requiring way fewer lambdas).
+* Added `BlockEntityPacket` helper to more easily create packets that update a block entity on the client.
 
 ### Error handling
 
@@ -21,7 +31,7 @@ Last updated: https://github.com/SlimeKnights/Mantle/commit/8f1d40e8b3a7735aedf1
 * Improve logging for packet encoder exceptions in network wrapper.
 * Improve exception message for logging recipe serializer errors.
 
-## Loadable
+### Loadable
 
 * Add "while parsing" debug info to legacy loadable.
 * Relocated `Loadables#RESOURCE_LOCATION` to `ResourceLocationLoadable#DEFAULT` to prevent a potential class loading deadlock.
@@ -35,7 +45,7 @@ Last updated: https://github.com/SlimeKnights/Mantle/commit/8f1d40e8b3a7735aedf1
 
 # 1.20.1
 
-Last updated: https://github.com/SlimeKnights/TinkersConstruct/commit/c022f09a40ce847d98649563516e4baa1a4e9377
+Last updated: https://github.com/SlimeKnights/TinkersConstruct/commit/902e4b31f6cd7dce0ab78808fb6fd6120068ff16
 
 ## Tools
 
@@ -211,6 +221,8 @@ Last updated: https://github.com/SlimeKnights/TinkersConstruct/commit/c022f09a40
 * Bouncy no longer bounces on falls less than your step height.
 * Tasty armor can now be eaten even when not hungry.
 * Tasty tools now show hunger and saturation in their tooltip.
+* Allow monsters to use chestplate unarmed modifiers (#5701).
+* Fire primer now uses amethyst bronze instead of steel to craft.
 * Fix bucketing not calling the new forge fluid vaporizing hook.
 * Fix bucketing modifier disparity with vanilla buckets when pouring on a replaceable block (#5597).
 * Fix glowing consuming the ammo or durability when it failed to place.
@@ -410,6 +422,7 @@ Additionally, pewter's stats were just wrong compared to the design docs, so ret
 * Update slimeskull and slimesuit sections with info on new slimesuit behaviors.
 * Added some tips to Mighty Smelting about how to use protection modifiers.
 * Fix netherite tier advancement being granted on non-harvest tools.
+* Fix more typos.
 
 ### Renames
 
@@ -437,6 +450,9 @@ Additionally, pewter's stats were just wrong compared to the design docs, so ret
 
 * Show the amount restored in the overslime recipe (#5645).
 * Tools tagged as "single part" now use the first material for their subtype interpreter instead of all materials.
+* Improve recipe catalysts, showing modifiers and the crafting station in appropiate categories.
+* Added a set of config options to the common config which hide items from creative as an alternative to the JEI hiding configs. This should run into less issues with how JEI handles hiding items, but also will make the creative tabs emptier.
+* Modifier crafting recipes no longer show tools that already have that modifier as a trait unless it allows the level to be increased.
 * Fix recipes with both needed and value set above 1 showing unexpected stack sizes in JEI.
 * Fix composite recipes with "any variant" as the input and a variant as the output showing the recipe crafting the output into itself (this is not a valid recipe) (#5652).
 * Fix hidden tool materials not supporting some recipe lookup options.
@@ -517,6 +533,7 @@ Additionally, pewter's stats were just wrong compared to the design docs, so ret
 * Added `tconstruct:modifiable/ranged/power`, `tconstruct:modifiable/ranged/bounce`, and `tconstruct:modifiable/ranged/quick_charge` as new tags controlling the respective modifier. Allows giving a tool access to them without making it a bow or staff.
 * Added new tags for bypassing various types of durability reducing modifiers.
 * Added `tconstruct:show_hand` item tag which forces the hand to render even when holding an item. Will potentially be used for a future tool concept.
+* Added several modifier tags under `tconstruct:jei/` to add modifiers as catalysts to various JEI categories.
 * Deprecate `tconstruct:modifiable/embellishment/slime` since we no longer use slime embellishments.
 
 #### Modifier Modules
