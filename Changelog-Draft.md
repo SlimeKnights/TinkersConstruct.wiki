@@ -1,52 +1,10 @@
 # Mantle
 
-Last updated: https://github.com/SlimeKnights/Mantle/commit/ab9b68fc26d72b28f1595995c16084756b66d03a
-
-## Utility
-
-* Made `ModuleScreen#handleMouseReleased` called regardless of the mouse location
-  * Allows handling releasing in a click and drag which is the main usage of that hook.
-  * Fixed scrollbar release being called from a too large area which caused it to be called outside the module below or to the right often.
-* Added a new alternative fallback fluid render type which better handles fog and block/sky light. Will be automatically used if the Mantle type is disabled.
-* Make entity JEI ingredient helper support tags.
-* Fix fluid renderer not properly applying block and sky light.
-
-### Combat
-
-* Work around issues with swapping hands and attacking too close together.
-* Make offhand attribute fetching more stable by not mutating attributes on the player.
-* Added `CombatHelper#isAttackable`, which is the start of melee attack logic.
-* Added damage source parameter to `CombatHelper#attack`.
-* Ensure blend is enabled for offhand cooldown attack indicator.
-
-### Blocks
-
-* Update `InventoryBlock#use` to better mirror `ChestBlock`/`AbstractFurnaceBlock`.
-* Improve stability and errors from `BaseContainerMenu#getTileEntityFromBuf`
-* Added `BlockEntityHelper#getLoaded` as a replacement for `BlockEntityHelper#get` (requiring way fewer lambdas).
-* Added `BlockEntityPacket` helper to more easily create packets that update a block entity on the client.
-
-### Error handling
-
-* Catch and log exceptions from failed multi-recipe expansion in `RecipeHelper#getJEIRecipes`. This should cause exceptions to skip adding recipes over making the whole plugin fail.
-* Improve logging for packet encoder exceptions in network wrapper.
-* Improve exception message for logging recipe serializer errors.
-
-### Loadable
-
-* Add "while parsing" debug info to legacy loadable.
-* Relocated `Loadables#RESOURCE_LOCATION` to `ResourceLocationLoadable#DEFAULT` to prevent a potential class loading deadlock.
-
-## Book
-
-* In book export commands, add new namespace option to export all books under a single namespace.
-* Add command to export books to HTML for use on GitHub pages site (thanks @paypur)
-* Mantle book pages will handle exporting, but mods adding custom pages may need to implement the HTML export.
-* Html utilities under `slimeknights.mantle.util.html` are no longer marked unstable as part of this.
+Last updated: 1.11.115 release
 
 # 1.20.1
 
-Last updated: https://github.com/SlimeKnights/TinkersConstruct/commit/35555b1639483822c7829f900fc14d123403aa6d
+Last updated: https://github.com/SlimeKnights/TinkersConstruct/commit/b94b200732187d558e786c1e51ecf6f4d530c16d
 
 ## Tools
 
@@ -66,7 +24,8 @@ Last updated: https://github.com/SlimeKnights/TinkersConstruct/commit/35555b1639
 * Fix modifiable armor with 0 armor points showing a blank "When on ..." attributes section.
 * Fix waterlogged tables not updating properly (#5697).
 * Fix fake players causing unpredictable AOE mining (#5713).
-* Fix slimeskull armor model moving oddly from sneaking, moving the head, or being worn on mobs
+* Fix slimeskull armor model moving oddly from sneaking, moving the head, or being worn on mobs.
+* Fix fishing rods from `/give` not having their hook material set.
 
 ### Slimesuit
 
@@ -414,6 +373,7 @@ Finally, Knightmetal limb stats were moved to Knightslime after increasing accur
 * Fix being unable to hang lanterns (#5654).
 * Fix soul glass being washed away by water (#5667).
 * Fix smeltery fuel gauge ignorign other fuel tanks when the current one empties (thanks @ryancircelli, PR #5709, issue #4881)
+* Fix smeltery textured blocks not showing texture ID on advanced tooltips.
 
 ### Knightmetal Fluid Cannon
 
@@ -449,6 +409,21 @@ Finally, Knightmetal limb stats were moved to Knightslime after increasing accur
 * Fix name of powder snow (was powdered snow which just makes more sense)
 * Fix netherite tier advancement being granted on non-harvest tools.
 * Fix more typos.
+
+### Advancements
+
+* Improved logic to grant advancements from tinkers tools.
+* Now all handled via advancements, using `.mcfunctions` to grant the advancement if the trigger matches. While normally `.mcfunctions` are a little inefficient, these will at most be run once per world so seems fine.
+* Increase supported advancements:
+  * Make a crafting table (can use a crafting station)
+  * Make a stone pickaxe (can use any tinkers pick with stone harvest tier)
+  * Make an iron pickaxe (can use any tinkers pick with iron harvest tier)
+  * Make a netherite hoe (can use any tinkers tool with tilling and the netherite modifier)
+  * Make iron armor (can use any armor with iron plating)
+  * Make diamond armor (can use any armor with the diamond modifier)
+  * Make netherite armor (can use any armor with the netherite modifier)
+  * Walk on powder snow (can use any boots with snow walk)
+* Disabled telemetry on Tinkers advancements, as Mojang does not care who is earning them.
 
 ### Books
 
@@ -501,6 +476,7 @@ Finally, Knightmetal limb stats were moved to Knightslime after increasing accur
 * Fix hidden tool materials not supporting some recipe lookup options.
 * Fix mods that use Registrate to create a fluid with no bucket breaking our entire JEI plugin. See https://github.com/tterrag1098/Registrate/issues/69 for more info.
 * Fixed configs that hide ingredients hiding them from recipes by leveraging new JEI utilities. Also fixes slowdown caused by mods adding 1000+ fluids (#5290)
+* Fix custom ingredients not having unique UIDs compared to items.
 
 ## Textures
 
@@ -513,11 +489,12 @@ Finally, Knightmetal limb stats were moved to Knightslime after increasing accur
 * Skull textures on slimeskulls no longer have a purple tint. The tint is still applied to the armor model.
 * Enderman slimeskull now has white eyes to show the armor model tint better.
 * Improve textures for necrotic and severing modifiers (thanks @Niangao-YX).
-* Add many new modifier textures for plate armor, longbows, and fishing rods from [Fresh Tinker Grain](https://modrinth.com/resourcepack/fresh_tinker_grain) (thanks to @CreepingCreeper and wearespeedcome/Frozen_Ender, PR #5705)
+* Add many new modifier textures for armor, longbows, and fishing rods from [Fresh Tinker Grain](https://modrinth.com/resourcepack/fresh_tinker_grain) (thanks to @CreepingCreeper and wearespeedcome/Frozen_Ender, PR #5705)
 * Improve armor reinforcement textures (thanks @Zen9890, PR #5226).
 * Improve clay palette for slimesuit (thanks @RCXcrafter).
 * Improved "missing skull" slimeskull texture.
 * Fix fiery not having its fallbacks set, affecting addons that used the texture generation command.
+* Remove many duplicate modifier textures, levering the modifier map system to reuse them from other tools. You can override the modifier maps if you were using unique textures.
 
 ## Technical
 
@@ -595,11 +572,13 @@ Finally, Knightmetal limb stats were moved to Knightslime after increasing accur
 * Allow adding `tconstruct:empty` to modifier tags, for the sake of durability modifier tags (which use empty to mean "tool itself").
 * Tag bobber under `forge:bobber` (#5632)
 * Added `forge:tridents` entity tag for both thrown tridents and our thrown tool.
+* Added `tconstruct:melting/blacklist` tag to prevent melting on a mob. Previously this was handled through a different tag that led to some unexpected behavior.
 * Added `tconstruct:modifiable/ranged/power`, `tconstruct:modifiable/ranged/bounce`, and `tconstruct:modifiable/ranged/quick_charge` as new tags controlling the respective modifier. Allows giving a tool access to them without making it a bow or staff.
 * Added new tags for bypassing various types of durability reducing modifiers.
 * Added `tconstruct:show_hand` item tag which forces the hand to render even when holding an item. Will potentially be used for a future tool concept.
 * Added several modifier tags under `tconstruct:jei/` to add modifiers as catalysts to various JEI categories.
 * Added `tconstruct:shiny` material tag to make the tool part and tool using it show the enchantment glint. Will not work on blocks placed in world without support added by the mod implementing the block.
+* Switch many melting recipes to using either tags under `tconstruct:meltable/` or using common `forge:` tags.
 * Deprecate `tconstruct:modifiable/embellishment/slime` since we no longer use slime embellishments.
 
 #### Modifier Modules
