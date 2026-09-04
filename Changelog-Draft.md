@@ -8,6 +8,7 @@ Last updated: https://github.com/SlimeKnights/Mantle/commit/ab9b68fc26d72b28f159
   * Allows handling releasing in a click and drag which is the main usage of that hook.
   * Fixed scrollbar release being called from a too large area which caused it to be called outside the module below or to the right often.
 * Added a new alternative fallback fluid render type which better handles fog and block/sky light. Will be automatically used if the Mantle type is disabled.
+* Make entity JEI ingredient helper support tags.
 * Fix fluid renderer not properly applying block and sky light.
 
 ### Combat
@@ -45,16 +46,18 @@ Last updated: https://github.com/SlimeKnights/Mantle/commit/ab9b68fc26d72b28f159
 
 # 1.20.1
 
-Last updated: https://github.com/SlimeKnights/TinkersConstruct/commit/902e4b31f6cd7dce0ab78808fb6fd6120068ff16
+Last updated: https://github.com/SlimeKnights/TinkersConstruct/commit/35555b1639483822c7829f900fc14d123403aa6d
 
 ## Tools
 
 * Improve performance of dropping indestructible tools.
 * Allow any damage type that bypasses invulnerability to kill indestructible tools.
 * Allow dyeing plate armor, which changes the color of the maille.
+* Allow dyeing slimesuit, which changes the color of the mob parts.
 * On tools with 2 heads that have distinct durability values, repair now uses the largest instead of the first.
 * Remove the nose guard on slimeskull helmets, so we can see more of the skull.
 * If a tool is destroyed in world (e.g. by cactus or lava), it will now drop all contained items. For example, a bow with quiver will drop all its arrows when destroyed, or a slimeshell will drop its contained items.
+* Make daggers effective at mining glass blocks. They needed a tool and daggers seemed like a good fit.
 * Fix missing material textures for cast fishing rod reel (#5591).
 * Fix thrown tools not updating their appearance when something changes on hit (#5584).
 * Fix longbows not rendering the broken override when firing broken tools.
@@ -62,6 +65,8 @@ Last updated: https://github.com/SlimeKnights/TinkersConstruct/commit/902e4b31f6
 * Fix swapped recycling recipes on earth and sky staffs (#5634).
 * Fix modifiable armor with 0 armor points showing a blank "When on ..." attributes section.
 * Fix waterlogged tables not updating properly (#5697).
+* Fix fake players causing unpredictable AOE mining (#5713).
+* Fix slimeskull armor model moving oddly from sneaking, moving the head, or being worn on mobs
 
 ### Slimesuit
 
@@ -140,6 +145,7 @@ Last updated: https://github.com/SlimeKnights/TinkersConstruct/commit/902e4b31f6
 * Materials provide unique traits and repair options:
   * Magnetite - Magnetic: attracts nearby items passively.
   * Prismarine - Thorns II: chance to deal damage to attackers.
+  * Nautilus - Shell Gut: Makes you immune to Hunger II, Poison I, and Nausea I.
   * Shulker - Shulker Box: adds an additional 6 inventory slots.
   * Dragon Scale - Dragonfall: boosts critical hit damage and safe fall distance.
   * Knightly (knightmetal shards) - Loyal: grants a large amount of protection for every empty armor slot.
@@ -154,7 +160,7 @@ Last updated: https://github.com/SlimeKnights/TinkersConstruct/commit/902e4b31f6
     * Crafted from cobalt shards (from ichor geodes).
     * Trait is Cobalamin: boosts attack speed, mining speed, and use item speed.
 * Existing slimeshells will be migrated to shulker, granting them 6 of the previous inventory slots. Additionally, the blood material will grant another 3, giving the full 18 slots of former slimeshells.
-    * For new slimeshells, you can achieve the same count using the rebalanced (trait) modifier.
+    * For new slimeshells, you can achieve the same count using the trim modifier.
 
 #### Slimeboots
 
@@ -175,7 +181,8 @@ Last updated: https://github.com/SlimeKnights/TinkersConstruct/commit/902e4b31f6
      * Crafted from cheese ingots or blocks in a part builder. Cheese is created by casting milk into a basin or ingot cast.
      * Trat is Savory: adds a chance to eat your boots when taking damage, removing a random effect.
 * Slimeboots crafted before this update will automatically be migrated to skyslime vine binding, keeping their leaping from before.
-* Rebalanced (trait) on most traits will grant an extra level as expected, but a few behave differently:
+* Rebalanced now grants an extra copy of the slime trait.
+* Trim on most traits will grant an extra level as expected, but a few behave differently:
   * Darkthread: second level grants an experience boost instead of more looting.
   * Jeweled Hide: second level grants looting instead of more fortune.
 * Additionally, pants can no longer receive lucky. The additional looting and fortune levels were moved to laces.
@@ -186,7 +193,7 @@ Last updated: https://github.com/SlimeKnights/TinkersConstruct/commit/902e4b31f6
 * Support more slime types now like the rest of the slimesuit.
 * Do not get the extra ability slot the other types get, instead having 1 more upgrade slots then them.
   * In total they lose 1 upgrade slot, but gain the slime trait.
-* Rebalanced now grants an extra copy of the slime trait, giving them up to 3 copies.
+* Rebalanced now grants an extra copy of the slime trait, giving them up to 3 copies with trim.
 * Can still be repaired by phantom in addition to the slime type.
 
 ### Ancient Part Swapping
@@ -223,6 +230,11 @@ Last updated: https://github.com/SlimeKnights/TinkersConstruct/commit/902e4b31f6
 * Tasty tools now show hunger and saturation in their tooltip.
 * Allow monsters to use chestplate unarmed modifiers (#5701).
 * Fire primer now uses amethyst bronze instead of steel to craft.
+* Allow staffs to receive wood embellishments.
+* Make bonking count as a regular attack, so it triggers insatiable (#5608) and AOE attacks from scythes and swords. Note only the main target gets super bonk currently.
+* Feather falling is now half as strong per level, but every other level costs 0 upgrade slots.
+  * This restores its 1 to 1 relationship with vanilla feather falling, which was exploitable via enchantment extraction.
+  * Existing feather falling tools should automatically migrate to an equivalent fall damage reduction.
 * Fix bucketing not calling the new forge fluid vaporizing hook.
 * Fix bucketing modifier disparity with vanilla buckets when pouring on a replaceable block (#5597).
 * Fix glowing consuming the ammo or durability when it failed to place.
@@ -277,7 +289,7 @@ Currently, plate and travelers have a little bit too much overlap when it comes 
 * Slotless defense slot:
   * Using armor trim on armor will grant it +1 defense slot alongside the cosmetic.
     * Notably does not work on shields, so they now have fewer defense slots  than their counterpart.
-    * On the slimesuit, armor trim will instead grant a second copy of the slime trait.
+    * On the slimesuit, armor trim will instead grant a second copy of the mob part trait.
   * This modifier also now works on shields and travelers goggles. It was chosen to not work on current ancient tools.
   * This change gives plate a needed boost to make better-than-vanilla protection possible pre-end.
   * This also means that travelers gear in this update has a net gain of 0 defense slots (lost 1 from ancient hide, gained one from trimmed).
@@ -307,6 +319,12 @@ Currently, plate and travelers have a little bit too much overlap when it comes 
 * Shulker now provides 2 material per shell instead of 1, increasing output of arrows heads and maille.
 * Slime-adjacent materials that do not provide overslime will now still be marked as "overslime friend". This allows materials such as skyslime vine or ichorskin to use overslime without debuffs.
 * Disallow melting the ancient tool material into ancient debris, to prevent the fluid from being too easily obtained.
+* Materials now have rarity set:
+  * Tiers 1 and 2 will use common.
+  * Tier 3 will use uncommon.
+  * Tier 4 will use rare.
+  * Tier 5 (just ancient currently) will use epic.
+  * Material JSON can override rarity instead of defaulting to the tier.
 * Fix enderference bows causing ballista tools to be deleted.
 * Fix insatiable, Olympic, and necrotic all applying even when blocking with a shield.
 * Fix insatiable showing its power tooltip on javelins (which do not use power).
@@ -367,16 +385,18 @@ Tweaked many ranged material stats to make materials more inline with their tier
 Drawspeed:
 * Amethyst bronze, ancient, bronze, lead, steel (+10%)
 * Fiery, manyullyn (+15%)
-* Knightmetal (-5%)
 
 Accuracy:
-* Amethyst bronze, constantan, knightslime (+5%)
+* Amethyst bronze, constantan (+5%)
 * Bronze (+10%)
 * Electrum, nahuatl (-5%)
 
 Additionally, pewter's stats were just wrong compared to the design docs, so returning it to that:
 * Limb: +10% velocity
 * Grip: -15% accuracy, -5% durability
+
+Finally, Knightmetal limb stats were moved to Knightslime after increasing accuracy and reducing drawspeed. Instead, Knightmetal now has:
+* Limb: -20% drawspeed, +10% velocity, +5% accuracy.
 
 ## Smeltery
 
@@ -393,12 +413,21 @@ Additionally, pewter's stats were just wrong compared to the design docs, so ret
 * Fix tinker tank not being on the blacklist for melting pans.
 * Fix being unable to hang lanterns (#5654).
 * Fix soul glass being washed away by water (#5667).
+* Fix smeltery fuel gauge ignorign other fuel tanks when the current one empties (thanks @ryancircelli, PR #5709, issue #4881)
 
 ### Knightmetal Fluid Cannon
 
 * End variant of fluid cannon crafted from knightmetal and shulker shells.
-* Fires at a higher velocity, and has more capacity.
+* Fires at a higher velocity, with more capacity and accuracy than other variants.
 * Spiky to the touch like knightmetal blocks.
+
+## Gadgets
+
+* Added clear armor stands, which turn invisible when wearing any armor piece.
+* Added bamboo armor stands, which are smaller than regular ones.
+* Added bone armor stands, which have arms.
+* Added necrotic bone armor stands, which have arms and render fullbright.
+* Change clear item frame crafting recipe to require clear glass.
 
 ## World
 
@@ -412,17 +441,25 @@ Additionally, pewter's stats were just wrong compared to the design docs, so ret
 
 ## Documentation
 
-* Mention knockback scaling of sling modifiers on knockback encyclopedia page.
 * More minor typo fixes across books and tooltips.
-* Notably fixed descriptions of flint and stone's traits in the book, which were not fully updated with the throwback update changes.
 * Renamed "Recurrent Projection" modifier to "Recurrent" as its not protection.
-* Correct whitestone description in encyclopedia.
-* Improve accuracy of description of strength modifier.
 * Added flavor and modifier description to the "overslime friend" trait, since that is now available on more tools.
-* Update slimeskull and slimesuit sections with info on new slimesuit behaviors.
-* Added some tips to Mighty Smelting about how to use protection modifiers.
+* Cleanup a bunch of unused keys from the lang files.
+* Added tooltips to frame variants.
+* Fix name of powder snow (was powdered snow which just makes more sense)
 * Fix netherite tier advancement being granted on non-harvest tools.
 * Fix more typos.
+
+### Books
+
+* Mention knockback scaling of sling modifiers on knockback encyclopedia page.
+* Correct whitestone description in encyclopedia.
+* Improve accuracy of description of strength modifier.
+* Update slimeskull and slimesuit sections with info on new slimesuit behaviors.
+* Added some tips to Mighty Smelting about how to use protection modifiers.
+* Clarify fluid effect pages and how the effects level (#5594).
+* Fixed descriptions of flint and stone's traits in the book, which were not fully updated with the throwback update changes.
+* Fix pathing and tilling showing too many tools on their pages.
 
 ### Renames
 
@@ -433,10 +470,12 @@ Additionally, pewter's stats were just wrong compared to the design docs, so ret
 ### Translations
 
 * Added Classical Chinese translation (thanks @BeiDou114514 and @UltrioG, PR #5624)
+* Added Spanish (es_mx) translation (thanks @GravisLudio, PR #5600)
 * Updated Russian Translation (thanks @deaddiesel, PR #5615)
-* Updated Simplified Chinese (thanks @Don-Trueno and @yzy32767, PR #5644)
+* Updated Simplified Chinese (thanks @Don-Trueno and @yzy32767, PRs #5644, #5711)
 * Updated Japanese Translation (thanks @kju8, PR #656)
 * Updated Ukrainian Translation (thanks @Tenwoc, PR #5676)
+* Updated translation files for many translations to better match recent mod changes.
 
 ### Online Books
 
@@ -451,25 +490,33 @@ Additionally, pewter's stats were just wrong compared to the design docs, so ret
 * Show the amount restored in the overslime recipe (#5645).
 * Tools tagged as "single part" now use the first material for their subtype interpreter instead of all materials.
 * Improve recipe catalysts, showing modifiers and the crafting station in appropiate categories.
-* Added a set of config options to the common config which hide items from creative as an alternative to the JEI hiding configs. This should run into less issues with how JEI handles hiding items, but also will make the creative tabs emptier.
 * Modifier crafting recipes no longer show tools that already have that modifier as a trait unless it allows the level to be increased.
+* Updated to use many new JEI APIs over older deprecated APIs. As a result, we now require a new JEI version. (thanks @mezz! PRs #5714, #5715, #5717, #5718)
+    * This notably includes the new API for backgrounds, which means JEI background textures are not used to the degree they were. We will fully rework them come 1.21.
+    * Since this users newer JEI APIs, behavior in offbrand JEI is less likely to work (not that it worked well before). Behavior in JEI should be notably better.
+    * In particular, we use the new ingredient visibility API and the new creative tab hiding tag, plus a ton of new helpers for category building.
+* Fix many ingredients not properly being marked as catalyst (thanks @mezz! PR #5716)
 * Fix recipes with both needed and value set above 1 showing unexpected stack sizes in JEI.
 * Fix composite recipes with "any variant" as the input and a variant as the output showing the recipe crafting the output into itself (this is not a valid recipe) (#5652).
 * Fix hidden tool materials not supporting some recipe lookup options.
 * Fix mods that use Registrate to create a fluid with no bucket breaking our entire JEI plugin. See https://github.com/tterrag1098/Registrate/issues/69 for more info.
+* Fixed configs that hide ingredients hiding them from recipes by leveraging new JEI utilities. Also fixes slowdown caused by mods adding 1000+ fluids (#5290)
 
 ## Textures
 
 * Improve texture of steel blocks using the now unused texture from knightslime.
+* Improve steel and knightmetal ingots and nuggets (thanks @RCXcrafter).
 * Change cinderslime palette to include more orange.
 * Create new textures for cinderslime ingots and nuggets. These textures were originally meant for knightslime before its visual overhaul.
 * Improve palettes for slime materials. Mainly used on the slimesuit, which should be more faithful to slimeballs now.
 * Piggybackpack now uses separate icons for each level instead of using the icons sheet.
 * Skull textures on slimeskulls no longer have a purple tint. The tint is still applied to the armor model.
 * Enderman slimeskull now has white eyes to show the armor model tint better.
-* Improve textures for necrotic and severing modifiers.
+* Improve textures for necrotic and severing modifiers (thanks @Niangao-YX).
 * Add many new modifier textures for plate armor, longbows, and fishing rods from [Fresh Tinker Grain](https://modrinth.com/resourcepack/fresh_tinker_grain) (thanks to @CreepingCreeper and wearespeedcome/Frozen_Ender, PR #5705)
 * Improve armor reinforcement textures (thanks @Zen9890, PR #5226).
+* Improve clay palette for slimesuit (thanks @RCXcrafter).
+* Improved "missing skull" slimeskull texture.
 * Fix fiery not having its fallbacks set, affecting addons that used the texture generation command.
 
 ## Technical
@@ -489,6 +536,7 @@ Additionally, pewter's stats were just wrong compared to the design docs, so ret
 * Improve stability of offhand attribute fetching. Prevents issues with attacking within the same tick as swapping items.
 * Optimize default implementation of the inventory modifier hook.
 * Catch and log more errors in various packets.
+* Moved `IMaterial#UNKNOWN_ID` to `MaterialId#UNKNOWN` (way easier to find location, old kept as deprecated for removal).
 * Fix `finishHarvest` being called with too many blocks when a block is failed to be removed.
 * Fix a few cases where armor modifier hooks are called on armor in the wrong slots.
 * Fix some custom entity tags being in the wrong namespace (`forge` instead of `tconstruct`).
@@ -496,8 +544,21 @@ Additionally, pewter's stats were just wrong compared to the design docs, so ret
 
 ### Books
 
+* Add support for HTML book export from Mantle (thanks @paypur).
 * Material sections now support taking a list of material sources to make a single index for multiple different material lists. See the slimesuit materials for an example.
 * Material sections now support adding a title suffix to all materials, useful to disambiguate a single material showing up twice when using the above feature.
+* Improved material page description translation keys:
+    * All types now use `material.<domain>.<name>.flavor.<type>` and `material.<domain>.<name>.encyclopedia.<type>` over `.flavor` and `.encyclopedia` if defined.
+    * For Melee/Harvest, `<type>` is `melee_harvest`.
+    * For Ranged, `<type>` is `ranged`. `material.<domain>.<name>.ranged` is supported for migration for encyclopedia  but will be removed on 1.21.
+    * For Armor, `<type>` is `armor`. `material.<domain>.<name>.armor` is supported for migration for encyclopedia but will be removed on 1.21.
+    * For Ammo, `<type>` is `ammo`. `material.<domain>.<name>.ammo` is supported for migration for encyclopedia but will be removed on 1.21.
+    * For Slime, `<type>` is `slime`.
+    * For Slimeskulls, `<type>` is `skull`. `material.<domain>.<name>.skull_flavor` and `material.<domain>.<name>.skull_encyclopedia` are supported for migration but will be removed on 1.21.
+    * For Slimecages, `<type>` is `ribcage`.
+    * For Slimeshells, `<type>` is `shell`.
+    * For Slimelaces, `<type>` is `laces`.
+    * Migrated most of our translation keys to the new system.
 * Fix certain line lengths of bullet points (e.g. on modifier or tool pages) causing a double line break.
 * Fix modifier pages showing recipes where no tool matches the filter.
 * Fix leather page showing confusing recipes from cleaning leather variants (used by curiass).
@@ -514,9 +575,13 @@ Additionally, pewter's stats were just wrong compared to the design docs, so ret
   * For efficiency, has a quick exit if the range matches all levels or just 0 (absent).
 * Added `tconstruct:fixed_material_swapping` and `tconstruct:part_swapping_override` recipes to allow overriding part swapping behavior beyond the tool definition.
 * Added `has_hook` tool predicate to check if a tool overrides the given tool hook.
+* Added `fuel` fluid predicate to check if a fluid is registered as a smeltery fuel.
 * Error messages on parsing material stats will now include the material being parsed.
 * Invalid modifier formulas will now fail to parse in JSON instead of crashing at runtime.
 * Stats in JSON can now use other stat types such as block stats instead of being limited to "custom stat".
+* Removed long unused silky jewel models.
+* Introduce compact material palettes, making the material JSONs notably smaller. Old format is still supported and is not deprecated, but serializing will use the new format by default.
+* Switch many entity melting recipes to using common or local tags, to make it easier for mods to add melting for vanilla-like mobs.
 * Fix tools adding using Json Things not supporting stack sizes like Daggers.
 
 #### Recipes
@@ -534,6 +599,7 @@ Additionally, pewter's stats were just wrong compared to the design docs, so ret
 * Added new tags for bypassing various types of durability reducing modifiers.
 * Added `tconstruct:show_hand` item tag which forces the hand to render even when holding an item. Will potentially be used for a future tool concept.
 * Added several modifier tags under `tconstruct:jei/` to add modifiers as catalysts to various JEI categories.
+* Added `tconstruct:shiny` material tag to make the tool part and tool using it show the enchantment glint. Will not work on blocks placed in world without support added by the mod implementing the block.
 * Deprecate `tconstruct:modifiable/embellishment/slime` since we no longer use slime embellishments.
 
 #### Modifier Modules
@@ -559,6 +625,7 @@ Additionally, pewter's stats were just wrong compared to the design docs, so ret
   * Use `ToolStats#markConditional` to mark an existing stat as supporting conditionals. Discouraged to call on another mod's tool stats.
   * Alternatively, use `ToolStat#registerConditional` to mark it and register it at the same time.
   * Use `ToolStat#CONDITIONAL_LOADER` to parse tool stats that support conditionals.
+* Allow modifiers to specify an alternative translation key in JSON. Changes tooltips, name, and color.
 * Fix modify damage hook sometimes running with 0 damage.
 * Fix set stat module storing unsupported stats on tools.
 * Deprecate for removal the level range condition on the modifier trait module as it did not behave in a reasonable manner when multiple copies of the modifier are added.
@@ -649,6 +716,7 @@ Migrated many modifiers to JSON:
 * Migrated enderference to JSON; most of its unique code was moved to the effect so its just a standard effect module plus data key now.
 * Migrated revenge to JSON, using the new `tconstruct:clear_effect_on_unequip`.
 * Migrated enderdodging to JSON, using the new `tconstruct:teleport_dodge` module.
+* Migrated gold guard and chrysophilite to JSON using the new `tconstruct:golden_attribute` module.
 
 The methods to register modifiers in Java have all been marked as deprecated to encourage addon authors to migrate their modifiers to JSON given that provides the majority of our modifier configuration. The exact update that removes these methods is undetermined, but will likely not be until 26.x at least to give addon authors time to migrate.
 
@@ -671,6 +739,8 @@ The methods to register modifiers in Java have all been marked as deprecated to 
 * Helpers in `BowAmmoModifierHook` now support passing `ItemStack#EMPTY` for the bow stack to do an inventory search instead of the entity ammo hook for ammo location. Useful for non-arrow ammo.
 * Move cooldown helpers to `GeneralInteractionModifierHook`.
 * Added `IntegerToolStat` and `PercentToolStat`, two new variants of `FloatToolStat` with different tooltip formatting.
+* Switch `AbstractMaterialDataProvider` to use a builder style for materials, to better support adding new features to the definition.
+* Added `ToolDurabilitychangedHook` (#5583)
 * Fix wrong generics on `MaxArmorStatModule.Builder`, preventing usage of the parent methods (#5635)
 
 ### Modifier Models
@@ -698,6 +768,11 @@ The methods to register modifiers in Java have all been marked as deprecated to 
   * `tconstruct:compound`: displays all quads from a list of models. Models specified as just an array use compound with the list as all model options.
   * `tconstruct:conditional`: displays the nested model, provided it passes the tool condition.
   * `tconstruct:trait`: shows the specified model if the specified modifier is present as a trait.
+  * `tconstruct:crafted`: shows the specified model if the specified modifier is present as a modifier. Meant to make a crafted modifier show earlier in constant.
+  * `tconstruct:material_index`: shows the given texture, with material variants applied based on the material at the given index.
+  * `tconstruct:dyed_material`: shows the given texture, with material variants applied based on the material at the given index, dyed the color of the given key.
+  * `tconstruct:persistent_material`: shows the given texture, with material variants applied based on the material in persistent data at the given key.
+  * `tconstruct:slimeskull`: shows the given texture, tinted based on dyed, or the slime material if no dye.
   * `tconstruct:material_has_fallback`: displays one of 2 textures based on whether the material at the given index has the given fallback texture.
 
 
